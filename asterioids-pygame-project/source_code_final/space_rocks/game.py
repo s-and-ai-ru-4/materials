@@ -4,6 +4,42 @@ from utils import get_random_position, load_sprite, print_text
 
 
 class SpaceRocks:
+    """Main game controller managing entities, collisions, and win/loss state.
+
+    Decisive state transition in ``_process_game_logic()``:
+        After moving all active entities, an asteroid-spaceship collision sets
+        ``self.spaceship = None`` and ``self.message = "You lost!"``. Otherwise,
+        each bullet-asteroid collision removes both and calls
+        ``asteroid.split()``; once ``self.asteroids`` is empty while
+        ``self.spaceship`` remains alive, ``self.message`` becomes
+        ``"You won!"``.
+
+    Example:
+        >>> from types import SimpleNamespace
+        >>> class Entity:
+        ...     def __init__(self, pos):
+        ...         self.position = pos
+        ...     def move(self, surface):
+        ...         pass
+        ...     def collides_with(self, other):
+        ...         return self.position == other.position
+        ...     def split(self):
+        ...         pass
+        >>> game = object.__new__(SpaceRocks)
+        >>> game.screen = SimpleNamespace(
+        ...     get_rect=lambda: SimpleNamespace(collidepoint=lambda p: True)
+        ... )
+        >>> game.spaceship = Entity((400, 300))
+        >>> game.asteroids = [Entity((100, 100))]
+        >>> game.bullets = [Entity((100, 100))]
+        >>> game.message = ""
+        >>> print((len(game.asteroids), len(game.bullets), game.message))
+        (1, 1, '')
+        >>> game._process_game_logic()
+        >>> print((len(game.asteroids), len(game.bullets), game.message))
+        (0, 0, 'You won!')
+    """
+
     MIN_ASTEROID_DISTANCE = 250
 
     def __init__(self):

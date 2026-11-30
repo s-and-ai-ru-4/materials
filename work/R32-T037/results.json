@@ -1,0 +1,130 @@
+{
+  "task": "R32-T037",
+  "target": "asterioids-pygame-project/source_code_final/space_rocks/game.py:SpaceRocks",
+  "native_test_command": "python -m unittest discover -s asterioids-pygame-project/source_code_final/tests -p test_*.py -v",
+  "nonzero_test_count": 5,
+  "tool_versions": {
+    "python": "3.13.18",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "asterioids-pygame-project/source_code_final/space_rocks/game.py#L6",
+      "rule": "class SpaceRocks defines the game controller"
+    },
+    {
+      "line": "asterioids-pygame-project/source_code_final/space_rocks/game.py#L43 (baseline #L7)",
+      "rule": "MIN_ASTEROID_DISTANCE = 250 enforces spawn clearance around (400, 300)"
+    },
+    {
+      "line": "asterioids-pygame-project/source_code_final/space_rocks/game.py#L53-L54 (baseline #L16-L17)",
+      "rule": "Source fixture anchors self.asteroids = [] and self.bullets = []"
+    },
+    {
+      "line": "asterioids-pygame-project/source_code_final/space_rocks/game.py#L101-L125 (baseline #L58-L82)",
+      "rule": "_process_game_logic moves objects, resolves ship/bullet collisions, removes off-screen bullets, and sets 'You won!' when asteroids is empty and spaceship is alive"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff format --check asterioids-pygame-project/source_code_final/space_rocks/game.py asterioids-pygame-project/source_code_final/tests/test_game.py work/R32-T037/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff check asterioids-pygame-project/source_code_final/space_rocks/game.py asterioids-pygame-project/source_code_final/tests/test_game.py work/R32-T037/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": {
+        "asteroids": [],
+        "bullets": [],
+        "spaceship_pos": [
+          400,
+          300
+        ]
+      },
+      "expected": {
+        "asteroids_len": 0,
+        "bullets_len": 0,
+        "message": "You won!"
+      },
+      "actual": {
+        "asteroids_len": 0,
+        "bullets_len": 0,
+        "message": "You won!"
+      },
+      "precondition": "game.py#L53-L54 (asteroids=[], bullets=[]) & #L124-L125",
+      "passed": true
+    },
+    {
+      "name": "ordinary_bullet_clears_last_asteroid",
+      "inputs": {
+        "asteroids": [
+          [
+            100,
+            100
+          ]
+        ],
+        "bullets": [
+          {
+            "pos": [
+              95,
+              100
+            ],
+            "move_delta": [
+              5,
+              0
+            ]
+          }
+        ],
+        "spaceship_pos": [
+          400,
+          300
+        ]
+      },
+      "expected": {
+        "asteroids_len": 0,
+        "bullets_len": 0,
+        "split_count": 1,
+        "message": "You won!"
+      },
+      "actual": {
+        "asteroids_len": 0,
+        "bullets_len": 0,
+        "split_count": 1,
+        "message": "You won!"
+      },
+      "precondition": "game.py#L112-L118 (collision/split) & #L124-L125 (win)",
+      "passed": true
+    },
+    {
+      "name": "docstring_worked_example",
+      "inputs": {
+        "docstring_target": "SpaceRocks.__doc__"
+      },
+      "expected": {
+        "failed": 0,
+        "wants": [
+          "(1, 1, '')",
+          "(0, 0, 'You won!')"
+        ]
+      },
+      "actual": {
+        "failed": 0,
+        "wants": [
+          "(1, 1, '')",
+          "(0, 0, 'You won!')"
+        ]
+      },
+      "precondition": "game.py#L6-L41 executable doctest example",
+      "passed": true
+    }
+  ]
+}
