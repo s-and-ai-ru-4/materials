@@ -1,0 +1,911 @@
+{
+  "command": "python3 work/R32-T033/check.py",
+  "python_version": "3.14.7",
+  "rich_version": "15.0.0",
+  "ruff_version": "0.14.1",
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "name": "smallest_valid_empty_input",
+      "input": [],
+      "source_precondition": "live_table.py:20-25: creates the five columns before iterating the input",
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "ordinary_two_coin_input",
+      "input": [
+        {
+          "symbol": "BTC",
+          "name": "Bitcoin",
+          "price_usd": "31252.03",
+          "volume24": 20953193815.93972,
+          "percent_change_7d": "3.79"
+        },
+        {
+          "symbol": "ETH",
+          "name": "Ethereum",
+          "price_usd": "1996.94",
+          "volume24": 43776094155.557755,
+          "percent_change_7d": "7.72"
+        }
+      ],
+      "source_precondition": "live_table.py:25-38: builds one table row from each coin mapping",
+      "expected": [
+        [
+          "BTC",
+          "Bitcoin",
+          "31252.03",
+          "20953193815.94",
+          "3.8%"
+        ],
+        [
+          "ETH",
+          "Ethereum",
+          "1996.94",
+          "43776094155.56",
+          "[white on dark_green]    7.7%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "BTC",
+          "Bitcoin",
+          "31252.03",
+          "20953193815.94",
+          "3.8%"
+        ],
+        [
+          "ETH",
+          "Ethereum",
+          "1996.94",
+          "43776094155.56",
+          "[white on dark_green]    7.7%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_01",
+      "input": [
+        {
+          "symbol": "C00",
+          "name": "Coin 00",
+          "price_usd": "100.00",
+          "volume24": 0.5,
+          "percent_change_7d": "-6.0"
+        }
+      ],
+      "source_precondition": "live_table.py:25-38",
+      "expected": [
+        [
+          "C00",
+          "Coin 00",
+          "100.00",
+          "0.50",
+          "[white on red]   -6.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C00",
+          "Coin 00",
+          "100.00",
+          "0.50",
+          "[white on red]   -6.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_02",
+      "input": [
+        {
+          "symbol": "C01",
+          "name": "Coin 01",
+          "price_usd": "101.00",
+          "volume24": 1.5,
+          "percent_change_7d": "-5.0"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C01",
+          "Coin 01",
+          "101.00",
+          "1.50",
+          "-5.0%"
+        ]
+      ],
+      "actual": [
+        [
+          "C01",
+          "Coin 01",
+          "101.00",
+          "1.50",
+          "-5.0%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_03",
+      "input": [
+        {
+          "symbol": "C02",
+          "name": "Coin 02",
+          "price_usd": "102.00",
+          "volume24": 2.5,
+          "percent_change_7d": "-4.9"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C02",
+          "Coin 02",
+          "102.00",
+          "2.50",
+          "-4.9%"
+        ]
+      ],
+      "actual": [
+        [
+          "C02",
+          "Coin 02",
+          "102.00",
+          "2.50",
+          "-4.9%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_04",
+      "input": [
+        {
+          "symbol": "C03",
+          "name": "Coin 03",
+          "price_usd": "103.00",
+          "volume24": 3.5,
+          "percent_change_7d": "0"
+        }
+      ],
+      "source_precondition": "live_table.py:26-38",
+      "expected": [
+        [
+          "C03",
+          "Coin 03",
+          "103.00",
+          "3.50",
+          "0.0%"
+        ]
+      ],
+      "actual": [
+        [
+          "C03",
+          "Coin 03",
+          "103.00",
+          "3.50",
+          "0.0%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_05",
+      "input": [
+        {
+          "symbol": "C04",
+          "name": "Coin 04",
+          "price_usd": "104.00",
+          "volume24": 4.5,
+          "percent_change_7d": "5.0"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C04",
+          "Coin 04",
+          "104.00",
+          "4.50",
+          "5.0%"
+        ]
+      ],
+      "actual": [
+        [
+          "C04",
+          "Coin 04",
+          "104.00",
+          "4.50",
+          "5.0%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_06",
+      "input": [
+        {
+          "symbol": "C05",
+          "name": "Coin 05",
+          "price_usd": "105.00",
+          "volume24": 5.5,
+          "percent_change_7d": "5.1"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C05",
+          "Coin 05",
+          "105.00",
+          "5.50",
+          "[white on dark_green]    5.1%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C05",
+          "Coin 05",
+          "105.00",
+          "5.50",
+          "[white on dark_green]    5.1%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_07",
+      "input": [
+        {
+          "symbol": "C06",
+          "name": "Coin 06",
+          "price_usd": "106.00",
+          "volume24": 6.5,
+          "percent_change_7d": "6.2"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C06",
+          "Coin 06",
+          "106.00",
+          "6.50",
+          "[white on dark_green]    6.2%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C06",
+          "Coin 06",
+          "106.00",
+          "6.50",
+          "[white on dark_green]    6.2%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_08",
+      "input": [
+        {
+          "symbol": "C07",
+          "name": "Coin 07",
+          "price_usd": "107.00",
+          "volume24": 7.5,
+          "percent_change_7d": "100"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C07",
+          "Coin 07",
+          "107.00",
+          "7.50",
+          "[white on dark_green]  100.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C07",
+          "Coin 07",
+          "107.00",
+          "7.50",
+          "[white on dark_green]  100.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_09",
+      "input": [
+        {
+          "symbol": "C08",
+          "name": "Coin 08",
+          "price_usd": "108.00",
+          "volume24": 8.5,
+          "percent_change_7d": "-100"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C08",
+          "Coin 08",
+          "108.00",
+          "8.50",
+          "[white on red] -100.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C08",
+          "Coin 08",
+          "108.00",
+          "8.50",
+          "[white on red] -100.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_10",
+      "input": [
+        {
+          "symbol": "C09",
+          "name": "Coin 09",
+          "price_usd": "109.00",
+          "volume24": 9.5,
+          "percent_change_7d": "0.04"
+        }
+      ],
+      "source_precondition": "live_table.py:31-38",
+      "expected": [
+        [
+          "C09",
+          "Coin 09",
+          "109.00",
+          "9.50",
+          "0.0%"
+        ]
+      ],
+      "actual": [
+        [
+          "C09",
+          "Coin 09",
+          "109.00",
+          "9.50",
+          "0.0%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_11",
+      "input": [
+        {
+          "symbol": "C10",
+          "name": "Coin 10",
+          "price_usd": "110.00",
+          "volume24": 10.5,
+          "percent_change_7d": "-0.04"
+        }
+      ],
+      "source_precondition": "live_table.py:31-38",
+      "expected": [
+        [
+          "C10",
+          "Coin 10",
+          "110.00",
+          "10.50",
+          "-0.0%"
+        ]
+      ],
+      "actual": [
+        [
+          "C10",
+          "Coin 10",
+          "110.00",
+          "10.50",
+          "-0.0%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_12",
+      "input": [
+        {
+          "symbol": "C11",
+          "name": "Coin 11",
+          "price_usd": "111.00",
+          "volume24": 11.5,
+          "percent_change_7d": "4.99"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C11",
+          "Coin 11",
+          "111.00",
+          "11.50",
+          "5.0%"
+        ]
+      ],
+      "actual": [
+        [
+          "C11",
+          "Coin 11",
+          "111.00",
+          "11.50",
+          "5.0%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_13",
+      "input": [
+        {
+          "symbol": "C12",
+          "name": "Coin 12",
+          "price_usd": "112.00",
+          "volume24": 12.5,
+          "percent_change_7d": "5.001"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C12",
+          "Coin 12",
+          "112.00",
+          "12.50",
+          "[white on dark_green]    5.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C12",
+          "Coin 12",
+          "112.00",
+          "12.50",
+          "[white on dark_green]    5.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_14",
+      "input": [
+        {
+          "symbol": "C13",
+          "name": "Coin 13",
+          "price_usd": "113.00",
+          "volume24": 13.5,
+          "percent_change_7d": "-5.001"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C13",
+          "Coin 13",
+          "113.00",
+          "13.50",
+          "[white on red]   -5.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C13",
+          "Coin 13",
+          "113.00",
+          "13.50",
+          "[white on red]   -5.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_15",
+      "input": [
+        {
+          "symbol": "C14",
+          "name": "Coin 14",
+          "price_usd": "114.00",
+          "volume24": 14.5,
+          "percent_change_7d": "5.009"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C14",
+          "Coin 14",
+          "114.00",
+          "14.50",
+          "[white on dark_green]    5.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C14",
+          "Coin 14",
+          "114.00",
+          "14.50",
+          "[white on dark_green]    5.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_16",
+      "input": [
+        {
+          "symbol": "C15",
+          "name": "Coin 15",
+          "price_usd": "115.00",
+          "volume24": 15.5,
+          "percent_change_7d": "-5.009"
+        }
+      ],
+      "source_precondition": "live_table.py:33-38",
+      "expected": [
+        [
+          "C15",
+          "Coin 15",
+          "115.00",
+          "15.50",
+          "[white on red]   -5.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C15",
+          "Coin 15",
+          "115.00",
+          "15.50",
+          "[white on red]   -5.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_17",
+      "input": [
+        {
+          "symbol": "C16",
+          "name": "Coin 16",
+          "price_usd": "116.00",
+          "volume24": 16.5,
+          "percent_change_7d": "1e1"
+        }
+      ],
+      "source_precondition": "live_table.py:31-38",
+      "expected": [
+        [
+          "C16",
+          "Coin 16",
+          "116.00",
+          "16.50",
+          "[white on dark_green]   10.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C16",
+          "Coin 16",
+          "116.00",
+          "16.50",
+          "[white on dark_green]   10.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_18",
+      "input": [
+        {
+          "symbol": "C17",
+          "name": "Coin 17",
+          "price_usd": "117.00",
+          "volume24": 17.5,
+          "percent_change_7d": "-1e1"
+        }
+      ],
+      "source_precondition": "live_table.py:31-38",
+      "expected": [
+        [
+          "C17",
+          "Coin 17",
+          "117.00",
+          "17.50",
+          "[white on red]  -10.0%[/]"
+        ]
+      ],
+      "actual": [
+        [
+          "C17",
+          "Coin 17",
+          "117.00",
+          "17.50",
+          "[white on red]  -10.0%[/]"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_19",
+      "input": [
+        {
+          "symbol": "C18",
+          "name": "Coin 18",
+          "price_usd": "118.00",
+          "volume24": 18.5,
+          "percent_change_7d": "2.25"
+        }
+      ],
+      "source_precondition": "live_table.py:31-38",
+      "expected": [
+        [
+          "C18",
+          "Coin 18",
+          "118.00",
+          "18.50",
+          "2.2%"
+        ]
+      ],
+      "actual": [
+        [
+          "C18",
+          "Coin 18",
+          "118.00",
+          "18.50",
+          "2.2%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    },
+    {
+      "name": "small_valid_input_20",
+      "input": [
+        {
+          "symbol": "C19",
+          "name": "Coin 19",
+          "price_usd": "119.00",
+          "volume24": 19.5,
+          "percent_change_7d": "2.35"
+        }
+      ],
+      "source_precondition": "live_table.py:31-38",
+      "expected": [
+        [
+          "C19",
+          "Coin 19",
+          "119.00",
+          "19.50",
+          "2.4%"
+        ]
+      ],
+      "actual": [
+        [
+          "C19",
+          "Coin 19",
+          "119.00",
+          "19.50",
+          "2.4%"
+        ]
+      ],
+      "passed": true,
+      "result_type": "Table",
+      "title": "Crypto Data - Mon Jan  1 00:00:00 2024",
+      "headers": [
+        "Symbol",
+        "Name",
+        "Price (USD)",
+        "Volume (24h)",
+        "Percent Change (7d)"
+      ]
+    }
+  ],
+  "baseline_note": "The initial handwritten oracle had three under-padded negative percentage expectations. A minimal one-record case reproduced each; the actual three spaces follow the :>8 formatting at live_table.py:37. The oracle literals were corrected before changing the implementation."
+}

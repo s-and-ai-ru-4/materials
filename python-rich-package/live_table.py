@@ -11,7 +11,12 @@ console = Console()
 
 
 def make_table(coin_list):
-    """Generate a rich table from a list of coins"""
+    """Build a five-column Rich table, preserving the input row order.
+
+    For example, a Bitcoin input with price ``31252.03``, volume
+    ``20953193815.93972``, and percent change ``3.79`` produces the cells
+    ``BTC``, ``Bitcoin``, ``31252.03``, ``20953193815.94``, and ``3.8%``.
+    """
     table = Table(
         title=f"Crypto Data - {time.asctime()}",
         style="black on grey66",
