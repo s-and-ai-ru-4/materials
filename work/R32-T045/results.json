@@ -1,0 +1,102 @@
+{
+  "task": "R32-T045",
+  "target": "consuming-apis-python/github.py:create_oauth_link",
+  "native_test_command": "python -m unittest discover -s consuming-apis-python/tests -p test_*.py -v",
+  "nonzero_test_count": 5,
+  "observable_dependencies": [
+    "CLIENT_ID module global (default if client_id is None)",
+    "REDIRECT_URI module global (default if redirect_uri is None)",
+    "requests.get network call (default if http_get is None)",
+    "__main__ guard isolating top-level CLI input()/print()/network flow"
+  ],
+  "tool_versions": {
+    "python": "3.14.10",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "consuming-apis-python/github.py#L1",
+      "rule": "import requests provides external HTTP transport"
+    },
+    {
+      "line": "consuming-apis-python/github.py#L8,L13",
+      "rule": "CLIENT_ID and REDIRECT_URI serve as defaults for zero-arg callers"
+    },
+    {
+      "line": "consuming-apis-python/github.py#L18-L48 (baseline #L18-L36)",
+      "rule": "create_oauth_link builds params and delegates GET to http_get or requests.get"
+    },
+    {
+      "line": "consuming-apis-python/github.py#L30-L35 (baseline #L19-L24)",
+      "rule": "Source anchor params = {client_id, redirect_uri, scope: 'user', response_type: 'code'}"
+    },
+    {
+      "line": "consuming-apis-python/github.py#L63 (baseline #L51)",
+      "rule": "Source anchor headers = {'Accept': 'application/json'} in exchange_code_for_access_token"
+    },
+    {
+      "line": "consuming-apis-python/github.py#L96-L114 (baseline #L86-L97)",
+      "rule": "Interactive CLI flow runs only inside main() under __main__"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/mahi/.gemini/antigravity/scratch/materials/.venv/bin/python -m ruff format --check consuming-apis-python/github.py consuming-apis-python/tests/test_github.py work/R32-T045/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/mahi/.gemini/antigravity/scratch/materials/.venv/bin/python -m ruff check consuming-apis-python/github.py consuming-apis-python/tests/test_github.py work/R32-T045/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "smallest_valid_isolated_run_1",
+      "inputs": {
+        "client_id": "a",
+        "redirect_uri": "https://a"
+      },
+      "expected": "https://github.com/login/oauth/authorize?client_id=a&redirect_uri=https%3A%2F%2Fa&scope=user&response_type=code",
+      "actual": "https://github.com/login/oauth/authorize?client_id=a&redirect_uri=https%3A%2F%2Fa&scope=user&response_type=code",
+      "precondition": "consuming-apis-python/github.py#L18-L48",
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_isolated_run_2",
+      "inputs": {
+        "client_id": "a",
+        "redirect_uri": "https://a"
+      },
+      "expected": "https://github.com/login/oauth/authorize?client_id=a&redirect_uri=https%3A%2F%2Fa&scope=user&response_type=code",
+      "actual": "https://github.com/login/oauth/authorize?client_id=a&redirect_uri=https%3A%2F%2Fa&scope=user&response_type=code",
+      "precondition": "consuming-apis-python/github.py#L18-L48",
+      "passed": true
+    },
+    {
+      "name": "ordinary_input",
+      "inputs": {
+        "client_id": "demo-client-123",
+        "redirect_uri": "https://example.com/callback"
+      },
+      "expected": "https://github.com/login/oauth/authorize?client_id=demo-client-123&redirect_uri=https%3A%2F%2Fexample.com%2Fcallback&scope=user&response_type=code",
+      "actual": "https://github.com/login/oauth/authorize?client_id=demo-client-123&redirect_uri=https%3A%2F%2Fexample.com%2Fcallback&scope=user&response_type=code",
+      "precondition": "consuming-apis-python/github.py#L30-L35",
+      "passed": true
+    },
+    {
+      "name": "smallest_after_ordinary_input_isolation",
+      "inputs": {
+        "client_id": "a",
+        "redirect_uri": "https://a"
+      },
+      "expected": "https://github.com/login/oauth/authorize?client_id=a&redirect_uri=https%3A%2F%2Fa&scope=user&response_type=code",
+      "actual": "https://github.com/login/oauth/authorize?client_id=a&redirect_uri=https%3A%2F%2Fa&scope=user&response_type=code",
+      "precondition": "consuming-apis-python/github.py#L18-L48",
+      "passed": true
+    }
+  ]
+}
