@@ -1,0 +1,53 @@
+{
+  "command": "python3 work/R32-T035/check.py",
+  "native_pytest_command": "pytest -c python-project-for-agentic-coding/pyproject.toml work/R32-T035/test_double_repeatability.py -q",
+  "python_version": "3.14.7",
+  "pytest_version": "9.1.1",
+  "ruff_version": "0.16.7",
+  "observable_dependencies": [],
+  "dependency_note": "double reads no clock, randomness, network, files, or UI; it is value * 2.",
+  "test_count": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "name": "smallest_valid_integer",
+      "source_precondition": "src/ai_agent_project/__init__.py:1-2",
+      "input": 0,
+      "fresh_equivalent_input": 0,
+      "expected": 0,
+      "actual": 0,
+      "repeat_actual": 0,
+      "result_type": "int",
+      "input_after_calls": 0,
+      "passed": true
+    },
+    {
+      "name": "ordinary_integer",
+      "source_precondition": "src/ai_agent_project/__init__.py:1-2",
+      "input": 21,
+      "fresh_equivalent_input": 21,
+      "expected": 42,
+      "actual": 42,
+      "repeat_actual": 42,
+      "result_type": "int",
+      "input_after_calls": 21,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_after_another_valid_input",
+      "source_precondition": "src/ai_agent_project/__init__.py:1-2",
+      "prior_input": 8,
+      "prior_expected": 16,
+      "prior_actual": 16,
+      "input": 21,
+      "expected": 42,
+      "actual": 42,
+      "result_type": "int",
+      "passed": true
+    }
+  ],
+  "all_cases_passed": true
+}
