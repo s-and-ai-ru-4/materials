@@ -1,0 +1,78 @@
+{
+  "all_passed": true,
+  "io_mock_passed": true,
+  "native_tests": {
+    "actual_command": "PYTHONPATH=/Users/kushalsingla/Desktop/sai/materials/python-pyproject-toml/snakesay-project /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest /Users/kushalsingla/Desktop/sai/materials/python-pyproject-toml/snakesay-project/tests/test_snake.py -v",
+    "test_count": 4
+  },
+  "results": [
+    {
+      "name": "smallest_valid_input",
+      "input": "",
+      "expected": "\n __\n(  )    \n \u203e\u203e",
+      "actual": "\n __\n(  )    \n \u203e\u203e",
+      "passed": true,
+      "preconditions": [
+        {
+          "source_line": 12,
+          "code": "def bubble(message):",
+          "precondition": "Parameter message accepts empty string without error."
+        },
+        {
+          "source_line": 13,
+          "code": "bubble_length = len(message) + 2",
+          "precondition": "len('') is 0, establishing bubble_length = 0 + 2 = 2."
+        },
+        {
+          "source_line": 14,
+          "code": "top_border = \"_\" * bubble_length",
+          "precondition": "Top border string is '__'."
+        },
+        {
+          "source_line": 15,
+          "code": "bottom_border = \"\u203e\" * bubble_length",
+          "precondition": "Bottom border string is '\u203e\u203e'."
+        },
+        {
+          "source_line": 16,
+          "code": "return f\"\\n {top_border}\\n( {message} )    \\n {bottom_border}\"",
+          "precondition": "Message row format is '(  )    ' with 4 trailing spaces."
+        }
+      ]
+    },
+    {
+      "name": "ordinary_input",
+      "input": "Hello World!",
+      "expected": "\n ______________\n( Hello World! )    \n \u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e",
+      "actual": "\n ______________\n( Hello World! )    \n \u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e\u203e",
+      "passed": true,
+      "preconditions": [
+        {
+          "source_line": 12,
+          "code": "def bubble(message):",
+          "precondition": "Parameter message accepts standard ASCII string 'Hello World!'."
+        },
+        {
+          "source_line": 13,
+          "code": "bubble_length = len(message) + 2",
+          "precondition": "len('Hello World!') is 12, establishing bubble_length = 12 + 2 = 14."
+        },
+        {
+          "source_line": 14,
+          "code": "top_border = \"_\" * bubble_length",
+          "precondition": "Top border string is '_' * 14."
+        },
+        {
+          "source_line": 15,
+          "code": "bottom_border = \"\u203e\" * bubble_length",
+          "precondition": "Bottom border string is '\u203e' * 14."
+        },
+        {
+          "source_line": 16,
+          "code": "return f\"\\n {top_border}\\n( {message} )    \\n {bottom_border}\"",
+          "precondition": "Message row format is '( Hello World! )    ' with 4 trailing spaces."
+        }
+      ]
+    }
+  ]
+}
