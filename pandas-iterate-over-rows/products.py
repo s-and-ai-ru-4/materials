@@ -25,3 +25,12 @@ products = (
     )
     .drop(columns="income")
 )
+
+# Empty-result and failure-path notes:
+# - Empty input (0-row CSV with headers): line 7 keeps `cumulative_sum = []`,
+#   line 9 executes 0 iterations, and line 16 / lines 20-27 yield an empty
+#   DataFrame with the cumulative income column attached.
+# - Missing column (`sales` or `unit_price`): line 10 (`product.sales *
+#   product.unit_price`) raises `AttributeError` before `cumulative_sum` appends.
+# - Missing CSV file: line 5 (`pd.read_csv("resources/products.csv")`) raises
+#   `FileNotFoundError`.

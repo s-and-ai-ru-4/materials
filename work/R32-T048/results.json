@@ -1,0 +1,152 @@
+{
+  "all_passed": true,
+  "native_tests": {
+    "actual_command": "PYTHONPATH=/Users/kushalsingla/Desktop/sai/materials/pandas-iterate-over-rows /Users/kushalsingla/Desktop/sai/materials/.venv/bin/python -m pytest /Users/kushalsingla/Desktop/sai/materials/pandas-iterate-over-rows/tests/test_products.py -v",
+    "test_count": 3
+  },
+  "results": [
+    {
+      "name": "smallest_valid_empty_dataframe",
+      "input": {
+        "columns": [
+          "month",
+          "sales",
+          "unit_price"
+        ],
+        "rows": []
+      },
+      "expected": {
+        "cumulative_sum": [],
+        "row_count": 0,
+        "columns": [
+          "month",
+          "sales",
+          "unit_price",
+          "cumulatative_income"
+        ]
+      },
+      "actual": {
+        "cumulative_sum": [],
+        "row_count": 0,
+        "columns": [
+          "month",
+          "sales",
+          "unit_price",
+          "cumulatative_income"
+        ]
+      },
+      "passed": true,
+      "preconditions": [
+        {
+          "source_line": 7,
+          "code": "cumulative_sum = []",
+          "precondition": "Accumulator starts empty."
+        },
+        {
+          "source_line": 9,
+          "code": "for product in products.itertuples():",
+          "precondition": "Zero-row DataFrame executes 0 loop iterations."
+        },
+        {
+          "source_line": 16,
+          "code": "products = products.assign(cumulative_income=cumulative_sum)",
+          "precondition": "Assigns empty cumulative_sum to 0-row DataFrame."
+        }
+      ]
+    },
+    {
+      "name": "missing_column_failure_branch",
+      "input": {
+        "columns": [
+          "month",
+          "sales"
+        ],
+        "rows": [
+          {
+            "month": "january",
+            "sales": 3
+          }
+        ]
+      },
+      "expected": {
+        "exception_type": "AttributeError",
+        "caller_state_preserved": true
+      },
+      "actual": {
+        "exception_type": "AttributeError",
+        "caller_state_preserved": true
+      },
+      "passed": true,
+      "preconditions": [
+        {
+          "source_line": 10,
+          "code": "income = product.sales * product.unit_price",
+          "precondition": "Namedtuple lacks unit_price attribute and raises AttributeError."
+        }
+      ]
+    },
+    {
+      "name": "ordinary_valid_input_after_failure",
+      "input": {
+        "rows": [
+          {
+            "month": "january",
+            "sales": 3,
+            "unit_price": 0.5
+          },
+          {
+            "month": "february",
+            "sales": 2,
+            "unit_price": 0.53
+          },
+          {
+            "month": "march",
+            "sales": 5,
+            "unit_price": 0.55
+          },
+          {
+            "month": "april",
+            "sales": 10,
+            "unit_price": 0.71
+          },
+          {
+            "month": "may",
+            "sales": 8,
+            "unit_price": 0.66
+          }
+        ]
+      },
+      "expected": {
+        "cumulative_sum": [
+          1.5,
+          2.56,
+          5.31,
+          12.41,
+          17.69
+        ]
+      },
+      "actual": {
+        "cumulative_sum": [
+          1.5,
+          2.56,
+          5.31,
+          12.41,
+          17.69
+        ]
+      },
+      "passed": true,
+      "preconditions": [
+        {
+          "source_line": 10,
+          "code": "income = product.sales * product.unit_price",
+          "precondition": "Per-row incomes: [1.50, 1.06, 2.75, 7.10, 5.28]."
+        },
+        {
+          "source_line": 11,
+          "code": "if cumulative_sum:",
+          "precondition": "First row hits else branch (line 14); subsequent rows hit if branch (line 12)."
+        }
+      ]
+    }
+  ]
+}
