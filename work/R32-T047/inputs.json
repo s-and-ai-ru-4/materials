@@ -1,0 +1,90 @@
+[
+  {
+    "name": "smallest_valid_regression_and_call",
+    "literal_input": {
+      "main_args": [],
+      "linregress_x": [
+        0.0,
+        1.0
+      ],
+      "linregress_y": [
+        5.0,
+        7.0
+      ]
+    },
+    "preconditions": [
+      {
+        "source_line": 13,
+        "code": "def main():",
+        "precondition": "Zero-argument call signature returns None."
+      },
+      {
+        "source_line": 43,
+        "code": "slope, intercept, r, *__ = scipy.stats.linregress(x, y)",
+        "precondition": "Smallest non-degenerate 2-point fit yields exact slope=2.0, intercept=5.0, r=1.0."
+      },
+      {
+        "source_line": 44,
+        "code": "line = f\"Regression line: y={intercept:.2f}+{slope:.2f}x, r={r:.2f}\"",
+        "precondition": "Formats exact legend string 'Regression line: y=5.00+2.00x, r=1.00'."
+      }
+    ],
+    "expected_output": {
+      "main_return": null,
+      "slope": 2.0,
+      "intercept": 5.0,
+      "r": 1.0,
+      "legend_label": "Regression line: y=5.00+2.00x, r=1.00"
+    }
+  },
+  {
+    "name": "ordinary_main_execution",
+    "literal_input": {
+      "seed": 0,
+      "n_points": 21
+    },
+    "preconditions": [
+      {
+        "source_line": 39,
+        "code": "np.random.seed(seed=0)",
+        "precondition": "Fixes NumPy RNG state to seed 0 before sampling."
+      },
+      {
+        "source_line": 40,
+        "code": "x = np.arange(21)",
+        "precondition": "Produces x = [0, 1, ..., 20]."
+      },
+      {
+        "source_line": 41,
+        "code": "y = 5 + 2 * x + 2 * np.random.randn(21)",
+        "precondition": "Produces y[0] = 8.528105 (6dp) and y[20] = 39.894020 (6dp)."
+      },
+      {
+        "source_line": 43,
+        "code": "slope, intercept, r, *__ = scipy.stats.linregress(x, y)",
+        "precondition": "Decisive state transition yields slope=1.815516..., intercept=7.686140..., r=0.986724...."
+      },
+      {
+        "source_line": 44,
+        "code": "line = f\"Regression line: y={intercept:.2f}+{slope:.2f}x, r={r:.2f}\"",
+        "precondition": "Formats label 'Regression line: y=7.69+1.82x, r=0.99'."
+      },
+      {
+        "source_line": 49,
+        "code": "ax.set_xlabel(\"x\"); ax.set_ylabel(\"y\")",
+        "precondition": "Sets x and y axis labels to ('x', 'y')."
+      }
+    ],
+    "expected_output": {
+      "xlabel": "x",
+      "ylabel": "y",
+      "series_labels": [
+        "Data points",
+        "Regression line: y=7.69+1.82x, r=0.99"
+      ],
+      "y_first_6dp": 8.528105,
+      "y_last_6dp": 39.89402,
+      "show_calls": 1
+    }
+  }
+]
