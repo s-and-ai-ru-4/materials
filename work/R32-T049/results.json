@@ -1,0 +1,162 @@
+{
+  "all_passed": true,
+  "native_tests": {
+    "actual_command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest /Users/kushalsingla/Desktop/sai/materials/hangman-pysimplegui/tests/test_hangman.py -v",
+    "test_count": 3
+  },
+  "results": [
+    {
+      "name": "smallest_valid_word",
+      "input": {
+        "word": "A",
+        "guesses": [
+          "Z",
+          "A"
+        ]
+      },
+      "expected": {
+        "initial": "_",
+        "after_Z": "_",
+        "wrong_after_Z": 1,
+        "head_center": [
+          100,
+          290
+        ],
+        "after_A": "A",
+        "is_over": true
+      },
+      "actual": {
+        "initial": "_",
+        "after_Z": "_",
+        "wrong_after_Z": 1,
+        "head_center": [
+          100,
+          290
+        ],
+        "after_A": "A",
+        "is_over": true
+      },
+      "passed": true,
+      "preconditions": [
+        {
+          "source_line": 145,
+          "code": "head = (100, 290)",
+          "precondition": "Wrong guess 1 draws circle centered at (100, 290) with radius 20."
+        },
+        {
+          "source_line": 187,
+          "code": "def _build_guessed_word(self):",
+          "precondition": "Single-letter word initializes to '_' and becomes 'A' after guessing 'A'."
+        }
+      ]
+    },
+    {
+      "name": "ordinary_word_with_torso_anchor",
+      "input": {
+        "word": "PYTHON",
+        "guesses": [
+          "P",
+          "Z",
+          "X"
+        ]
+      },
+      "expected": {
+        "initial": "_ _ _ _ _ _",
+        "after_P": "P _ _ _ _ _",
+        "wrong_after_X": 2,
+        "torso_segment": [
+          [
+            100,
+            270
+          ],
+          [
+            100,
+            170
+          ]
+        ]
+      },
+      "actual": {
+        "initial": "_ _ _ _ _ _",
+        "after_P": "P _ _ _ _ _",
+        "wrong_after_X": 2,
+        "torso_segment": [
+          [
+            100,
+            270
+          ],
+          [
+            100,
+            170
+          ]
+        ]
+      },
+      "passed": true,
+      "preconditions": [
+        {
+          "source_line": 145,
+          "code": "head = (100, 290)",
+          "precondition": "Wrong guess 1 ('Z') draws head at (100, 290)."
+        },
+        {
+          "source_line": 146,
+          "code": "torso = [((100, 270), (100, 170))]",
+          "precondition": "Wrong guess 2 ('X') draws torso line ((100, 270), (100, 170))."
+        }
+      ]
+    }
+  ],
+  "complexity_experiment": {
+    "input_size_variable": "L = len(self._target_word)",
+    "seed": 2601010197,
+    "repetitions": 5,
+    "all_correct": true,
+    "worst_case_claim": "Worst-case per turn: _build_guessed_word() iterates over all L characters and is_over() builds a set from L characters, giving O(L) time and O(L) auxiliary space (with _draw_hanged_man bounded at O(1) by MAX_WRONG_GUESSES = 6).",
+    "measurements": [
+      {
+        "input_size_L": 100,
+        "repetitions": 5,
+        "timings_ns": [
+          6875,
+          6209,
+          5083,
+          5334,
+          4834
+        ],
+        "median_ns": 5334,
+        "min_ns": 4834,
+        "max_ns": 6875,
+        "char_iterations_per_build": 100
+      },
+      {
+        "input_size_L": 1000,
+        "repetitions": 5,
+        "timings_ns": [
+          31625,
+          28459,
+          28708,
+          28083,
+          36833
+        ],
+        "median_ns": 28708,
+        "min_ns": 28083,
+        "max_ns": 36833,
+        "char_iterations_per_build": 1000
+      },
+      {
+        "input_size_L": 10000,
+        "repetitions": 5,
+        "timings_ns": [
+          239084,
+          262750,
+          250125,
+          236959,
+          258500
+        ],
+        "median_ns": 250125,
+        "min_ns": 236959,
+        "max_ns": 262750,
+        "char_iterations_per_build": 10000
+      }
+    ]
+  }
+}
