@@ -1,0 +1,119 @@
+{
+  "task": "R32-T042",
+  "target": "python-circular-imports/broken/main.py",
+  "native_test_command": "python -m unittest discover -s python-circular-imports/tests -p test_*.py -v",
+  "nonzero_test_count": 5,
+  "tool_versions": {
+    "python": "3.14.10",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "python-circular-imports/broken/main.py#L11 (baseline #L1)",
+      "rule": "from shop.product import Product triggers circular import on cold sys.modules"
+    },
+    {
+      "line": "python-circular-imports/broken/shop/product.py#L1",
+      "rule": "from shop.order import Order initiates cycle into shop.order"
+    },
+    {
+      "line": "python-circular-imports/broken/shop/order.py#L1",
+      "rule": "from shop.product import Product fails while shop.product lacks Product"
+    },
+    {
+      "line": "python-circular-imports/broken/main.py#L13-L17 (baseline #L3-L7)",
+      "rule": "Product('Laptop', 1000.0).order(1) + add_shipping() prints 1004.99 when pre-bound"
+    },
+    {
+      "line": "python-circular-imports/broken/shop/order.py#L3,L13,L15-L17",
+      "rule": "SHIPPING_FEE = 4.99; get_total() = product.price * quantity + sum(extras)"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/mahi/.gemini/antigravity/scratch/materials/.venv/bin/python -m ruff format --check python-circular-imports/broken/main.py python-circular-imports/tests/test_broken_main.py work/R32-T042/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/mahi/.gemini/antigravity/scratch/materials/.venv/bin/python -m ruff check python-circular-imports/broken/main.py python-circular-imports/tests/test_broken_main.py work/R32-T042/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "cold_main_import_circular_failure",
+      "partition": "unsupported_cold_cycle",
+      "inputs": {
+        "entry": "broken/main.py",
+        "prebound_modules": false
+      },
+      "expected": "ImportError: cannot import name 'Product' from partially initialized module 'shop.product' (most likely due to a circular import) (<ROOT>/python-circular-imports/broken/shop/product.py)",
+      "actual": "ImportError: cannot import name 'Product' from partially initialized module 'shop.product' (most likely due to a circular import) (<ROOT>/python-circular-imports/broken/shop/product.py)",
+      "precondition": "python-circular-imports/broken/main.py#L11 (baseline #L1) & shop/order.py#L1",
+      "passed": true
+    },
+    {
+      "name": "cold_order_first_circular_failure",
+      "partition": "unsupported_cold_cycle",
+      "inputs": {
+        "entry": "shop.order",
+        "prebound_modules": false
+      },
+      "expected": "ImportError: cannot import name 'Order' from partially initialized module 'shop.order' (most likely due to a circular import) (<ROOT>/python-circular-imports/broken/shop/order.py)",
+      "actual": "ImportError: cannot import name 'Order' from partially initialized module 'shop.order' (most likely due to a circular import) (<ROOT>/python-circular-imports/broken/shop/order.py)",
+      "precondition": "python-circular-imports/broken/shop/order.py#L1 & shop/product.py#L1",
+      "passed": true
+    },
+    {
+      "name": "prebound_ordinary_main_execution",
+      "partition": "valid_boundary_prebound",
+      "inputs": {
+        "entry": "broken/main.py",
+        "prebound_modules": true,
+        "product": "Laptop",
+        "price": 1000.0,
+        "quantity": 1
+      },
+      "expected": "1004.99",
+      "actual": "1004.99",
+      "precondition": "python-circular-imports/broken/main.py#L13-L17 (baseline #L3-L7)",
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_zero_price_zero_quantity",
+      "partition": "valid_boundary_domain_min",
+      "inputs": {
+        "name": "",
+        "price": 0.0,
+        "quantity": 0
+      },
+      "expected": {
+        "before_shipping": 0.0,
+        "after_shipping": 4.99
+      },
+      "actual": {
+        "before_shipping": 0.0,
+        "after_shipping": 4.99
+      },
+      "precondition": "python-circular-imports/broken/shop/order.py#L3,L15-L17",
+      "passed": true
+    },
+    {
+      "name": "valid_interior_quantity_two",
+      "partition": "valid_interior",
+      "inputs": {
+        "name": "Laptop",
+        "price": 1000.0,
+        "quantity": 2
+      },
+      "expected": 2004.99,
+      "actual": 2004.99,
+      "precondition": "python-circular-imports/broken/shop/order.py#L3,L15-L17",
+      "passed": true
+    }
+  ]
+}
