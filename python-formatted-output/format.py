@@ -1,3 +1,15 @@
+"""Examples of Python's format specification mini-language (f-strings and str.format).
+
+Representative result explanation:
+- ``f"{123:=+8d}"`` produces ``"+    123"`` because ``+`` always emits a sign,
+  ``=`` places fill padding after the sign and before the digits, and width
+  ``8`` inserts four spaces between ``"+"`` and ``"123"`` (compare
+  ``f"{123:+8d}"`` -> ``"    +123"``).
+- Executing this module emits 110 deterministic lines to stdout without
+  mutating any global state (``infinite``, ``not_a_number``, ``value``,
+  ``width``, ``precision``).
+"""
+
 print(f"{257:b}")
 print("{:b}".format(257))
 
