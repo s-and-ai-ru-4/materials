@@ -1,0 +1,16 @@
+{
+  "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_version_tuple": [
+    3,
+    14,
+    7,
+    "final",
+    0
+  ],
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "pytest": "pytest 9.2.0",
+  "git": "git version 2.54.0 (Apple Git-157)"
+}
