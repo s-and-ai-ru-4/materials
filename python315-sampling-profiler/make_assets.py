@@ -29,6 +29,20 @@ WALLPAPERS: Final = {
 
 
 def main() -> None:
+    """Generate deterministic mesh and wallpaper assets under ASSETS_DIR.
+
+    Invariants preserved for bounded valid configuration globals
+    (``SEGMENTS >= 3``, ``RING_POINTS >= 1``, ``TUBE_RADIUS > 0``,
+    ``WALLPAPER_SIZE >= 2``, and RGB channels in ``0..255``):
+    - Writes ``pretzel.mdl`` with ``SEGMENTS * RING_POINTS`` vertices at
+      distance ``TUBE_RADIUS`` from their segment centers and
+      ``2 * SEGMENTS * RING_POINTS`` 1-based triangular faces.
+    - Writes each ``WALLPAPERS`` entry as a ``P6`` PPM image with exact
+      payload length ``3 * WALLPAPER_SIZE * WALLPAPER_SIZE``.
+    - Leaves ``WALLPAPERS`` unmutated and produces byte-identical outputs
+      across repeated calls. Smallest invalid boundary: ``WALLPAPER_SIZE = 1``
+      raises ``ZeroDivisionError`` in ``y / (size - 1)``.
+    """
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     write_mesh(ASSETS_DIR / "pretzel.mdl")
     for name, (top, bottom, glow) in WALLPAPERS.items():

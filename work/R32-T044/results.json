@@ -1,0 +1,197 @@
+{
+  "task": "R32-T044",
+  "target": "python315-sampling-profiler/make_assets.py:main",
+  "native_test_command": "python -m unittest discover -s python315-sampling-profiler/tests -p test_*.py -v",
+  "nonzero_test_count": 4,
+  "seeded_property_cases": 100,
+  "seed": 42,
+  "broken_invariant_temp_copy_exit_code": 1,
+  "tool_versions": {
+    "python": "3.14.10",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "python315-sampling-profiler/make_assets.py#L17",
+      "rule": "ASSETS_DIR defines target directory for pretzel.mdl and wallpapers"
+    },
+    {
+      "line": "python315-sampling-profiler/make_assets.py#L31-L49 (baseline #L31-L35)",
+      "rule": "main() creates ASSETS_DIR, writes pretzel.mdl, and writes each WALLPAPERS entry"
+    },
+    {
+      "line": "python315-sampling-profiler/make_assets.py#L68-L72 (baseline #L54-L58)",
+      "rule": "Source anchor lights = [(size * 0.25, ...), (size * 0.7, ...), (size * 0.45, ...)]"
+    },
+    {
+      "line": "python315-sampling-profiler/make_assets.py#L75 (baseline #L61)",
+      "rule": "vertical = y / (size - 1) requires WALLPAPER_SIZE >= 2"
+    },
+    {
+      "line": "python315-sampling-profiler/make_assets.py#L83-L86 (baseline #L69-L72)",
+      "rule": "RGB channels must be integers in 0..255 for P6 PPM output"
+    },
+    {
+      "line": "python315-sampling-profiler/make_assets.py#L93-L98 (baseline #L79-L84)",
+      "rule": "Source anchor vertices = [] and tangent differences require SEGMENTS >= 3"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/mahi/.gemini/antigravity/scratch/materials/.venv/bin/python -m ruff format --check python315-sampling-profiler/make_assets.py python315-sampling-profiler/tests/test_make_assets.py work/R32-T044/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/mahi/.gemini/antigravity/scratch/materials/.venv/bin/python -m ruff check python315-sampling-profiler/make_assets.py python315-sampling-profiler/tests/test_make_assets.py work/R32-T044/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": {
+        "SEGMENTS": 3,
+        "RING_POINTS": 3,
+        "TUBE_RADIUS": 0.5,
+        "WALLPAPER_SIZE": 2,
+        "WALLPAPERS": {
+          "tiny.ppm": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              100,
+              150,
+              200
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "write_order": [
+          "pretzel.mdl",
+          "tiny.ppm"
+        ],
+        "vertex_count": 9,
+        "face_count": 18,
+        "tiny_ppm_bytes": [
+          80,
+          54,
+          10,
+          50,
+          32,
+          50,
+          10,
+          50,
+          53,
+          53,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          255,
+          255,
+          255,
+          240,
+          245,
+          250
+        ]
+      },
+      "actual": {
+        "write_order": [
+          "pretzel.mdl",
+          "tiny.ppm"
+        ],
+        "vertex_count": 9,
+        "face_count": 18,
+        "tiny_ppm_bytes": [
+          80,
+          54,
+          10,
+          50,
+          32,
+          50,
+          10,
+          50,
+          53,
+          53,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          255,
+          255,
+          255,
+          240,
+          245,
+          250
+        ]
+      },
+      "precondition": "python315-sampling-profiler/make_assets.py#L75 & #L93-L98",
+      "passed": true
+    },
+    {
+      "name": "ordinary_default_input",
+      "inputs": {
+        "SEGMENTS": 240,
+        "RING_POINTS": 16,
+        "TUBE_RADIUS": 0.62,
+        "WALLPAPER_SIZE": 512,
+        "wallpapers": [
+          "bakery_dawn.ppm",
+          "bakery_noon.ppm",
+          "bakery_dusk.ppm"
+        ]
+      },
+      "expected": {
+        "write_order": [
+          "pretzel.mdl",
+          "bakery_dawn.ppm",
+          "bakery_noon.ppm",
+          "bakery_dusk.ppm"
+        ],
+        "vertex_count": 3840,
+        "face_count": 7680,
+        "ppm_byte_lengths": {
+          "bakery_dawn.ppm": 786447,
+          "bakery_noon.ppm": 786447,
+          "bakery_dusk.ppm": 786447
+        }
+      },
+      "actual": {
+        "write_order": [
+          "pretzel.mdl",
+          "bakery_dawn.ppm",
+          "bakery_noon.ppm",
+          "bakery_dusk.ppm"
+        ],
+        "vertex_count": 3840,
+        "face_count": 7680,
+        "ppm_byte_lengths": {
+          "bakery_dawn.ppm": 786447,
+          "bakery_noon.ppm": 786447,
+          "bakery_dusk.ppm": 786447
+        }
+      },
+      "precondition": "python315-sampling-profiler/make_assets.py#L19-L49",
+      "passed": true
+    }
+  ]
+}
