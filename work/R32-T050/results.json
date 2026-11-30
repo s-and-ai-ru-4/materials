@@ -1,0 +1,15 @@
+{
+  "all_passed": true,
+  "clean_source_has_no_mutant": true,
+  "native_tests": {
+    "actual_command": "PYTHONPATH=/Users/kushalsingla/Desktop/sai/materials/python-get-all-files-in-directory /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest /Users/kushalsingla/Desktop/sai/materials/python-get-all-files-in-directory/tests/test_examples.py -v",
+    "test_count": 3
+  },
+  "mutation_check": {
+    "mutant_description": "Replace first `set(item.parts).isdisjoint(SKIP_DIRS)` with `item.name not in SKIP_DIRS` in temporary copy.",
+    "original_returncode": 0,
+    "mutant_returncode": 1,
+    "killed": true,
+    "mutant_failure_excerpt": "E         \nE         Full diff: (-: missing in left side, +: extra in left side)\nE           [\nE               (\nE                   PosixPath('large_dir/keep.txt'),...\nE         \nE         ...Full output truncated, use '-vv' to show\n\npython-get-all-files-in-directory/tests/test_examples.py:192: AssertionError\n=========================== short test summary info ============================\nFAILED python-get-all-files-in-directory/tests/test_examples.py::test_skip_dirs_excludes_nested_descendants\n======================= 1 failed, 2 deselected in 0.03s ========================"
+  }
+}

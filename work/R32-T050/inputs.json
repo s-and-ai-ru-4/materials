@@ -1,0 +1,71 @@
+[
+  {
+    "name": "smallest_valid_empty_directories",
+    "literal_input": {
+      "desktop_all": [],
+      "large_all": [],
+      "SKIP_DIRS": [
+        "temp",
+        "temporary_files",
+        "logs"
+      ]
+    },
+    "preconditions": [
+      {
+        "source_line": 7,
+        "code": "desktop = pathlib.Path(\"Desktop\")",
+        "precondition": "Empty Desktop iterdir/glob yields []."
+      },
+      {
+        "source_line": 64,
+        "code": "SKIP_DIRS = [\"temp\", \"temporary_files\", \"logs\"]",
+        "precondition": "Anchor constant preserved unchanged."
+      },
+      {
+        "source_line": 65,
+        "code": "large_dir = pathlib.Path(\"large_dir\")",
+        "precondition": "Empty large_dir rglob yields []."
+      }
+    ],
+    "expected_output": {
+      "pp_call_count": 15,
+      "comprehension_kept": [],
+      "filter_kept": []
+    }
+  },
+  {
+    "name": "ordinary_tree_and_nested_skip_dirs",
+    "literal_input": {
+      "large_all": [
+        "large_dir/keep.txt",
+        "large_dir/temp",
+        "large_dir/temp/secret.txt",
+        "large_dir/logs/app.log",
+        "large_dir/temporary_files/draft.md"
+      ]
+    },
+    "preconditions": [
+      {
+        "source_line": 72,
+        "code": "if set(item.parts).isdisjoint(SKIP_DIRS):",
+        "precondition": "Loop filter excludes nested paths under temp/logs/temporary_files."
+      },
+      {
+        "source_line": 80,
+        "code": "if set(item.parts).isdisjoint(SKIP_DIRS)",
+        "precondition": "Comprehension filter excludes nested paths under SKIP_DIRS."
+      },
+      {
+        "source_line": 88,
+        "code": "lambda item: set(item.parts).isdisjoint(SKIP_DIRS)",
+        "precondition": "filter() excludes nested paths under SKIP_DIRS."
+      }
+    ],
+    "expected_output": {
+      "kept": [
+        "large_dir/keep.txt"
+      ],
+      "mutant_killed": true
+    }
+  }
+]
