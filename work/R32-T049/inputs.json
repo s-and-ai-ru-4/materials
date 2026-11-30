@@ -1,0 +1,73 @@
+[
+  {
+    "name": "smallest_valid_word",
+    "literal_input": {
+      "word": "A",
+      "guesses": [
+        "Z",
+        "A"
+      ]
+    },
+    "preconditions": [
+      {
+        "source_line": 145,
+        "code": "head = (100, 290)",
+        "precondition": "Wrong guess 1 draws circle centered at (100, 290) with radius 20."
+      },
+      {
+        "source_line": 187,
+        "code": "def _build_guessed_word(self):",
+        "precondition": "Single-letter word initializes to '_' and becomes 'A' after guessing 'A'."
+      }
+    ],
+    "expected_output": {
+      "initial": "_",
+      "after_Z": "_",
+      "wrong_after_Z": 1,
+      "head_center": [
+        100,
+        290
+      ],
+      "after_A": "A",
+      "is_over": true
+    }
+  },
+  {
+    "name": "ordinary_word_with_torso_anchor",
+    "literal_input": {
+      "word": "PYTHON",
+      "guesses": [
+        "P",
+        "Z",
+        "X"
+      ]
+    },
+    "preconditions": [
+      {
+        "source_line": 145,
+        "code": "head = (100, 290)",
+        "precondition": "Wrong guess 1 ('Z') draws head at (100, 290)."
+      },
+      {
+        "source_line": 146,
+        "code": "torso = [((100, 270), (100, 170))]",
+        "precondition": "Wrong guess 2 ('X') draws torso line ((100, 270), (100, 170))."
+      }
+    ],
+    "expected_output": {
+      "initial": "_ _ _ _ _ _",
+      "after_P": "P _ _ _ _ _",
+      "wrong_after_X": 2,
+      "torso_segment": [
+        [
+          100,
+          270
+        ],
+        [
+          100,
+          170
+        ]
+      ]
+    }
+  }
+]
