@@ -1,0 +1,244 @@
+{
+  "task": "R32-T041",
+  "target": "python-list/chunks.py:split_list",
+  "native_test_command": "python -m unittest discover -s python-list/tests -p test_*.py -v",
+  "nonzero_test_count": 10,
+  "tool_versions": {
+    "python": "3.14.10",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "python-list/chunks.py#L1",
+      "rule": "Public signature split_list(list_object, chunk_size)"
+    },
+    {
+      "line": "python-list/chunks.py#L13 (baseline #L2)",
+      "rule": "Source anchor chunks = [] initializes a fresh outer list per call"
+    },
+    {
+      "line": "python-list/chunks.py#L14 (baseline #L3)",
+      "rule": "range(0, len(list_object), chunk_size) requires __len__, integer chunk_size, and chunk_size != 0"
+    },
+    {
+      "line": "python-list/chunks.py#L16 (baseline #L5)",
+      "rule": "list_object[start:stop] requires sliceable sequence input"
+    },
+    {
+      "line": "python-list/chunks.py#L17 (baseline #L6)",
+      "rule": "Returns accumulated list of slices without mutating input"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/mahi/.gemini/antigravity/scratch/materials/.venv/bin/python -m ruff format --check python-list/chunks.py python-list/tests/test_chunks.py work/R32-T041/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/mahi/.gemini/antigravity/scratch/materials/.venv/bin/python -m ruff check python-list/chunks.py python-list/tests/test_chunks.py work/R32-T041/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "smallest_valid_empty_list",
+      "inputs": {
+        "list_object": [],
+        "chunk_size": 1
+      },
+      "expected": [],
+      "actual": [],
+      "precondition": "python-list/chunks.py#L13 (chunks = []) & #L14 (range(0, 0, 1))",
+      "passed": true
+    },
+    {
+      "name": "smallest_nonempty_input",
+      "inputs": {
+        "list_object": [
+          1
+        ],
+        "chunk_size": 1
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "precondition": "python-list/chunks.py#L14-L16",
+      "passed": true
+    },
+    {
+      "name": "ordinary_uneven_input",
+      "inputs": {
+        "list_object": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "chunk_size": 2
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "precondition": "python-list/chunks.py#L14-L17",
+      "passed": true
+    },
+    {
+      "name": "repeated_values_input",
+      "inputs": {
+        "list_object": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "chunk_size": 2
+      },
+      "expected": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "actual": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "precondition": "python-list/chunks.py#L16 preserves duplicate elements",
+      "passed": true
+    },
+    {
+      "name": "negative_step_boundary",
+      "inputs": {
+        "list_object": [
+          1,
+          2,
+          3
+        ],
+        "chunk_size": -1
+      },
+      "expected": [],
+      "actual": [],
+      "precondition": "python-list/chunks.py#L14 empty forward range when chunk_size < 0",
+      "passed": true
+    },
+    {
+      "name": "zero_chunk_size_boundary",
+      "inputs": {
+        "list_object": [
+          1,
+          2,
+          3
+        ],
+        "chunk_size": 0
+      },
+      "expected": "ValueError: range() arg 3 must not be zero",
+      "actual": "ValueError: range() arg 3 must not be zero",
+      "precondition": "python-list/chunks.py#L14 range(..., 0) raises ValueError",
+      "passed": true
+    },
+    {
+      "name": "input_non_mutation_and_fresh_output",
+      "inputs": {
+        "list_object": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "chunk_size": 2
+      },
+      "expected": {
+        "input_after": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh_second_call": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "actual": {
+        "input_after": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh_second_call": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "precondition": "python-list/chunks.py#L13 allocates fresh chunks = [] per call",
+      "passed": true
+    }
+  ]
+}
