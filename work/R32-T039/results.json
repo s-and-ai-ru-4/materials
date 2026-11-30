@@ -1,0 +1,154 @@
+{
+  "task": "R32-T039",
+  "target": "python-list-comprehension/map.py:get_price_with_tax",
+  "input_size_variable": "n = len(batch) prices passed to map(get_price_with_tax, batch)",
+  "complexity_claim": "Worst-case O(1) time and O(1) auxiliary space per call; worst-case O(n) time and O(n) output space over n prices.",
+  "seed": 2601010232,
+  "native_test_command": "python -m unittest discover -s python-list-comprehension/tests -p test_*.py -v",
+  "nonzero_test_count": 4,
+  "tool_versions": {
+    "python": "3.13.18",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "python-list-comprehension/map.py#L1",
+      "rule": "Source fixture anchor prices = [1.09, 23.56, 57.84, 4.56, 6.78]"
+    },
+    {
+      "line": "python-list-comprehension/map.py#L2",
+      "rule": "TAX_RATE = 0.08 establishes constant multiplier 1.08"
+    },
+    {
+      "line": "python-list-comprehension/map.py#L5-L9 (baseline #L5-L6)",
+      "rule": "get_price_with_tax(price) returns price * (1 + TAX_RATE) in O(1) per call"
+    },
+    {
+      "line": "python-list-comprehension/map.py#L12-L13 (baseline #L9-L10)",
+      "rule": "map(get_price_with_tax, prices) evaluates across n = len(prices) inputs"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff format --check python-list-comprehension/map.py python-list-comprehension/tests/test_map.py work/R32-T039/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff check python-list-comprehension/map.py python-list-comprehension/tests/test_map.py work/R32-T039/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": {
+        "price": 0.0
+      },
+      "expected": 0.0,
+      "actual": 0.0,
+      "precondition": "python-list-comprehension/map.py#L2, #L9 (0.0 * 1.08 == 0.0)",
+      "passed": true
+    },
+    {
+      "name": "ordinary_anchor_price",
+      "inputs": {
+        "price": 23.56
+      },
+      "expected": 25.4448,
+      "actual": 25.4448,
+      "precondition": "python-list-comprehension/map.py#L1, #L2, #L9 (23.56 * 1.08 == 25.4448)",
+      "passed": true
+    },
+    {
+      "name": "anchor_batch_prices",
+      "inputs": {
+        "prices": [
+          1.09,
+          23.56,
+          57.84,
+          4.56,
+          6.78
+        ]
+      },
+      "expected": [
+        1.1772,
+        25.4448,
+        62.4672,
+        4.9248,
+        7.3224
+      ],
+      "actual": [
+        1.1772000000000002,
+        25.4448,
+        62.467200000000005,
+        4.9248,
+        7.322400000000001
+      ],
+      "precondition": "python-list-comprehension/map.py#L1, #L12",
+      "passed": true
+    }
+  ],
+  "scaling_measurements": [
+    {
+      "n": 1000,
+      "repetitions": 5,
+      "calls_per_run": 1000,
+      "scalar_ops_per_run": 2000,
+      "durations_ns": [
+        39791,
+        33541,
+        26500,
+        28417,
+        27292
+      ],
+      "median_ns": 28417,
+      "min_ns": 26500,
+      "max_ns": 39791,
+      "range_ns": 13291,
+      "median_ns_per_item": 28.42,
+      "correctness_passed": true
+    },
+    {
+      "n": 10000,
+      "repetitions": 5,
+      "calls_per_run": 10000,
+      "scalar_ops_per_run": 20000,
+      "durations_ns": [
+        260459,
+        263666,
+        266792,
+        288750,
+        254000
+      ],
+      "median_ns": 263666,
+      "min_ns": 254000,
+      "max_ns": 288750,
+      "range_ns": 34750,
+      "median_ns_per_item": 26.37,
+      "correctness_passed": true
+    },
+    {
+      "n": 50000,
+      "repetitions": 5,
+      "calls_per_run": 50000,
+      "scalar_ops_per_run": 100000,
+      "durations_ns": [
+        1357542,
+        1319458,
+        1278042,
+        1344916,
+        1432291
+      ],
+      "median_ns": 1344916,
+      "min_ns": 1278042,
+      "max_ns": 1432291,
+      "range_ns": 154249,
+      "median_ns_per_item": 26.9,
+      "correctness_passed": true
+    }
+  ]
+}
