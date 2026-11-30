@@ -1,0 +1,7648 @@
+{
+  "command": "python3 work/R32-T034/check.py",
+  "native_pytest_command": "pytest -c ai-python-test-generation/bookstore-project/pyproject.toml work/R32-T034/test_catalog_invariant.py -q",
+  "python_version": "3.14.7",
+  "pytest_version": "9.1.1",
+  "ruff_version": "0.14.1",
+  "seed": 2601010430,
+  "generated_case_count": 100,
+  "test_count": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "smallest_order_sensitive_example": {
+    "input": {
+      "records": [
+        {
+          "isbn": "A",
+          "title": "First",
+          "author": "Ada Author",
+          "price": "1.00"
+        },
+        {
+          "isbn": "B",
+          "title": "Second",
+          "author": "Ada Author",
+          "price": "2.00"
+        }
+      ],
+      "author": "Ada Author"
+    },
+    "expected": [
+      {
+        "isbn": "A",
+        "title": "First",
+        "author": "Ada Author",
+        "price": "1.00"
+      },
+      {
+        "isbn": "B",
+        "title": "Second",
+        "author": "Ada Author",
+        "price": "2.00"
+      }
+    ],
+    "reversed_mutant_output": [
+      {
+        "isbn": "B",
+        "title": "Second",
+        "author": "Ada Author",
+        "price": "2.00"
+      },
+      {
+        "isbn": "A",
+        "title": "First",
+        "author": "Ada Author",
+        "price": "1.00"
+      }
+    ],
+    "mutant_is_detected": true
+  },
+  "cases": [
+    {
+      "name": "smallest_empty_catalog",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [],
+        "author": "Ada Author"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "ordinary_catalog_order",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "B",
+            "title": "Second",
+            "author": "Ada Author",
+            "price": "2.00"
+          },
+          {
+            "isbn": "A",
+            "title": "First",
+            "author": "Grace Writer",
+            "price": "1.00"
+          },
+          {
+            "isbn": "C",
+            "title": "Third",
+            "author": "Ada Author",
+            "price": "3.00"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "B",
+          "title": "Second",
+          "author": "Ada Author",
+          "price": "2.00"
+        },
+        {
+          "isbn": "C",
+          "title": "Third",
+          "author": "Ada Author",
+          "price": "3.00"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "B",
+          "title": "Second",
+          "author": "Ada Author",
+          "price": "2.00"
+        },
+        {
+          "isbn": "C",
+          "title": "Third",
+          "author": "Ada Author",
+          "price": "3.00"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "B",
+          "title": "Second",
+          "author": "Ada Author",
+          "price": "2.00"
+        },
+        {
+          "isbn": "C",
+          "title": "Third",
+          "author": "Ada Author",
+          "price": "3.00"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_000",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "000-00",
+            "title": "Book 0-0",
+            "author": "Grace Writer",
+            "price": "58.25"
+          },
+          {
+            "isbn": "000-01",
+            "title": "Book 0-1",
+            "author": "Ada Author",
+            "price": "89.94"
+          },
+          {
+            "isbn": "000-02",
+            "title": "Book 0-2",
+            "author": "Grace Writer",
+            "price": "1.19"
+          },
+          {
+            "isbn": "000-03",
+            "title": "Book 0-3",
+            "author": "Ada Author",
+            "price": "2.39"
+          },
+          {
+            "isbn": "000-04",
+            "title": "Book 0-4",
+            "author": "Grace Writer",
+            "price": "17.08"
+          },
+          {
+            "isbn": "000-05",
+            "title": "Book 0-5",
+            "author": "Ada Author",
+            "price": "26.98"
+          },
+          {
+            "isbn": "000-06",
+            "title": "Book 0-6",
+            "author": "Grace Writer",
+            "price": "67.61"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_001",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "001-00",
+            "title": "Book 1-0",
+            "author": "Grace Writer",
+            "price": "57.97"
+          },
+          {
+            "isbn": "001-01",
+            "title": "Book 1-1",
+            "author": "Grace Writer",
+            "price": "85.00"
+          },
+          {
+            "isbn": "001-02",
+            "title": "Book 1-2",
+            "author": "Grace Writer",
+            "price": "6.94"
+          },
+          {
+            "isbn": "001-03",
+            "title": "Book 1-3",
+            "author": "Ada Author",
+            "price": "38.32"
+          },
+          {
+            "isbn": "001-04",
+            "title": "Book 1-4",
+            "author": "Ada Author",
+            "price": "66.54"
+          },
+          {
+            "isbn": "001-05",
+            "title": "Book 1-5",
+            "author": "Grace Writer",
+            "price": "36.90"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "001-03",
+          "title": "Book 1-3",
+          "author": "Ada Author",
+          "price": "38.32"
+        },
+        {
+          "isbn": "001-04",
+          "title": "Book 1-4",
+          "author": "Ada Author",
+          "price": "66.54"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "001-03",
+          "title": "Book 1-3",
+          "author": "Ada Author",
+          "price": "38.32"
+        },
+        {
+          "isbn": "001-04",
+          "title": "Book 1-4",
+          "author": "Ada Author",
+          "price": "66.54"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "001-03",
+          "title": "Book 1-3",
+          "author": "Ada Author",
+          "price": "38.32"
+        },
+        {
+          "isbn": "001-04",
+          "title": "Book 1-4",
+          "author": "Ada Author",
+          "price": "66.54"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_002",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [],
+        "author": "Ada Author"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_003",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "003-00",
+            "title": "Book 3-0",
+            "author": "Ada Author",
+            "price": "47.14"
+          },
+          {
+            "isbn": "003-01",
+            "title": "Book 3-1",
+            "author": "Ada Author",
+            "price": "69.98"
+          },
+          {
+            "isbn": "003-02",
+            "title": "Book 3-2",
+            "author": "Ada Author",
+            "price": "62.13"
+          },
+          {
+            "isbn": "003-03",
+            "title": "Book 3-3",
+            "author": "Grace Writer",
+            "price": "81.35"
+          },
+          {
+            "isbn": "003-04",
+            "title": "Book 3-4",
+            "author": "Ada Author",
+            "price": "6.93"
+          },
+          {
+            "isbn": "003-05",
+            "title": "Book 3-5",
+            "author": "Grace Writer",
+            "price": "77.57"
+          },
+          {
+            "isbn": "003-06",
+            "title": "Book 3-6",
+            "author": "Ada Author",
+            "price": "56.99"
+          },
+          {
+            "isbn": "003-07",
+            "title": "Book 3-7",
+            "author": "Ada Author",
+            "price": "39.89"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "003-03",
+          "title": "Book 3-3",
+          "author": "Grace Writer",
+          "price": "81.35"
+        },
+        {
+          "isbn": "003-05",
+          "title": "Book 3-5",
+          "author": "Grace Writer",
+          "price": "77.57"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "003-03",
+          "title": "Book 3-3",
+          "author": "Grace Writer",
+          "price": "81.35"
+        },
+        {
+          "isbn": "003-05",
+          "title": "Book 3-5",
+          "author": "Grace Writer",
+          "price": "77.57"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "003-03",
+          "title": "Book 3-3",
+          "author": "Grace Writer",
+          "price": "81.35"
+        },
+        {
+          "isbn": "003-05",
+          "title": "Book 3-5",
+          "author": "Grace Writer",
+          "price": "77.57"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_004",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "004-00",
+            "title": "Book 4-0",
+            "author": "Ada Author",
+            "price": "23.99"
+          },
+          {
+            "isbn": "004-01",
+            "title": "Book 4-1",
+            "author": "Grace Writer",
+            "price": "9.01"
+          },
+          {
+            "isbn": "004-02",
+            "title": "Book 4-2",
+            "author": "Ada Author",
+            "price": "36.94"
+          },
+          {
+            "isbn": "004-03",
+            "title": "Book 4-3",
+            "author": "Grace Writer",
+            "price": "7.61"
+          },
+          {
+            "isbn": "004-04",
+            "title": "Book 4-4",
+            "author": "Ada Author",
+            "price": "42.24"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "004-00",
+          "title": "Book 4-0",
+          "author": "Ada Author",
+          "price": "23.99"
+        },
+        {
+          "isbn": "004-02",
+          "title": "Book 4-2",
+          "author": "Ada Author",
+          "price": "36.94"
+        },
+        {
+          "isbn": "004-04",
+          "title": "Book 4-4",
+          "author": "Ada Author",
+          "price": "42.24"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "004-00",
+          "title": "Book 4-0",
+          "author": "Ada Author",
+          "price": "23.99"
+        },
+        {
+          "isbn": "004-02",
+          "title": "Book 4-2",
+          "author": "Ada Author",
+          "price": "36.94"
+        },
+        {
+          "isbn": "004-04",
+          "title": "Book 4-4",
+          "author": "Ada Author",
+          "price": "42.24"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "004-00",
+          "title": "Book 4-0",
+          "author": "Ada Author",
+          "price": "23.99"
+        },
+        {
+          "isbn": "004-02",
+          "title": "Book 4-2",
+          "author": "Ada Author",
+          "price": "36.94"
+        },
+        {
+          "isbn": "004-04",
+          "title": "Book 4-4",
+          "author": "Ada Author",
+          "price": "42.24"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_005",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "005-00",
+            "title": "Book 5-0",
+            "author": "Grace Writer",
+            "price": "95.59"
+          },
+          {
+            "isbn": "005-01",
+            "title": "Book 5-1",
+            "author": "Ada Author",
+            "price": "10.79"
+          },
+          {
+            "isbn": "005-02",
+            "title": "Book 5-2",
+            "author": "Grace Writer",
+            "price": "82.77"
+          },
+          {
+            "isbn": "005-03",
+            "title": "Book 5-3",
+            "author": "Ada Author",
+            "price": "5.42"
+          },
+          {
+            "isbn": "005-04",
+            "title": "Book 5-4",
+            "author": "Grace Writer",
+            "price": "1.26"
+          },
+          {
+            "isbn": "005-05",
+            "title": "Book 5-5",
+            "author": "Ada Author",
+            "price": "72.99"
+          },
+          {
+            "isbn": "005-06",
+            "title": "Book 5-6",
+            "author": "Ada Author",
+            "price": "53.27"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_006",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "006-00",
+            "title": "Book 6-0",
+            "author": "Ada Author",
+            "price": "14.18"
+          },
+          {
+            "isbn": "006-01",
+            "title": "Book 6-1",
+            "author": "Grace Writer",
+            "price": "7.23"
+          },
+          {
+            "isbn": "006-02",
+            "title": "Book 6-2",
+            "author": "Ada Author",
+            "price": "95.28"
+          },
+          {
+            "isbn": "006-03",
+            "title": "Book 6-3",
+            "author": "Ada Author",
+            "price": "14.55"
+          },
+          {
+            "isbn": "006-04",
+            "title": "Book 6-4",
+            "author": "Ada Author",
+            "price": "44.30"
+          },
+          {
+            "isbn": "006-05",
+            "title": "Book 6-5",
+            "author": "Grace Writer",
+            "price": "72.75"
+          },
+          {
+            "isbn": "006-06",
+            "title": "Book 6-6",
+            "author": "Grace Writer",
+            "price": "99.66"
+          },
+          {
+            "isbn": "006-07",
+            "title": "Book 6-7",
+            "author": "Grace Writer",
+            "price": "71.43"
+          },
+          {
+            "isbn": "006-08",
+            "title": "Book 6-8",
+            "author": "Grace Writer",
+            "price": "34.17"
+          },
+          {
+            "isbn": "006-09",
+            "title": "Book 6-9",
+            "author": "Ada Author",
+            "price": "56.16"
+          },
+          {
+            "isbn": "006-10",
+            "title": "Book 6-10",
+            "author": "Grace Writer",
+            "price": "49.24"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_007",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "007-00",
+            "title": "Book 7-0",
+            "author": "Ada Author",
+            "price": "43.13"
+          },
+          {
+            "isbn": "007-01",
+            "title": "Book 7-1",
+            "author": "Grace Writer",
+            "price": "95.54"
+          },
+          {
+            "isbn": "007-02",
+            "title": "Book 7-2",
+            "author": "Grace Writer",
+            "price": "27.91"
+          },
+          {
+            "isbn": "007-03",
+            "title": "Book 7-3",
+            "author": "Grace Writer",
+            "price": "74.03"
+          },
+          {
+            "isbn": "007-04",
+            "title": "Book 7-4",
+            "author": "Grace Writer",
+            "price": "77.94"
+          },
+          {
+            "isbn": "007-05",
+            "title": "Book 7-5",
+            "author": "Ada Author",
+            "price": "70.49"
+          },
+          {
+            "isbn": "007-06",
+            "title": "Book 7-6",
+            "author": "Grace Writer",
+            "price": "63.19"
+          },
+          {
+            "isbn": "007-07",
+            "title": "Book 7-7",
+            "author": "Grace Writer",
+            "price": "52.35"
+          },
+          {
+            "isbn": "007-08",
+            "title": "Book 7-8",
+            "author": "Ada Author",
+            "price": "8.15"
+          },
+          {
+            "isbn": "007-09",
+            "title": "Book 7-9",
+            "author": "Grace Writer",
+            "price": "54.96"
+          },
+          {
+            "isbn": "007-10",
+            "title": "Book 7-10",
+            "author": "Grace Writer",
+            "price": "22.20"
+          },
+          {
+            "isbn": "007-11",
+            "title": "Book 7-11",
+            "author": "Grace Writer",
+            "price": "54.96"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_008",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "008-00",
+            "title": "Book 8-0",
+            "author": "Grace Writer",
+            "price": "24.43"
+          },
+          {
+            "isbn": "008-01",
+            "title": "Book 8-1",
+            "author": "Ada Author",
+            "price": "31.59"
+          },
+          {
+            "isbn": "008-02",
+            "title": "Book 8-2",
+            "author": "Ada Author",
+            "price": "46.65"
+          },
+          {
+            "isbn": "008-03",
+            "title": "Book 8-3",
+            "author": "Grace Writer",
+            "price": "27.29"
+          },
+          {
+            "isbn": "008-04",
+            "title": "Book 8-4",
+            "author": "Ada Author",
+            "price": "99.67"
+          },
+          {
+            "isbn": "008-05",
+            "title": "Book 8-5",
+            "author": "Ada Author",
+            "price": "70.14"
+          },
+          {
+            "isbn": "008-06",
+            "title": "Book 8-6",
+            "author": "Grace Writer",
+            "price": "88.40"
+          },
+          {
+            "isbn": "008-07",
+            "title": "Book 8-7",
+            "author": "Grace Writer",
+            "price": "75.37"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_009",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "009-00",
+            "title": "Book 9-0",
+            "author": "Ada Author",
+            "price": "87.17"
+          },
+          {
+            "isbn": "009-01",
+            "title": "Book 9-1",
+            "author": "Grace Writer",
+            "price": "82.58"
+          },
+          {
+            "isbn": "009-02",
+            "title": "Book 9-2",
+            "author": "Grace Writer",
+            "price": "82.53"
+          },
+          {
+            "isbn": "009-03",
+            "title": "Book 9-3",
+            "author": "Grace Writer",
+            "price": "8.37"
+          },
+          {
+            "isbn": "009-04",
+            "title": "Book 9-4",
+            "author": "Grace Writer",
+            "price": "99.80"
+          },
+          {
+            "isbn": "009-05",
+            "title": "Book 9-5",
+            "author": "Grace Writer",
+            "price": "0.93"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "009-00",
+          "title": "Book 9-0",
+          "author": "Ada Author",
+          "price": "87.17"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "009-00",
+          "title": "Book 9-0",
+          "author": "Ada Author",
+          "price": "87.17"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "009-00",
+          "title": "Book 9-0",
+          "author": "Ada Author",
+          "price": "87.17"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_010",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "010-00",
+            "title": "Book 10-0",
+            "author": "Ada Author",
+            "price": "5.54"
+          },
+          {
+            "isbn": "010-01",
+            "title": "Book 10-1",
+            "author": "Ada Author",
+            "price": "21.51"
+          },
+          {
+            "isbn": "010-02",
+            "title": "Book 10-2",
+            "author": "Ada Author",
+            "price": "2.77"
+          },
+          {
+            "isbn": "010-03",
+            "title": "Book 10-3",
+            "author": "Grace Writer",
+            "price": "65.16"
+          },
+          {
+            "isbn": "010-04",
+            "title": "Book 10-4",
+            "author": "Grace Writer",
+            "price": "31.68"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "010-00",
+          "title": "Book 10-0",
+          "author": "Ada Author",
+          "price": "5.54"
+        },
+        {
+          "isbn": "010-01",
+          "title": "Book 10-1",
+          "author": "Ada Author",
+          "price": "21.51"
+        },
+        {
+          "isbn": "010-02",
+          "title": "Book 10-2",
+          "author": "Ada Author",
+          "price": "2.77"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "010-00",
+          "title": "Book 10-0",
+          "author": "Ada Author",
+          "price": "5.54"
+        },
+        {
+          "isbn": "010-01",
+          "title": "Book 10-1",
+          "author": "Ada Author",
+          "price": "21.51"
+        },
+        {
+          "isbn": "010-02",
+          "title": "Book 10-2",
+          "author": "Ada Author",
+          "price": "2.77"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "010-00",
+          "title": "Book 10-0",
+          "author": "Ada Author",
+          "price": "5.54"
+        },
+        {
+          "isbn": "010-01",
+          "title": "Book 10-1",
+          "author": "Ada Author",
+          "price": "21.51"
+        },
+        {
+          "isbn": "010-02",
+          "title": "Book 10-2",
+          "author": "Ada Author",
+          "price": "2.77"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_011",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "011-00",
+            "title": "Book 11-0",
+            "author": "Grace Writer",
+            "price": "5.44"
+          },
+          {
+            "isbn": "011-01",
+            "title": "Book 11-1",
+            "author": "Grace Writer",
+            "price": "74.50"
+          },
+          {
+            "isbn": "011-02",
+            "title": "Book 11-2",
+            "author": "Ada Author",
+            "price": "85.32"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "011-00",
+          "title": "Book 11-0",
+          "author": "Grace Writer",
+          "price": "5.44"
+        },
+        {
+          "isbn": "011-01",
+          "title": "Book 11-1",
+          "author": "Grace Writer",
+          "price": "74.50"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "011-00",
+          "title": "Book 11-0",
+          "author": "Grace Writer",
+          "price": "5.44"
+        },
+        {
+          "isbn": "011-01",
+          "title": "Book 11-1",
+          "author": "Grace Writer",
+          "price": "74.50"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "011-00",
+          "title": "Book 11-0",
+          "author": "Grace Writer",
+          "price": "5.44"
+        },
+        {
+          "isbn": "011-01",
+          "title": "Book 11-1",
+          "author": "Grace Writer",
+          "price": "74.50"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_012",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "012-00",
+            "title": "Book 12-0",
+            "author": "Grace Writer",
+            "price": "55.37"
+          },
+          {
+            "isbn": "012-01",
+            "title": "Book 12-1",
+            "author": "Grace Writer",
+            "price": "58.26"
+          },
+          {
+            "isbn": "012-02",
+            "title": "Book 12-2",
+            "author": "Ada Author",
+            "price": "26.95"
+          },
+          {
+            "isbn": "012-03",
+            "title": "Book 12-3",
+            "author": "Ada Author",
+            "price": "96.32"
+          },
+          {
+            "isbn": "012-04",
+            "title": "Book 12-4",
+            "author": "Ada Author",
+            "price": "49.31"
+          },
+          {
+            "isbn": "012-05",
+            "title": "Book 12-5",
+            "author": "Grace Writer",
+            "price": "65.97"
+          },
+          {
+            "isbn": "012-06",
+            "title": "Book 12-6",
+            "author": "Ada Author",
+            "price": "56.95"
+          },
+          {
+            "isbn": "012-07",
+            "title": "Book 12-7",
+            "author": "Grace Writer",
+            "price": "19.04"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_013",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "013-00",
+            "title": "Book 13-0",
+            "author": "Grace Writer",
+            "price": "96.74"
+          },
+          {
+            "isbn": "013-01",
+            "title": "Book 13-1",
+            "author": "Grace Writer",
+            "price": "24.70"
+          },
+          {
+            "isbn": "013-02",
+            "title": "Book 13-2",
+            "author": "Grace Writer",
+            "price": "43.13"
+          },
+          {
+            "isbn": "013-03",
+            "title": "Book 13-3",
+            "author": "Ada Author",
+            "price": "45.93"
+          },
+          {
+            "isbn": "013-04",
+            "title": "Book 13-4",
+            "author": "Ada Author",
+            "price": "71.67"
+          },
+          {
+            "isbn": "013-05",
+            "title": "Book 13-5",
+            "author": "Grace Writer",
+            "price": "68.85"
+          },
+          {
+            "isbn": "013-06",
+            "title": "Book 13-6",
+            "author": "Ada Author",
+            "price": "52.22"
+          },
+          {
+            "isbn": "013-07",
+            "title": "Book 13-7",
+            "author": "Ada Author",
+            "price": "38.84"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "013-03",
+          "title": "Book 13-3",
+          "author": "Ada Author",
+          "price": "45.93"
+        },
+        {
+          "isbn": "013-04",
+          "title": "Book 13-4",
+          "author": "Ada Author",
+          "price": "71.67"
+        },
+        {
+          "isbn": "013-06",
+          "title": "Book 13-6",
+          "author": "Ada Author",
+          "price": "52.22"
+        },
+        {
+          "isbn": "013-07",
+          "title": "Book 13-7",
+          "author": "Ada Author",
+          "price": "38.84"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "013-03",
+          "title": "Book 13-3",
+          "author": "Ada Author",
+          "price": "45.93"
+        },
+        {
+          "isbn": "013-04",
+          "title": "Book 13-4",
+          "author": "Ada Author",
+          "price": "71.67"
+        },
+        {
+          "isbn": "013-06",
+          "title": "Book 13-6",
+          "author": "Ada Author",
+          "price": "52.22"
+        },
+        {
+          "isbn": "013-07",
+          "title": "Book 13-7",
+          "author": "Ada Author",
+          "price": "38.84"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "013-03",
+          "title": "Book 13-3",
+          "author": "Ada Author",
+          "price": "45.93"
+        },
+        {
+          "isbn": "013-04",
+          "title": "Book 13-4",
+          "author": "Ada Author",
+          "price": "71.67"
+        },
+        {
+          "isbn": "013-06",
+          "title": "Book 13-6",
+          "author": "Ada Author",
+          "price": "52.22"
+        },
+        {
+          "isbn": "013-07",
+          "title": "Book 13-7",
+          "author": "Ada Author",
+          "price": "38.84"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_014",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_015",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "015-00",
+            "title": "Book 15-0",
+            "author": "Ada Author",
+            "price": "65.26"
+          },
+          {
+            "isbn": "015-01",
+            "title": "Book 15-1",
+            "author": "Ada Author",
+            "price": "6.96"
+          },
+          {
+            "isbn": "015-02",
+            "title": "Book 15-2",
+            "author": "Ada Author",
+            "price": "30.44"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_016",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "016-00",
+            "title": "Book 16-0",
+            "author": "Grace Writer",
+            "price": "94.39"
+          },
+          {
+            "isbn": "016-01",
+            "title": "Book 16-1",
+            "author": "Grace Writer",
+            "price": "77.14"
+          },
+          {
+            "isbn": "016-02",
+            "title": "Book 16-2",
+            "author": "Grace Writer",
+            "price": "69.06"
+          },
+          {
+            "isbn": "016-03",
+            "title": "Book 16-3",
+            "author": "Ada Author",
+            "price": "14.34"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "016-00",
+          "title": "Book 16-0",
+          "author": "Grace Writer",
+          "price": "94.39"
+        },
+        {
+          "isbn": "016-01",
+          "title": "Book 16-1",
+          "author": "Grace Writer",
+          "price": "77.14"
+        },
+        {
+          "isbn": "016-02",
+          "title": "Book 16-2",
+          "author": "Grace Writer",
+          "price": "69.06"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "016-00",
+          "title": "Book 16-0",
+          "author": "Grace Writer",
+          "price": "94.39"
+        },
+        {
+          "isbn": "016-01",
+          "title": "Book 16-1",
+          "author": "Grace Writer",
+          "price": "77.14"
+        },
+        {
+          "isbn": "016-02",
+          "title": "Book 16-2",
+          "author": "Grace Writer",
+          "price": "69.06"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "016-00",
+          "title": "Book 16-0",
+          "author": "Grace Writer",
+          "price": "94.39"
+        },
+        {
+          "isbn": "016-01",
+          "title": "Book 16-1",
+          "author": "Grace Writer",
+          "price": "77.14"
+        },
+        {
+          "isbn": "016-02",
+          "title": "Book 16-2",
+          "author": "Grace Writer",
+          "price": "69.06"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_017",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "017-00",
+            "title": "Book 17-0",
+            "author": "Ada Author",
+            "price": "24.31"
+          },
+          {
+            "isbn": "017-01",
+            "title": "Book 17-1",
+            "author": "Grace Writer",
+            "price": "12.34"
+          },
+          {
+            "isbn": "017-02",
+            "title": "Book 17-2",
+            "author": "Grace Writer",
+            "price": "59.50"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "017-00",
+          "title": "Book 17-0",
+          "author": "Ada Author",
+          "price": "24.31"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "017-00",
+          "title": "Book 17-0",
+          "author": "Ada Author",
+          "price": "24.31"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "017-00",
+          "title": "Book 17-0",
+          "author": "Ada Author",
+          "price": "24.31"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_018",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "018-00",
+            "title": "Book 18-0",
+            "author": "Ada Author",
+            "price": "13.82"
+          },
+          {
+            "isbn": "018-01",
+            "title": "Book 18-1",
+            "author": "Grace Writer",
+            "price": "96.57"
+          },
+          {
+            "isbn": "018-02",
+            "title": "Book 18-2",
+            "author": "Ada Author",
+            "price": "93.88"
+          },
+          {
+            "isbn": "018-03",
+            "title": "Book 18-3",
+            "author": "Grace Writer",
+            "price": "85.21"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "018-00",
+          "title": "Book 18-0",
+          "author": "Ada Author",
+          "price": "13.82"
+        },
+        {
+          "isbn": "018-02",
+          "title": "Book 18-2",
+          "author": "Ada Author",
+          "price": "93.88"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "018-00",
+          "title": "Book 18-0",
+          "author": "Ada Author",
+          "price": "13.82"
+        },
+        {
+          "isbn": "018-02",
+          "title": "Book 18-2",
+          "author": "Ada Author",
+          "price": "93.88"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "018-00",
+          "title": "Book 18-0",
+          "author": "Ada Author",
+          "price": "13.82"
+        },
+        {
+          "isbn": "018-02",
+          "title": "Book 18-2",
+          "author": "Ada Author",
+          "price": "93.88"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_019",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "019-00",
+            "title": "Book 19-0",
+            "author": "Ada Author",
+            "price": "65.32"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_020",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "020-00",
+            "title": "Book 20-0",
+            "author": "Grace Writer",
+            "price": "82.34"
+          },
+          {
+            "isbn": "020-01",
+            "title": "Book 20-1",
+            "author": "Ada Author",
+            "price": "69.61"
+          },
+          {
+            "isbn": "020-02",
+            "title": "Book 20-2",
+            "author": "Ada Author",
+            "price": "69.98"
+          },
+          {
+            "isbn": "020-03",
+            "title": "Book 20-3",
+            "author": "Grace Writer",
+            "price": "98.50"
+          },
+          {
+            "isbn": "020-04",
+            "title": "Book 20-4",
+            "author": "Grace Writer",
+            "price": "3.17"
+          },
+          {
+            "isbn": "020-05",
+            "title": "Book 20-5",
+            "author": "Ada Author",
+            "price": "54.30"
+          },
+          {
+            "isbn": "020-06",
+            "title": "Book 20-6",
+            "author": "Grace Writer",
+            "price": "55.65"
+          },
+          {
+            "isbn": "020-07",
+            "title": "Book 20-7",
+            "author": "Ada Author",
+            "price": "52.37"
+          },
+          {
+            "isbn": "020-08",
+            "title": "Book 20-8",
+            "author": "Grace Writer",
+            "price": "73.68"
+          },
+          {
+            "isbn": "020-09",
+            "title": "Book 20-9",
+            "author": "Ada Author",
+            "price": "97.09"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "020-01",
+          "title": "Book 20-1",
+          "author": "Ada Author",
+          "price": "69.61"
+        },
+        {
+          "isbn": "020-02",
+          "title": "Book 20-2",
+          "author": "Ada Author",
+          "price": "69.98"
+        },
+        {
+          "isbn": "020-05",
+          "title": "Book 20-5",
+          "author": "Ada Author",
+          "price": "54.30"
+        },
+        {
+          "isbn": "020-07",
+          "title": "Book 20-7",
+          "author": "Ada Author",
+          "price": "52.37"
+        },
+        {
+          "isbn": "020-09",
+          "title": "Book 20-9",
+          "author": "Ada Author",
+          "price": "97.09"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "020-01",
+          "title": "Book 20-1",
+          "author": "Ada Author",
+          "price": "69.61"
+        },
+        {
+          "isbn": "020-02",
+          "title": "Book 20-2",
+          "author": "Ada Author",
+          "price": "69.98"
+        },
+        {
+          "isbn": "020-05",
+          "title": "Book 20-5",
+          "author": "Ada Author",
+          "price": "54.30"
+        },
+        {
+          "isbn": "020-07",
+          "title": "Book 20-7",
+          "author": "Ada Author",
+          "price": "52.37"
+        },
+        {
+          "isbn": "020-09",
+          "title": "Book 20-9",
+          "author": "Ada Author",
+          "price": "97.09"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "020-01",
+          "title": "Book 20-1",
+          "author": "Ada Author",
+          "price": "69.61"
+        },
+        {
+          "isbn": "020-02",
+          "title": "Book 20-2",
+          "author": "Ada Author",
+          "price": "69.98"
+        },
+        {
+          "isbn": "020-05",
+          "title": "Book 20-5",
+          "author": "Ada Author",
+          "price": "54.30"
+        },
+        {
+          "isbn": "020-07",
+          "title": "Book 20-7",
+          "author": "Ada Author",
+          "price": "52.37"
+        },
+        {
+          "isbn": "020-09",
+          "title": "Book 20-9",
+          "author": "Ada Author",
+          "price": "97.09"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_021",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "021-00",
+            "title": "Book 21-0",
+            "author": "Grace Writer",
+            "price": "96.83"
+          },
+          {
+            "isbn": "021-01",
+            "title": "Book 21-1",
+            "author": "Grace Writer",
+            "price": "25.07"
+          },
+          {
+            "isbn": "021-02",
+            "title": "Book 21-2",
+            "author": "Ada Author",
+            "price": "88.11"
+          },
+          {
+            "isbn": "021-03",
+            "title": "Book 21-3",
+            "author": "Grace Writer",
+            "price": "10.79"
+          },
+          {
+            "isbn": "021-04",
+            "title": "Book 21-4",
+            "author": "Ada Author",
+            "price": "36.66"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_022",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "022-00",
+            "title": "Book 22-0",
+            "author": "Grace Writer",
+            "price": "51.14"
+          },
+          {
+            "isbn": "022-01",
+            "title": "Book 22-1",
+            "author": "Ada Author",
+            "price": "47.97"
+          },
+          {
+            "isbn": "022-02",
+            "title": "Book 22-2",
+            "author": "Grace Writer",
+            "price": "34.37"
+          },
+          {
+            "isbn": "022-03",
+            "title": "Book 22-3",
+            "author": "Grace Writer",
+            "price": "56.37"
+          },
+          {
+            "isbn": "022-04",
+            "title": "Book 22-4",
+            "author": "Ada Author",
+            "price": "87.50"
+          },
+          {
+            "isbn": "022-05",
+            "title": "Book 22-5",
+            "author": "Ada Author",
+            "price": "69.34"
+          },
+          {
+            "isbn": "022-06",
+            "title": "Book 22-6",
+            "author": "Grace Writer",
+            "price": "29.37"
+          },
+          {
+            "isbn": "022-07",
+            "title": "Book 22-7",
+            "author": "Ada Author",
+            "price": "95.19"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_023",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "023-00",
+            "title": "Book 23-0",
+            "author": "Grace Writer",
+            "price": "58.72"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "023-00",
+          "title": "Book 23-0",
+          "author": "Grace Writer",
+          "price": "58.72"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "023-00",
+          "title": "Book 23-0",
+          "author": "Grace Writer",
+          "price": "58.72"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "023-00",
+          "title": "Book 23-0",
+          "author": "Grace Writer",
+          "price": "58.72"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_024",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "024-00",
+            "title": "Book 24-0",
+            "author": "Grace Writer",
+            "price": "1.64"
+          },
+          {
+            "isbn": "024-01",
+            "title": "Book 24-1",
+            "author": "Grace Writer",
+            "price": "76.64"
+          },
+          {
+            "isbn": "024-02",
+            "title": "Book 24-2",
+            "author": "Grace Writer",
+            "price": "21.20"
+          },
+          {
+            "isbn": "024-03",
+            "title": "Book 24-3",
+            "author": "Grace Writer",
+            "price": "32.84"
+          },
+          {
+            "isbn": "024-04",
+            "title": "Book 24-4",
+            "author": "Grace Writer",
+            "price": "47.74"
+          },
+          {
+            "isbn": "024-05",
+            "title": "Book 24-5",
+            "author": "Ada Author",
+            "price": "64.76"
+          },
+          {
+            "isbn": "024-06",
+            "title": "Book 24-6",
+            "author": "Grace Writer",
+            "price": "32.13"
+          },
+          {
+            "isbn": "024-07",
+            "title": "Book 24-7",
+            "author": "Ada Author",
+            "price": "86.01"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_025",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "025-00",
+            "title": "Book 25-0",
+            "author": "Ada Author",
+            "price": "14.73"
+          },
+          {
+            "isbn": "025-01",
+            "title": "Book 25-1",
+            "author": "Ada Author",
+            "price": "91.74"
+          },
+          {
+            "isbn": "025-02",
+            "title": "Book 25-2",
+            "author": "Grace Writer",
+            "price": "64.09"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_026",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "026-00",
+            "title": "Book 26-0",
+            "author": "Grace Writer",
+            "price": "72.94"
+          },
+          {
+            "isbn": "026-01",
+            "title": "Book 26-1",
+            "author": "Grace Writer",
+            "price": "96.35"
+          },
+          {
+            "isbn": "026-02",
+            "title": "Book 26-2",
+            "author": "Ada Author",
+            "price": "50.27"
+          },
+          {
+            "isbn": "026-03",
+            "title": "Book 26-3",
+            "author": "Grace Writer",
+            "price": "66.73"
+          },
+          {
+            "isbn": "026-04",
+            "title": "Book 26-4",
+            "author": "Grace Writer",
+            "price": "16.69"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_027",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "027-00",
+            "title": "Book 27-0",
+            "author": "Grace Writer",
+            "price": "69.43"
+          },
+          {
+            "isbn": "027-01",
+            "title": "Book 27-1",
+            "author": "Ada Author",
+            "price": "22.14"
+          },
+          {
+            "isbn": "027-02",
+            "title": "Book 27-2",
+            "author": "Ada Author",
+            "price": "37.31"
+          },
+          {
+            "isbn": "027-03",
+            "title": "Book 27-3",
+            "author": "Ada Author",
+            "price": "80.38"
+          },
+          {
+            "isbn": "027-04",
+            "title": "Book 27-4",
+            "author": "Ada Author",
+            "price": "42.17"
+          },
+          {
+            "isbn": "027-05",
+            "title": "Book 27-5",
+            "author": "Grace Writer",
+            "price": "66.72"
+          },
+          {
+            "isbn": "027-06",
+            "title": "Book 27-6",
+            "author": "Ada Author",
+            "price": "85.12"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_028",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "028-00",
+            "title": "Book 28-0",
+            "author": "Ada Author",
+            "price": "19.58"
+          },
+          {
+            "isbn": "028-01",
+            "title": "Book 28-1",
+            "author": "Ada Author",
+            "price": "25.22"
+          },
+          {
+            "isbn": "028-02",
+            "title": "Book 28-2",
+            "author": "Grace Writer",
+            "price": "56.64"
+          },
+          {
+            "isbn": "028-03",
+            "title": "Book 28-3",
+            "author": "Ada Author",
+            "price": "53.67"
+          },
+          {
+            "isbn": "028-04",
+            "title": "Book 28-4",
+            "author": "Grace Writer",
+            "price": "67.56"
+          },
+          {
+            "isbn": "028-05",
+            "title": "Book 28-5",
+            "author": "Ada Author",
+            "price": "20.63"
+          },
+          {
+            "isbn": "028-06",
+            "title": "Book 28-6",
+            "author": "Grace Writer",
+            "price": "3.88"
+          },
+          {
+            "isbn": "028-07",
+            "title": "Book 28-7",
+            "author": "Grace Writer",
+            "price": "23.09"
+          },
+          {
+            "isbn": "028-08",
+            "title": "Book 28-8",
+            "author": "Ada Author",
+            "price": "14.31"
+          },
+          {
+            "isbn": "028-09",
+            "title": "Book 28-9",
+            "author": "Ada Author",
+            "price": "92.27"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_029",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "029-00",
+            "title": "Book 29-0",
+            "author": "Ada Author",
+            "price": "27.47"
+          },
+          {
+            "isbn": "029-01",
+            "title": "Book 29-1",
+            "author": "Grace Writer",
+            "price": "56.98"
+          },
+          {
+            "isbn": "029-02",
+            "title": "Book 29-2",
+            "author": "Grace Writer",
+            "price": "48.93"
+          },
+          {
+            "isbn": "029-03",
+            "title": "Book 29-3",
+            "author": "Ada Author",
+            "price": "56.68"
+          },
+          {
+            "isbn": "029-04",
+            "title": "Book 29-4",
+            "author": "Grace Writer",
+            "price": "17.89"
+          },
+          {
+            "isbn": "029-05",
+            "title": "Book 29-5",
+            "author": "Grace Writer",
+            "price": "16.57"
+          },
+          {
+            "isbn": "029-06",
+            "title": "Book 29-6",
+            "author": "Grace Writer",
+            "price": "41.06"
+          },
+          {
+            "isbn": "029-07",
+            "title": "Book 29-7",
+            "author": "Ada Author",
+            "price": "27.58"
+          },
+          {
+            "isbn": "029-08",
+            "title": "Book 29-8",
+            "author": "Ada Author",
+            "price": "90.35"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_030",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "030-00",
+            "title": "Book 30-0",
+            "author": "Grace Writer",
+            "price": "37.34"
+          },
+          {
+            "isbn": "030-01",
+            "title": "Book 30-1",
+            "author": "Grace Writer",
+            "price": "74.78"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_031",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "031-00",
+            "title": "Book 31-0",
+            "author": "Grace Writer",
+            "price": "86.90"
+          },
+          {
+            "isbn": "031-01",
+            "title": "Book 31-1",
+            "author": "Ada Author",
+            "price": "46.49"
+          },
+          {
+            "isbn": "031-02",
+            "title": "Book 31-2",
+            "author": "Grace Writer",
+            "price": "63.62"
+          },
+          {
+            "isbn": "031-03",
+            "title": "Book 31-3",
+            "author": "Grace Writer",
+            "price": "52.66"
+          },
+          {
+            "isbn": "031-04",
+            "title": "Book 31-4",
+            "author": "Grace Writer",
+            "price": "20.85"
+          },
+          {
+            "isbn": "031-05",
+            "title": "Book 31-5",
+            "author": "Ada Author",
+            "price": "68.35"
+          },
+          {
+            "isbn": "031-06",
+            "title": "Book 31-6",
+            "author": "Ada Author",
+            "price": "88.36"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "031-00",
+          "title": "Book 31-0",
+          "author": "Grace Writer",
+          "price": "86.90"
+        },
+        {
+          "isbn": "031-02",
+          "title": "Book 31-2",
+          "author": "Grace Writer",
+          "price": "63.62"
+        },
+        {
+          "isbn": "031-03",
+          "title": "Book 31-3",
+          "author": "Grace Writer",
+          "price": "52.66"
+        },
+        {
+          "isbn": "031-04",
+          "title": "Book 31-4",
+          "author": "Grace Writer",
+          "price": "20.85"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "031-00",
+          "title": "Book 31-0",
+          "author": "Grace Writer",
+          "price": "86.90"
+        },
+        {
+          "isbn": "031-02",
+          "title": "Book 31-2",
+          "author": "Grace Writer",
+          "price": "63.62"
+        },
+        {
+          "isbn": "031-03",
+          "title": "Book 31-3",
+          "author": "Grace Writer",
+          "price": "52.66"
+        },
+        {
+          "isbn": "031-04",
+          "title": "Book 31-4",
+          "author": "Grace Writer",
+          "price": "20.85"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "031-00",
+          "title": "Book 31-0",
+          "author": "Grace Writer",
+          "price": "86.90"
+        },
+        {
+          "isbn": "031-02",
+          "title": "Book 31-2",
+          "author": "Grace Writer",
+          "price": "63.62"
+        },
+        {
+          "isbn": "031-03",
+          "title": "Book 31-3",
+          "author": "Grace Writer",
+          "price": "52.66"
+        },
+        {
+          "isbn": "031-04",
+          "title": "Book 31-4",
+          "author": "Grace Writer",
+          "price": "20.85"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_032",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "032-00",
+            "title": "Book 32-0",
+            "author": "Grace Writer",
+            "price": "12.84"
+          },
+          {
+            "isbn": "032-01",
+            "title": "Book 32-1",
+            "author": "Grace Writer",
+            "price": "72.95"
+          },
+          {
+            "isbn": "032-02",
+            "title": "Book 32-2",
+            "author": "Grace Writer",
+            "price": "52.72"
+          },
+          {
+            "isbn": "032-03",
+            "title": "Book 32-3",
+            "author": "Ada Author",
+            "price": "98.25"
+          },
+          {
+            "isbn": "032-04",
+            "title": "Book 32-4",
+            "author": "Grace Writer",
+            "price": "43.75"
+          },
+          {
+            "isbn": "032-05",
+            "title": "Book 32-5",
+            "author": "Grace Writer",
+            "price": "45.76"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_033",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "033-00",
+            "title": "Book 33-0",
+            "author": "Grace Writer",
+            "price": "97.61"
+          },
+          {
+            "isbn": "033-01",
+            "title": "Book 33-1",
+            "author": "Grace Writer",
+            "price": "42.13"
+          },
+          {
+            "isbn": "033-02",
+            "title": "Book 33-2",
+            "author": "Ada Author",
+            "price": "91.60"
+          },
+          {
+            "isbn": "033-03",
+            "title": "Book 33-3",
+            "author": "Ada Author",
+            "price": "22.84"
+          },
+          {
+            "isbn": "033-04",
+            "title": "Book 33-4",
+            "author": "Grace Writer",
+            "price": "32.14"
+          },
+          {
+            "isbn": "033-05",
+            "title": "Book 33-5",
+            "author": "Ada Author",
+            "price": "65.49"
+          },
+          {
+            "isbn": "033-06",
+            "title": "Book 33-6",
+            "author": "Grace Writer",
+            "price": "46.54"
+          },
+          {
+            "isbn": "033-07",
+            "title": "Book 33-7",
+            "author": "Ada Author",
+            "price": "5.49"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_034",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "034-00",
+            "title": "Book 34-0",
+            "author": "Grace Writer",
+            "price": "14.05"
+          },
+          {
+            "isbn": "034-01",
+            "title": "Book 34-1",
+            "author": "Ada Author",
+            "price": "36.52"
+          },
+          {
+            "isbn": "034-02",
+            "title": "Book 34-2",
+            "author": "Ada Author",
+            "price": "64.61"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_035",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "035-00",
+            "title": "Book 35-0",
+            "author": "Ada Author",
+            "price": "34.41"
+          },
+          {
+            "isbn": "035-01",
+            "title": "Book 35-1",
+            "author": "Ada Author",
+            "price": "92.76"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "035-00",
+          "title": "Book 35-0",
+          "author": "Ada Author",
+          "price": "34.41"
+        },
+        {
+          "isbn": "035-01",
+          "title": "Book 35-1",
+          "author": "Ada Author",
+          "price": "92.76"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "035-00",
+          "title": "Book 35-0",
+          "author": "Ada Author",
+          "price": "34.41"
+        },
+        {
+          "isbn": "035-01",
+          "title": "Book 35-1",
+          "author": "Ada Author",
+          "price": "92.76"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "035-00",
+          "title": "Book 35-0",
+          "author": "Ada Author",
+          "price": "34.41"
+        },
+        {
+          "isbn": "035-01",
+          "title": "Book 35-1",
+          "author": "Ada Author",
+          "price": "92.76"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_036",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "036-00",
+            "title": "Book 36-0",
+            "author": "Ada Author",
+            "price": "74.30"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "036-00",
+          "title": "Book 36-0",
+          "author": "Ada Author",
+          "price": "74.30"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "036-00",
+          "title": "Book 36-0",
+          "author": "Ada Author",
+          "price": "74.30"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "036-00",
+          "title": "Book 36-0",
+          "author": "Ada Author",
+          "price": "74.30"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_037",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "037-00",
+            "title": "Book 37-0",
+            "author": "Grace Writer",
+            "price": "78.63"
+          },
+          {
+            "isbn": "037-01",
+            "title": "Book 37-1",
+            "author": "Ada Author",
+            "price": "76.25"
+          },
+          {
+            "isbn": "037-02",
+            "title": "Book 37-2",
+            "author": "Ada Author",
+            "price": "24.17"
+          },
+          {
+            "isbn": "037-03",
+            "title": "Book 37-3",
+            "author": "Grace Writer",
+            "price": "66.90"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "037-01",
+          "title": "Book 37-1",
+          "author": "Ada Author",
+          "price": "76.25"
+        },
+        {
+          "isbn": "037-02",
+          "title": "Book 37-2",
+          "author": "Ada Author",
+          "price": "24.17"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "037-01",
+          "title": "Book 37-1",
+          "author": "Ada Author",
+          "price": "76.25"
+        },
+        {
+          "isbn": "037-02",
+          "title": "Book 37-2",
+          "author": "Ada Author",
+          "price": "24.17"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "037-01",
+          "title": "Book 37-1",
+          "author": "Ada Author",
+          "price": "76.25"
+        },
+        {
+          "isbn": "037-02",
+          "title": "Book 37-2",
+          "author": "Ada Author",
+          "price": "24.17"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_038",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "038-00",
+            "title": "Book 38-0",
+            "author": "Ada Author",
+            "price": "77.18"
+          },
+          {
+            "isbn": "038-01",
+            "title": "Book 38-1",
+            "author": "Grace Writer",
+            "price": "94.54"
+          },
+          {
+            "isbn": "038-02",
+            "title": "Book 38-2",
+            "author": "Grace Writer",
+            "price": "3.16"
+          },
+          {
+            "isbn": "038-03",
+            "title": "Book 38-3",
+            "author": "Grace Writer",
+            "price": "12.69"
+          },
+          {
+            "isbn": "038-04",
+            "title": "Book 38-4",
+            "author": "Ada Author",
+            "price": "4.50"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_039",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "039-00",
+            "title": "Book 39-0",
+            "author": "Grace Writer",
+            "price": "11.34"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "039-00",
+          "title": "Book 39-0",
+          "author": "Grace Writer",
+          "price": "11.34"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "039-00",
+          "title": "Book 39-0",
+          "author": "Grace Writer",
+          "price": "11.34"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "039-00",
+          "title": "Book 39-0",
+          "author": "Grace Writer",
+          "price": "11.34"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_040",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "040-00",
+            "title": "Book 40-0",
+            "author": "Grace Writer",
+            "price": "90.45"
+          },
+          {
+            "isbn": "040-01",
+            "title": "Book 40-1",
+            "author": "Grace Writer",
+            "price": "75.44"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_041",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "041-00",
+            "title": "Book 41-0",
+            "author": "Ada Author",
+            "price": "35.80"
+          },
+          {
+            "isbn": "041-01",
+            "title": "Book 41-1",
+            "author": "Grace Writer",
+            "price": "64.53"
+          },
+          {
+            "isbn": "041-02",
+            "title": "Book 41-2",
+            "author": "Ada Author",
+            "price": "87.57"
+          },
+          {
+            "isbn": "041-03",
+            "title": "Book 41-3",
+            "author": "Ada Author",
+            "price": "37.27"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "041-01",
+          "title": "Book 41-1",
+          "author": "Grace Writer",
+          "price": "64.53"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "041-01",
+          "title": "Book 41-1",
+          "author": "Grace Writer",
+          "price": "64.53"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "041-01",
+          "title": "Book 41-1",
+          "author": "Grace Writer",
+          "price": "64.53"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_042",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "042-00",
+            "title": "Book 42-0",
+            "author": "Grace Writer",
+            "price": "68.85"
+          },
+          {
+            "isbn": "042-01",
+            "title": "Book 42-1",
+            "author": "Ada Author",
+            "price": "11.07"
+          },
+          {
+            "isbn": "042-02",
+            "title": "Book 42-2",
+            "author": "Ada Author",
+            "price": "97.41"
+          },
+          {
+            "isbn": "042-03",
+            "title": "Book 42-3",
+            "author": "Ada Author",
+            "price": "40.50"
+          },
+          {
+            "isbn": "042-04",
+            "title": "Book 42-4",
+            "author": "Grace Writer",
+            "price": "66.63"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "042-01",
+          "title": "Book 42-1",
+          "author": "Ada Author",
+          "price": "11.07"
+        },
+        {
+          "isbn": "042-02",
+          "title": "Book 42-2",
+          "author": "Ada Author",
+          "price": "97.41"
+        },
+        {
+          "isbn": "042-03",
+          "title": "Book 42-3",
+          "author": "Ada Author",
+          "price": "40.50"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "042-01",
+          "title": "Book 42-1",
+          "author": "Ada Author",
+          "price": "11.07"
+        },
+        {
+          "isbn": "042-02",
+          "title": "Book 42-2",
+          "author": "Ada Author",
+          "price": "97.41"
+        },
+        {
+          "isbn": "042-03",
+          "title": "Book 42-3",
+          "author": "Ada Author",
+          "price": "40.50"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "042-01",
+          "title": "Book 42-1",
+          "author": "Ada Author",
+          "price": "11.07"
+        },
+        {
+          "isbn": "042-02",
+          "title": "Book 42-2",
+          "author": "Ada Author",
+          "price": "97.41"
+        },
+        {
+          "isbn": "042-03",
+          "title": "Book 42-3",
+          "author": "Ada Author",
+          "price": "40.50"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_043",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "043-00",
+            "title": "Book 43-0",
+            "author": "Grace Writer",
+            "price": "85.70"
+          },
+          {
+            "isbn": "043-01",
+            "title": "Book 43-1",
+            "author": "Grace Writer",
+            "price": "44.52"
+          },
+          {
+            "isbn": "043-02",
+            "title": "Book 43-2",
+            "author": "Ada Author",
+            "price": "44.94"
+          },
+          {
+            "isbn": "043-03",
+            "title": "Book 43-3",
+            "author": "Grace Writer",
+            "price": "3.65"
+          },
+          {
+            "isbn": "043-04",
+            "title": "Book 43-4",
+            "author": "Ada Author",
+            "price": "52.83"
+          },
+          {
+            "isbn": "043-05",
+            "title": "Book 43-5",
+            "author": "Ada Author",
+            "price": "44.00"
+          },
+          {
+            "isbn": "043-06",
+            "title": "Book 43-6",
+            "author": "Ada Author",
+            "price": "26.45"
+          },
+          {
+            "isbn": "043-07",
+            "title": "Book 43-7",
+            "author": "Ada Author",
+            "price": "87.06"
+          },
+          {
+            "isbn": "043-08",
+            "title": "Book 43-8",
+            "author": "Grace Writer",
+            "price": "19.84"
+          },
+          {
+            "isbn": "043-09",
+            "title": "Book 43-9",
+            "author": "Ada Author",
+            "price": "23.65"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "043-00",
+          "title": "Book 43-0",
+          "author": "Grace Writer",
+          "price": "85.70"
+        },
+        {
+          "isbn": "043-01",
+          "title": "Book 43-1",
+          "author": "Grace Writer",
+          "price": "44.52"
+        },
+        {
+          "isbn": "043-03",
+          "title": "Book 43-3",
+          "author": "Grace Writer",
+          "price": "3.65"
+        },
+        {
+          "isbn": "043-08",
+          "title": "Book 43-8",
+          "author": "Grace Writer",
+          "price": "19.84"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "043-00",
+          "title": "Book 43-0",
+          "author": "Grace Writer",
+          "price": "85.70"
+        },
+        {
+          "isbn": "043-01",
+          "title": "Book 43-1",
+          "author": "Grace Writer",
+          "price": "44.52"
+        },
+        {
+          "isbn": "043-03",
+          "title": "Book 43-3",
+          "author": "Grace Writer",
+          "price": "3.65"
+        },
+        {
+          "isbn": "043-08",
+          "title": "Book 43-8",
+          "author": "Grace Writer",
+          "price": "19.84"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "043-00",
+          "title": "Book 43-0",
+          "author": "Grace Writer",
+          "price": "85.70"
+        },
+        {
+          "isbn": "043-01",
+          "title": "Book 43-1",
+          "author": "Grace Writer",
+          "price": "44.52"
+        },
+        {
+          "isbn": "043-03",
+          "title": "Book 43-3",
+          "author": "Grace Writer",
+          "price": "3.65"
+        },
+        {
+          "isbn": "043-08",
+          "title": "Book 43-8",
+          "author": "Grace Writer",
+          "price": "19.84"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_044",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "044-00",
+            "title": "Book 44-0",
+            "author": "Grace Writer",
+            "price": "61.84"
+          },
+          {
+            "isbn": "044-01",
+            "title": "Book 44-1",
+            "author": "Ada Author",
+            "price": "47.45"
+          },
+          {
+            "isbn": "044-02",
+            "title": "Book 44-2",
+            "author": "Ada Author",
+            "price": "40.38"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_045",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "045-00",
+            "title": "Book 45-0",
+            "author": "Ada Author",
+            "price": "10.20"
+          },
+          {
+            "isbn": "045-01",
+            "title": "Book 45-1",
+            "author": "Ada Author",
+            "price": "60.21"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_046",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "046-00",
+            "title": "Book 46-0",
+            "author": "Grace Writer",
+            "price": "59.32"
+          },
+          {
+            "isbn": "046-01",
+            "title": "Book 46-1",
+            "author": "Grace Writer",
+            "price": "85.55"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_047",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "047-00",
+            "title": "Book 47-0",
+            "author": "Grace Writer",
+            "price": "76.19"
+          },
+          {
+            "isbn": "047-01",
+            "title": "Book 47-1",
+            "author": "Ada Author",
+            "price": "3.58"
+          },
+          {
+            "isbn": "047-02",
+            "title": "Book 47-2",
+            "author": "Grace Writer",
+            "price": "77.46"
+          },
+          {
+            "isbn": "047-03",
+            "title": "Book 47-3",
+            "author": "Grace Writer",
+            "price": "82.03"
+          },
+          {
+            "isbn": "047-04",
+            "title": "Book 47-4",
+            "author": "Grace Writer",
+            "price": "6.90"
+          },
+          {
+            "isbn": "047-05",
+            "title": "Book 47-5",
+            "author": "Ada Author",
+            "price": "50.07"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "047-00",
+          "title": "Book 47-0",
+          "author": "Grace Writer",
+          "price": "76.19"
+        },
+        {
+          "isbn": "047-02",
+          "title": "Book 47-2",
+          "author": "Grace Writer",
+          "price": "77.46"
+        },
+        {
+          "isbn": "047-03",
+          "title": "Book 47-3",
+          "author": "Grace Writer",
+          "price": "82.03"
+        },
+        {
+          "isbn": "047-04",
+          "title": "Book 47-4",
+          "author": "Grace Writer",
+          "price": "6.90"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "047-00",
+          "title": "Book 47-0",
+          "author": "Grace Writer",
+          "price": "76.19"
+        },
+        {
+          "isbn": "047-02",
+          "title": "Book 47-2",
+          "author": "Grace Writer",
+          "price": "77.46"
+        },
+        {
+          "isbn": "047-03",
+          "title": "Book 47-3",
+          "author": "Grace Writer",
+          "price": "82.03"
+        },
+        {
+          "isbn": "047-04",
+          "title": "Book 47-4",
+          "author": "Grace Writer",
+          "price": "6.90"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "047-00",
+          "title": "Book 47-0",
+          "author": "Grace Writer",
+          "price": "76.19"
+        },
+        {
+          "isbn": "047-02",
+          "title": "Book 47-2",
+          "author": "Grace Writer",
+          "price": "77.46"
+        },
+        {
+          "isbn": "047-03",
+          "title": "Book 47-3",
+          "author": "Grace Writer",
+          "price": "82.03"
+        },
+        {
+          "isbn": "047-04",
+          "title": "Book 47-4",
+          "author": "Grace Writer",
+          "price": "6.90"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_048",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "048-00",
+            "title": "Book 48-0",
+            "author": "Grace Writer",
+            "price": "78.44"
+          },
+          {
+            "isbn": "048-01",
+            "title": "Book 48-1",
+            "author": "Ada Author",
+            "price": "31.74"
+          },
+          {
+            "isbn": "048-02",
+            "title": "Book 48-2",
+            "author": "Ada Author",
+            "price": "53.63"
+          },
+          {
+            "isbn": "048-03",
+            "title": "Book 48-3",
+            "author": "Grace Writer",
+            "price": "95.49"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "048-00",
+          "title": "Book 48-0",
+          "author": "Grace Writer",
+          "price": "78.44"
+        },
+        {
+          "isbn": "048-03",
+          "title": "Book 48-3",
+          "author": "Grace Writer",
+          "price": "95.49"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "048-00",
+          "title": "Book 48-0",
+          "author": "Grace Writer",
+          "price": "78.44"
+        },
+        {
+          "isbn": "048-03",
+          "title": "Book 48-3",
+          "author": "Grace Writer",
+          "price": "95.49"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "048-00",
+          "title": "Book 48-0",
+          "author": "Grace Writer",
+          "price": "78.44"
+        },
+        {
+          "isbn": "048-03",
+          "title": "Book 48-3",
+          "author": "Grace Writer",
+          "price": "95.49"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_049",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "049-00",
+            "title": "Book 49-0",
+            "author": "Ada Author",
+            "price": "73.15"
+          },
+          {
+            "isbn": "049-01",
+            "title": "Book 49-1",
+            "author": "Ada Author",
+            "price": "20.94"
+          },
+          {
+            "isbn": "049-02",
+            "title": "Book 49-2",
+            "author": "Ada Author",
+            "price": "42.63"
+          },
+          {
+            "isbn": "049-03",
+            "title": "Book 49-3",
+            "author": "Ada Author",
+            "price": "20.94"
+          },
+          {
+            "isbn": "049-04",
+            "title": "Book 49-4",
+            "author": "Grace Writer",
+            "price": "74.67"
+          },
+          {
+            "isbn": "049-05",
+            "title": "Book 49-5",
+            "author": "Ada Author",
+            "price": "51.26"
+          },
+          {
+            "isbn": "049-06",
+            "title": "Book 49-6",
+            "author": "Ada Author",
+            "price": "60.42"
+          },
+          {
+            "isbn": "049-07",
+            "title": "Book 49-7",
+            "author": "Grace Writer",
+            "price": "85.94"
+          },
+          {
+            "isbn": "049-08",
+            "title": "Book 49-8",
+            "author": "Grace Writer",
+            "price": "8.19"
+          },
+          {
+            "isbn": "049-09",
+            "title": "Book 49-9",
+            "author": "Grace Writer",
+            "price": "1.94"
+          },
+          {
+            "isbn": "049-10",
+            "title": "Book 49-10",
+            "author": "Grace Writer",
+            "price": "34.06"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_050",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "050-00",
+            "title": "Book 50-0",
+            "author": "Grace Writer",
+            "price": "45.30"
+          },
+          {
+            "isbn": "050-01",
+            "title": "Book 50-1",
+            "author": "Ada Author",
+            "price": "51.12"
+          },
+          {
+            "isbn": "050-02",
+            "title": "Book 50-2",
+            "author": "Grace Writer",
+            "price": "11.58"
+          },
+          {
+            "isbn": "050-03",
+            "title": "Book 50-3",
+            "author": "Ada Author",
+            "price": "72.89"
+          },
+          {
+            "isbn": "050-04",
+            "title": "Book 50-4",
+            "author": "Grace Writer",
+            "price": "33.99"
+          },
+          {
+            "isbn": "050-05",
+            "title": "Book 50-5",
+            "author": "Grace Writer",
+            "price": "8.59"
+          },
+          {
+            "isbn": "050-06",
+            "title": "Book 50-6",
+            "author": "Ada Author",
+            "price": "94.02"
+          },
+          {
+            "isbn": "050-07",
+            "title": "Book 50-7",
+            "author": "Grace Writer",
+            "price": "50.51"
+          },
+          {
+            "isbn": "050-08",
+            "title": "Book 50-8",
+            "author": "Grace Writer",
+            "price": "34.72"
+          },
+          {
+            "isbn": "050-09",
+            "title": "Book 50-9",
+            "author": "Ada Author",
+            "price": "46.25"
+          },
+          {
+            "isbn": "050-10",
+            "title": "Book 50-10",
+            "author": "Grace Writer",
+            "price": "24.36"
+          },
+          {
+            "isbn": "050-11",
+            "title": "Book 50-11",
+            "author": "Ada Author",
+            "price": "31.88"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_051",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "051-00",
+            "title": "Book 51-0",
+            "author": "Ada Author",
+            "price": "92.30"
+          },
+          {
+            "isbn": "051-01",
+            "title": "Book 51-1",
+            "author": "Grace Writer",
+            "price": "92.23"
+          },
+          {
+            "isbn": "051-02",
+            "title": "Book 51-2",
+            "author": "Grace Writer",
+            "price": "81.93"
+          },
+          {
+            "isbn": "051-03",
+            "title": "Book 51-3",
+            "author": "Grace Writer",
+            "price": "44.37"
+          },
+          {
+            "isbn": "051-04",
+            "title": "Book 51-4",
+            "author": "Grace Writer",
+            "price": "26.83"
+          },
+          {
+            "isbn": "051-05",
+            "title": "Book 51-5",
+            "author": "Ada Author",
+            "price": "73.48"
+          },
+          {
+            "isbn": "051-06",
+            "title": "Book 51-6",
+            "author": "Grace Writer",
+            "price": "37.25"
+          },
+          {
+            "isbn": "051-07",
+            "title": "Book 51-7",
+            "author": "Ada Author",
+            "price": "69.41"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_052",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "052-00",
+            "title": "Book 52-0",
+            "author": "Ada Author",
+            "price": "34.34"
+          },
+          {
+            "isbn": "052-01",
+            "title": "Book 52-1",
+            "author": "Ada Author",
+            "price": "44.25"
+          },
+          {
+            "isbn": "052-02",
+            "title": "Book 52-2",
+            "author": "Ada Author",
+            "price": "77.95"
+          },
+          {
+            "isbn": "052-03",
+            "title": "Book 52-3",
+            "author": "Grace Writer",
+            "price": "76.83"
+          },
+          {
+            "isbn": "052-04",
+            "title": "Book 52-4",
+            "author": "Grace Writer",
+            "price": "96.07"
+          },
+          {
+            "isbn": "052-05",
+            "title": "Book 52-5",
+            "author": "Grace Writer",
+            "price": "95.83"
+          },
+          {
+            "isbn": "052-06",
+            "title": "Book 52-6",
+            "author": "Ada Author",
+            "price": "99.22"
+          },
+          {
+            "isbn": "052-07",
+            "title": "Book 52-7",
+            "author": "Grace Writer",
+            "price": "23.25"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_053",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "053-00",
+            "title": "Book 53-0",
+            "author": "Ada Author",
+            "price": "5.24"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_054",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "054-00",
+            "title": "Book 54-0",
+            "author": "Ada Author",
+            "price": "4.48"
+          },
+          {
+            "isbn": "054-01",
+            "title": "Book 54-1",
+            "author": "Ada Author",
+            "price": "5.13"
+          },
+          {
+            "isbn": "054-02",
+            "title": "Book 54-2",
+            "author": "Grace Writer",
+            "price": "85.39"
+          },
+          {
+            "isbn": "054-03",
+            "title": "Book 54-3",
+            "author": "Ada Author",
+            "price": "76.60"
+          },
+          {
+            "isbn": "054-04",
+            "title": "Book 54-4",
+            "author": "Grace Writer",
+            "price": "87.00"
+          },
+          {
+            "isbn": "054-05",
+            "title": "Book 54-5",
+            "author": "Ada Author",
+            "price": "55.23"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "054-00",
+          "title": "Book 54-0",
+          "author": "Ada Author",
+          "price": "4.48"
+        },
+        {
+          "isbn": "054-01",
+          "title": "Book 54-1",
+          "author": "Ada Author",
+          "price": "5.13"
+        },
+        {
+          "isbn": "054-03",
+          "title": "Book 54-3",
+          "author": "Ada Author",
+          "price": "76.60"
+        },
+        {
+          "isbn": "054-05",
+          "title": "Book 54-5",
+          "author": "Ada Author",
+          "price": "55.23"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "054-00",
+          "title": "Book 54-0",
+          "author": "Ada Author",
+          "price": "4.48"
+        },
+        {
+          "isbn": "054-01",
+          "title": "Book 54-1",
+          "author": "Ada Author",
+          "price": "5.13"
+        },
+        {
+          "isbn": "054-03",
+          "title": "Book 54-3",
+          "author": "Ada Author",
+          "price": "76.60"
+        },
+        {
+          "isbn": "054-05",
+          "title": "Book 54-5",
+          "author": "Ada Author",
+          "price": "55.23"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "054-00",
+          "title": "Book 54-0",
+          "author": "Ada Author",
+          "price": "4.48"
+        },
+        {
+          "isbn": "054-01",
+          "title": "Book 54-1",
+          "author": "Ada Author",
+          "price": "5.13"
+        },
+        {
+          "isbn": "054-03",
+          "title": "Book 54-3",
+          "author": "Ada Author",
+          "price": "76.60"
+        },
+        {
+          "isbn": "054-05",
+          "title": "Book 54-5",
+          "author": "Ada Author",
+          "price": "55.23"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_055",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "055-00",
+            "title": "Book 55-0",
+            "author": "Ada Author",
+            "price": "35.32"
+          },
+          {
+            "isbn": "055-01",
+            "title": "Book 55-1",
+            "author": "Grace Writer",
+            "price": "94.69"
+          },
+          {
+            "isbn": "055-02",
+            "title": "Book 55-2",
+            "author": "Ada Author",
+            "price": "53.01"
+          },
+          {
+            "isbn": "055-03",
+            "title": "Book 55-3",
+            "author": "Grace Writer",
+            "price": "92.97"
+          },
+          {
+            "isbn": "055-04",
+            "title": "Book 55-4",
+            "author": "Ada Author",
+            "price": "18.36"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "055-00",
+          "title": "Book 55-0",
+          "author": "Ada Author",
+          "price": "35.32"
+        },
+        {
+          "isbn": "055-02",
+          "title": "Book 55-2",
+          "author": "Ada Author",
+          "price": "53.01"
+        },
+        {
+          "isbn": "055-04",
+          "title": "Book 55-4",
+          "author": "Ada Author",
+          "price": "18.36"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "055-00",
+          "title": "Book 55-0",
+          "author": "Ada Author",
+          "price": "35.32"
+        },
+        {
+          "isbn": "055-02",
+          "title": "Book 55-2",
+          "author": "Ada Author",
+          "price": "53.01"
+        },
+        {
+          "isbn": "055-04",
+          "title": "Book 55-4",
+          "author": "Ada Author",
+          "price": "18.36"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "055-00",
+          "title": "Book 55-0",
+          "author": "Ada Author",
+          "price": "35.32"
+        },
+        {
+          "isbn": "055-02",
+          "title": "Book 55-2",
+          "author": "Ada Author",
+          "price": "53.01"
+        },
+        {
+          "isbn": "055-04",
+          "title": "Book 55-4",
+          "author": "Ada Author",
+          "price": "18.36"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_056",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "056-00",
+            "title": "Book 56-0",
+            "author": "Ada Author",
+            "price": "42.75"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_057",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "057-00",
+            "title": "Book 57-0",
+            "author": "Grace Writer",
+            "price": "56.77"
+          },
+          {
+            "isbn": "057-01",
+            "title": "Book 57-1",
+            "author": "Grace Writer",
+            "price": "94.59"
+          },
+          {
+            "isbn": "057-02",
+            "title": "Book 57-2",
+            "author": "Grace Writer",
+            "price": "38.58"
+          },
+          {
+            "isbn": "057-03",
+            "title": "Book 57-3",
+            "author": "Ada Author",
+            "price": "78.03"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "057-03",
+          "title": "Book 57-3",
+          "author": "Ada Author",
+          "price": "78.03"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "057-03",
+          "title": "Book 57-3",
+          "author": "Ada Author",
+          "price": "78.03"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "057-03",
+          "title": "Book 57-3",
+          "author": "Ada Author",
+          "price": "78.03"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_058",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "058-00",
+            "title": "Book 58-0",
+            "author": "Ada Author",
+            "price": "24.64"
+          },
+          {
+            "isbn": "058-01",
+            "title": "Book 58-1",
+            "author": "Grace Writer",
+            "price": "55.21"
+          },
+          {
+            "isbn": "058-02",
+            "title": "Book 58-2",
+            "author": "Grace Writer",
+            "price": "23.85"
+          },
+          {
+            "isbn": "058-03",
+            "title": "Book 58-3",
+            "author": "Grace Writer",
+            "price": "48.02"
+          },
+          {
+            "isbn": "058-04",
+            "title": "Book 58-4",
+            "author": "Ada Author",
+            "price": "43.40"
+          },
+          {
+            "isbn": "058-05",
+            "title": "Book 58-5",
+            "author": "Ada Author",
+            "price": "42.55"
+          },
+          {
+            "isbn": "058-06",
+            "title": "Book 58-6",
+            "author": "Grace Writer",
+            "price": "71.22"
+          },
+          {
+            "isbn": "058-07",
+            "title": "Book 58-7",
+            "author": "Grace Writer",
+            "price": "35.44"
+          },
+          {
+            "isbn": "058-08",
+            "title": "Book 58-8",
+            "author": "Ada Author",
+            "price": "58.42"
+          },
+          {
+            "isbn": "058-09",
+            "title": "Book 58-9",
+            "author": "Grace Writer",
+            "price": "29.70"
+          },
+          {
+            "isbn": "058-10",
+            "title": "Book 58-10",
+            "author": "Ada Author",
+            "price": "8.04"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_059",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "059-00",
+            "title": "Book 59-0",
+            "author": "Grace Writer",
+            "price": "52.96"
+          },
+          {
+            "isbn": "059-01",
+            "title": "Book 59-1",
+            "author": "Grace Writer",
+            "price": "43.44"
+          },
+          {
+            "isbn": "059-02",
+            "title": "Book 59-2",
+            "author": "Grace Writer",
+            "price": "41.59"
+          },
+          {
+            "isbn": "059-03",
+            "title": "Book 59-3",
+            "author": "Ada Author",
+            "price": "71.57"
+          },
+          {
+            "isbn": "059-04",
+            "title": "Book 59-4",
+            "author": "Ada Author",
+            "price": "66.74"
+          },
+          {
+            "isbn": "059-05",
+            "title": "Book 59-5",
+            "author": "Ada Author",
+            "price": "44.54"
+          },
+          {
+            "isbn": "059-06",
+            "title": "Book 59-6",
+            "author": "Ada Author",
+            "price": "14.89"
+          },
+          {
+            "isbn": "059-07",
+            "title": "Book 59-7",
+            "author": "Grace Writer",
+            "price": "19.05"
+          },
+          {
+            "isbn": "059-08",
+            "title": "Book 59-8",
+            "author": "Grace Writer",
+            "price": "60.14"
+          },
+          {
+            "isbn": "059-09",
+            "title": "Book 59-9",
+            "author": "Grace Writer",
+            "price": "39.21"
+          },
+          {
+            "isbn": "059-10",
+            "title": "Book 59-10",
+            "author": "Ada Author",
+            "price": "98.73"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_060",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "060-00",
+            "title": "Book 60-0",
+            "author": "Ada Author",
+            "price": "59.02"
+          },
+          {
+            "isbn": "060-01",
+            "title": "Book 60-1",
+            "author": "Grace Writer",
+            "price": "53.98"
+          },
+          {
+            "isbn": "060-02",
+            "title": "Book 60-2",
+            "author": "Grace Writer",
+            "price": "76.52"
+          },
+          {
+            "isbn": "060-03",
+            "title": "Book 60-3",
+            "author": "Grace Writer",
+            "price": "52.48"
+          },
+          {
+            "isbn": "060-04",
+            "title": "Book 60-4",
+            "author": "Ada Author",
+            "price": "61.57"
+          },
+          {
+            "isbn": "060-05",
+            "title": "Book 60-5",
+            "author": "Grace Writer",
+            "price": "87.48"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "060-01",
+          "title": "Book 60-1",
+          "author": "Grace Writer",
+          "price": "53.98"
+        },
+        {
+          "isbn": "060-02",
+          "title": "Book 60-2",
+          "author": "Grace Writer",
+          "price": "76.52"
+        },
+        {
+          "isbn": "060-03",
+          "title": "Book 60-3",
+          "author": "Grace Writer",
+          "price": "52.48"
+        },
+        {
+          "isbn": "060-05",
+          "title": "Book 60-5",
+          "author": "Grace Writer",
+          "price": "87.48"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "060-01",
+          "title": "Book 60-1",
+          "author": "Grace Writer",
+          "price": "53.98"
+        },
+        {
+          "isbn": "060-02",
+          "title": "Book 60-2",
+          "author": "Grace Writer",
+          "price": "76.52"
+        },
+        {
+          "isbn": "060-03",
+          "title": "Book 60-3",
+          "author": "Grace Writer",
+          "price": "52.48"
+        },
+        {
+          "isbn": "060-05",
+          "title": "Book 60-5",
+          "author": "Grace Writer",
+          "price": "87.48"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "060-01",
+          "title": "Book 60-1",
+          "author": "Grace Writer",
+          "price": "53.98"
+        },
+        {
+          "isbn": "060-02",
+          "title": "Book 60-2",
+          "author": "Grace Writer",
+          "price": "76.52"
+        },
+        {
+          "isbn": "060-03",
+          "title": "Book 60-3",
+          "author": "Grace Writer",
+          "price": "52.48"
+        },
+        {
+          "isbn": "060-05",
+          "title": "Book 60-5",
+          "author": "Grace Writer",
+          "price": "87.48"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_061",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "061-00",
+            "title": "Book 61-0",
+            "author": "Grace Writer",
+            "price": "98.69"
+          },
+          {
+            "isbn": "061-01",
+            "title": "Book 61-1",
+            "author": "Ada Author",
+            "price": "70.31"
+          },
+          {
+            "isbn": "061-02",
+            "title": "Book 61-2",
+            "author": "Grace Writer",
+            "price": "24.13"
+          },
+          {
+            "isbn": "061-03",
+            "title": "Book 61-3",
+            "author": "Ada Author",
+            "price": "34.69"
+          },
+          {
+            "isbn": "061-04",
+            "title": "Book 61-4",
+            "author": "Grace Writer",
+            "price": "37.43"
+          },
+          {
+            "isbn": "061-05",
+            "title": "Book 61-5",
+            "author": "Ada Author",
+            "price": "34.23"
+          },
+          {
+            "isbn": "061-06",
+            "title": "Book 61-6",
+            "author": "Ada Author",
+            "price": "22.27"
+          },
+          {
+            "isbn": "061-07",
+            "title": "Book 61-7",
+            "author": "Grace Writer",
+            "price": "93.70"
+          },
+          {
+            "isbn": "061-08",
+            "title": "Book 61-8",
+            "author": "Grace Writer",
+            "price": "74.77"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "061-00",
+          "title": "Book 61-0",
+          "author": "Grace Writer",
+          "price": "98.69"
+        },
+        {
+          "isbn": "061-02",
+          "title": "Book 61-2",
+          "author": "Grace Writer",
+          "price": "24.13"
+        },
+        {
+          "isbn": "061-04",
+          "title": "Book 61-4",
+          "author": "Grace Writer",
+          "price": "37.43"
+        },
+        {
+          "isbn": "061-07",
+          "title": "Book 61-7",
+          "author": "Grace Writer",
+          "price": "93.70"
+        },
+        {
+          "isbn": "061-08",
+          "title": "Book 61-8",
+          "author": "Grace Writer",
+          "price": "74.77"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "061-00",
+          "title": "Book 61-0",
+          "author": "Grace Writer",
+          "price": "98.69"
+        },
+        {
+          "isbn": "061-02",
+          "title": "Book 61-2",
+          "author": "Grace Writer",
+          "price": "24.13"
+        },
+        {
+          "isbn": "061-04",
+          "title": "Book 61-4",
+          "author": "Grace Writer",
+          "price": "37.43"
+        },
+        {
+          "isbn": "061-07",
+          "title": "Book 61-7",
+          "author": "Grace Writer",
+          "price": "93.70"
+        },
+        {
+          "isbn": "061-08",
+          "title": "Book 61-8",
+          "author": "Grace Writer",
+          "price": "74.77"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "061-00",
+          "title": "Book 61-0",
+          "author": "Grace Writer",
+          "price": "98.69"
+        },
+        {
+          "isbn": "061-02",
+          "title": "Book 61-2",
+          "author": "Grace Writer",
+          "price": "24.13"
+        },
+        {
+          "isbn": "061-04",
+          "title": "Book 61-4",
+          "author": "Grace Writer",
+          "price": "37.43"
+        },
+        {
+          "isbn": "061-07",
+          "title": "Book 61-7",
+          "author": "Grace Writer",
+          "price": "93.70"
+        },
+        {
+          "isbn": "061-08",
+          "title": "Book 61-8",
+          "author": "Grace Writer",
+          "price": "74.77"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_062",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "062-00",
+            "title": "Book 62-0",
+            "author": "Grace Writer",
+            "price": "65.82"
+          },
+          {
+            "isbn": "062-01",
+            "title": "Book 62-1",
+            "author": "Ada Author",
+            "price": "10.23"
+          },
+          {
+            "isbn": "062-02",
+            "title": "Book 62-2",
+            "author": "Grace Writer",
+            "price": "5.25"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_063",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "063-00",
+            "title": "Book 63-0",
+            "author": "Ada Author",
+            "price": "88.06"
+          },
+          {
+            "isbn": "063-01",
+            "title": "Book 63-1",
+            "author": "Grace Writer",
+            "price": "97.47"
+          },
+          {
+            "isbn": "063-02",
+            "title": "Book 63-2",
+            "author": "Ada Author",
+            "price": "38.69"
+          },
+          {
+            "isbn": "063-03",
+            "title": "Book 63-3",
+            "author": "Ada Author",
+            "price": "65.55"
+          },
+          {
+            "isbn": "063-04",
+            "title": "Book 63-4",
+            "author": "Ada Author",
+            "price": "85.38"
+          },
+          {
+            "isbn": "063-05",
+            "title": "Book 63-5",
+            "author": "Grace Writer",
+            "price": "34.45"
+          },
+          {
+            "isbn": "063-06",
+            "title": "Book 63-6",
+            "author": "Grace Writer",
+            "price": "5.80"
+          },
+          {
+            "isbn": "063-07",
+            "title": "Book 63-7",
+            "author": "Ada Author",
+            "price": "69.87"
+          },
+          {
+            "isbn": "063-08",
+            "title": "Book 63-8",
+            "author": "Ada Author",
+            "price": "76.10"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_064",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "064-00",
+            "title": "Book 64-0",
+            "author": "Grace Writer",
+            "price": "35.36"
+          },
+          {
+            "isbn": "064-01",
+            "title": "Book 64-1",
+            "author": "Ada Author",
+            "price": "77.39"
+          },
+          {
+            "isbn": "064-02",
+            "title": "Book 64-2",
+            "author": "Grace Writer",
+            "price": "5.94"
+          },
+          {
+            "isbn": "064-03",
+            "title": "Book 64-3",
+            "author": "Ada Author",
+            "price": "83.03"
+          },
+          {
+            "isbn": "064-04",
+            "title": "Book 64-4",
+            "author": "Ada Author",
+            "price": "32.03"
+          },
+          {
+            "isbn": "064-05",
+            "title": "Book 64-5",
+            "author": "Grace Writer",
+            "price": "76.08"
+          },
+          {
+            "isbn": "064-06",
+            "title": "Book 64-6",
+            "author": "Ada Author",
+            "price": "27.52"
+          },
+          {
+            "isbn": "064-07",
+            "title": "Book 64-7",
+            "author": "Grace Writer",
+            "price": "13.31"
+          },
+          {
+            "isbn": "064-08",
+            "title": "Book 64-8",
+            "author": "Grace Writer",
+            "price": "38.02"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "064-00",
+          "title": "Book 64-0",
+          "author": "Grace Writer",
+          "price": "35.36"
+        },
+        {
+          "isbn": "064-02",
+          "title": "Book 64-2",
+          "author": "Grace Writer",
+          "price": "5.94"
+        },
+        {
+          "isbn": "064-05",
+          "title": "Book 64-5",
+          "author": "Grace Writer",
+          "price": "76.08"
+        },
+        {
+          "isbn": "064-07",
+          "title": "Book 64-7",
+          "author": "Grace Writer",
+          "price": "13.31"
+        },
+        {
+          "isbn": "064-08",
+          "title": "Book 64-8",
+          "author": "Grace Writer",
+          "price": "38.02"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "064-00",
+          "title": "Book 64-0",
+          "author": "Grace Writer",
+          "price": "35.36"
+        },
+        {
+          "isbn": "064-02",
+          "title": "Book 64-2",
+          "author": "Grace Writer",
+          "price": "5.94"
+        },
+        {
+          "isbn": "064-05",
+          "title": "Book 64-5",
+          "author": "Grace Writer",
+          "price": "76.08"
+        },
+        {
+          "isbn": "064-07",
+          "title": "Book 64-7",
+          "author": "Grace Writer",
+          "price": "13.31"
+        },
+        {
+          "isbn": "064-08",
+          "title": "Book 64-8",
+          "author": "Grace Writer",
+          "price": "38.02"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "064-00",
+          "title": "Book 64-0",
+          "author": "Grace Writer",
+          "price": "35.36"
+        },
+        {
+          "isbn": "064-02",
+          "title": "Book 64-2",
+          "author": "Grace Writer",
+          "price": "5.94"
+        },
+        {
+          "isbn": "064-05",
+          "title": "Book 64-5",
+          "author": "Grace Writer",
+          "price": "76.08"
+        },
+        {
+          "isbn": "064-07",
+          "title": "Book 64-7",
+          "author": "Grace Writer",
+          "price": "13.31"
+        },
+        {
+          "isbn": "064-08",
+          "title": "Book 64-8",
+          "author": "Grace Writer",
+          "price": "38.02"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_065",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "065-00",
+            "title": "Book 65-0",
+            "author": "Ada Author",
+            "price": "57.26"
+          },
+          {
+            "isbn": "065-01",
+            "title": "Book 65-1",
+            "author": "Ada Author",
+            "price": "87.73"
+          },
+          {
+            "isbn": "065-02",
+            "title": "Book 65-2",
+            "author": "Grace Writer",
+            "price": "28.75"
+          },
+          {
+            "isbn": "065-03",
+            "title": "Book 65-3",
+            "author": "Ada Author",
+            "price": "6.76"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_066",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "066-00",
+            "title": "Book 66-0",
+            "author": "Grace Writer",
+            "price": "39.14"
+          },
+          {
+            "isbn": "066-01",
+            "title": "Book 66-1",
+            "author": "Grace Writer",
+            "price": "36.56"
+          },
+          {
+            "isbn": "066-02",
+            "title": "Book 66-2",
+            "author": "Grace Writer",
+            "price": "31.21"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_067",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "067-00",
+            "title": "Book 67-0",
+            "author": "Ada Author",
+            "price": "21.54"
+          },
+          {
+            "isbn": "067-01",
+            "title": "Book 67-1",
+            "author": "Ada Author",
+            "price": "99.87"
+          },
+          {
+            "isbn": "067-02",
+            "title": "Book 67-2",
+            "author": "Ada Author",
+            "price": "86.32"
+          },
+          {
+            "isbn": "067-03",
+            "title": "Book 67-3",
+            "author": "Grace Writer",
+            "price": "80.31"
+          },
+          {
+            "isbn": "067-04",
+            "title": "Book 67-4",
+            "author": "Grace Writer",
+            "price": "68.58"
+          },
+          {
+            "isbn": "067-05",
+            "title": "Book 67-5",
+            "author": "Ada Author",
+            "price": "38.01"
+          },
+          {
+            "isbn": "067-06",
+            "title": "Book 67-6",
+            "author": "Grace Writer",
+            "price": "67.22"
+          },
+          {
+            "isbn": "067-07",
+            "title": "Book 67-7",
+            "author": "Ada Author",
+            "price": "68.11"
+          },
+          {
+            "isbn": "067-08",
+            "title": "Book 67-8",
+            "author": "Grace Writer",
+            "price": "65.13"
+          },
+          {
+            "isbn": "067-09",
+            "title": "Book 67-9",
+            "author": "Ada Author",
+            "price": "52.27"
+          },
+          {
+            "isbn": "067-10",
+            "title": "Book 67-10",
+            "author": "Ada Author",
+            "price": "86.27"
+          },
+          {
+            "isbn": "067-11",
+            "title": "Book 67-11",
+            "author": "Grace Writer",
+            "price": "43.14"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_068",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "068-00",
+            "title": "Book 68-0",
+            "author": "Ada Author",
+            "price": "24.90"
+          },
+          {
+            "isbn": "068-01",
+            "title": "Book 68-1",
+            "author": "Ada Author",
+            "price": "63.77"
+          },
+          {
+            "isbn": "068-02",
+            "title": "Book 68-2",
+            "author": "Grace Writer",
+            "price": "90.28"
+          },
+          {
+            "isbn": "068-03",
+            "title": "Book 68-3",
+            "author": "Ada Author",
+            "price": "21.07"
+          },
+          {
+            "isbn": "068-04",
+            "title": "Book 68-4",
+            "author": "Grace Writer",
+            "price": "24.80"
+          },
+          {
+            "isbn": "068-05",
+            "title": "Book 68-5",
+            "author": "Ada Author",
+            "price": "12.33"
+          },
+          {
+            "isbn": "068-06",
+            "title": "Book 68-6",
+            "author": "Grace Writer",
+            "price": "21.76"
+          },
+          {
+            "isbn": "068-07",
+            "title": "Book 68-7",
+            "author": "Grace Writer",
+            "price": "69.45"
+          },
+          {
+            "isbn": "068-08",
+            "title": "Book 68-8",
+            "author": "Ada Author",
+            "price": "17.96"
+          },
+          {
+            "isbn": "068-09",
+            "title": "Book 68-9",
+            "author": "Ada Author",
+            "price": "29.08"
+          },
+          {
+            "isbn": "068-10",
+            "title": "Book 68-10",
+            "author": "Ada Author",
+            "price": "89.74"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "068-02",
+          "title": "Book 68-2",
+          "author": "Grace Writer",
+          "price": "90.28"
+        },
+        {
+          "isbn": "068-04",
+          "title": "Book 68-4",
+          "author": "Grace Writer",
+          "price": "24.80"
+        },
+        {
+          "isbn": "068-06",
+          "title": "Book 68-6",
+          "author": "Grace Writer",
+          "price": "21.76"
+        },
+        {
+          "isbn": "068-07",
+          "title": "Book 68-7",
+          "author": "Grace Writer",
+          "price": "69.45"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "068-02",
+          "title": "Book 68-2",
+          "author": "Grace Writer",
+          "price": "90.28"
+        },
+        {
+          "isbn": "068-04",
+          "title": "Book 68-4",
+          "author": "Grace Writer",
+          "price": "24.80"
+        },
+        {
+          "isbn": "068-06",
+          "title": "Book 68-6",
+          "author": "Grace Writer",
+          "price": "21.76"
+        },
+        {
+          "isbn": "068-07",
+          "title": "Book 68-7",
+          "author": "Grace Writer",
+          "price": "69.45"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "068-02",
+          "title": "Book 68-2",
+          "author": "Grace Writer",
+          "price": "90.28"
+        },
+        {
+          "isbn": "068-04",
+          "title": "Book 68-4",
+          "author": "Grace Writer",
+          "price": "24.80"
+        },
+        {
+          "isbn": "068-06",
+          "title": "Book 68-6",
+          "author": "Grace Writer",
+          "price": "21.76"
+        },
+        {
+          "isbn": "068-07",
+          "title": "Book 68-7",
+          "author": "Grace Writer",
+          "price": "69.45"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_069",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "069-00",
+            "title": "Book 69-0",
+            "author": "Ada Author",
+            "price": "38.78"
+          },
+          {
+            "isbn": "069-01",
+            "title": "Book 69-1",
+            "author": "Ada Author",
+            "price": "77.68"
+          },
+          {
+            "isbn": "069-02",
+            "title": "Book 69-2",
+            "author": "Grace Writer",
+            "price": "29.72"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "069-02",
+          "title": "Book 69-2",
+          "author": "Grace Writer",
+          "price": "29.72"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "069-02",
+          "title": "Book 69-2",
+          "author": "Grace Writer",
+          "price": "29.72"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "069-02",
+          "title": "Book 69-2",
+          "author": "Grace Writer",
+          "price": "29.72"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_070",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "070-00",
+            "title": "Book 70-0",
+            "author": "Ada Author",
+            "price": "31.95"
+          },
+          {
+            "isbn": "070-01",
+            "title": "Book 70-1",
+            "author": "Grace Writer",
+            "price": "44.83"
+          },
+          {
+            "isbn": "070-02",
+            "title": "Book 70-2",
+            "author": "Ada Author",
+            "price": "2.94"
+          },
+          {
+            "isbn": "070-03",
+            "title": "Book 70-3",
+            "author": "Grace Writer",
+            "price": "55.17"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_071",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "071-00",
+            "title": "Book 71-0",
+            "author": "Grace Writer",
+            "price": "5.53"
+          },
+          {
+            "isbn": "071-01",
+            "title": "Book 71-1",
+            "author": "Ada Author",
+            "price": "90.59"
+          },
+          {
+            "isbn": "071-02",
+            "title": "Book 71-2",
+            "author": "Ada Author",
+            "price": "35.84"
+          },
+          {
+            "isbn": "071-03",
+            "title": "Book 71-3",
+            "author": "Ada Author",
+            "price": "6.03"
+          },
+          {
+            "isbn": "071-04",
+            "title": "Book 71-4",
+            "author": "Grace Writer",
+            "price": "34.65"
+          },
+          {
+            "isbn": "071-05",
+            "title": "Book 71-5",
+            "author": "Ada Author",
+            "price": "35.05"
+          },
+          {
+            "isbn": "071-06",
+            "title": "Book 71-6",
+            "author": "Grace Writer",
+            "price": "24.46"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "071-01",
+          "title": "Book 71-1",
+          "author": "Ada Author",
+          "price": "90.59"
+        },
+        {
+          "isbn": "071-02",
+          "title": "Book 71-2",
+          "author": "Ada Author",
+          "price": "35.84"
+        },
+        {
+          "isbn": "071-03",
+          "title": "Book 71-3",
+          "author": "Ada Author",
+          "price": "6.03"
+        },
+        {
+          "isbn": "071-05",
+          "title": "Book 71-5",
+          "author": "Ada Author",
+          "price": "35.05"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "071-01",
+          "title": "Book 71-1",
+          "author": "Ada Author",
+          "price": "90.59"
+        },
+        {
+          "isbn": "071-02",
+          "title": "Book 71-2",
+          "author": "Ada Author",
+          "price": "35.84"
+        },
+        {
+          "isbn": "071-03",
+          "title": "Book 71-3",
+          "author": "Ada Author",
+          "price": "6.03"
+        },
+        {
+          "isbn": "071-05",
+          "title": "Book 71-5",
+          "author": "Ada Author",
+          "price": "35.05"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "071-01",
+          "title": "Book 71-1",
+          "author": "Ada Author",
+          "price": "90.59"
+        },
+        {
+          "isbn": "071-02",
+          "title": "Book 71-2",
+          "author": "Ada Author",
+          "price": "35.84"
+        },
+        {
+          "isbn": "071-03",
+          "title": "Book 71-3",
+          "author": "Ada Author",
+          "price": "6.03"
+        },
+        {
+          "isbn": "071-05",
+          "title": "Book 71-5",
+          "author": "Ada Author",
+          "price": "35.05"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_072",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "072-00",
+            "title": "Book 72-0",
+            "author": "Ada Author",
+            "price": "30.90"
+          },
+          {
+            "isbn": "072-01",
+            "title": "Book 72-1",
+            "author": "Grace Writer",
+            "price": "55.62"
+          },
+          {
+            "isbn": "072-02",
+            "title": "Book 72-2",
+            "author": "Ada Author",
+            "price": "34.34"
+          },
+          {
+            "isbn": "072-03",
+            "title": "Book 72-3",
+            "author": "Grace Writer",
+            "price": "96.21"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "072-00",
+          "title": "Book 72-0",
+          "author": "Ada Author",
+          "price": "30.90"
+        },
+        {
+          "isbn": "072-02",
+          "title": "Book 72-2",
+          "author": "Ada Author",
+          "price": "34.34"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "072-00",
+          "title": "Book 72-0",
+          "author": "Ada Author",
+          "price": "30.90"
+        },
+        {
+          "isbn": "072-02",
+          "title": "Book 72-2",
+          "author": "Ada Author",
+          "price": "34.34"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "072-00",
+          "title": "Book 72-0",
+          "author": "Ada Author",
+          "price": "30.90"
+        },
+        {
+          "isbn": "072-02",
+          "title": "Book 72-2",
+          "author": "Ada Author",
+          "price": "34.34"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_073",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "073-00",
+            "title": "Book 73-0",
+            "author": "Ada Author",
+            "price": "62.97"
+          },
+          {
+            "isbn": "073-01",
+            "title": "Book 73-1",
+            "author": "Grace Writer",
+            "price": "92.65"
+          },
+          {
+            "isbn": "073-02",
+            "title": "Book 73-2",
+            "author": "Grace Writer",
+            "price": "30.10"
+          },
+          {
+            "isbn": "073-03",
+            "title": "Book 73-3",
+            "author": "Grace Writer",
+            "price": "49.36"
+          },
+          {
+            "isbn": "073-04",
+            "title": "Book 73-4",
+            "author": "Grace Writer",
+            "price": "70.33"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "073-01",
+          "title": "Book 73-1",
+          "author": "Grace Writer",
+          "price": "92.65"
+        },
+        {
+          "isbn": "073-02",
+          "title": "Book 73-2",
+          "author": "Grace Writer",
+          "price": "30.10"
+        },
+        {
+          "isbn": "073-03",
+          "title": "Book 73-3",
+          "author": "Grace Writer",
+          "price": "49.36"
+        },
+        {
+          "isbn": "073-04",
+          "title": "Book 73-4",
+          "author": "Grace Writer",
+          "price": "70.33"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "073-01",
+          "title": "Book 73-1",
+          "author": "Grace Writer",
+          "price": "92.65"
+        },
+        {
+          "isbn": "073-02",
+          "title": "Book 73-2",
+          "author": "Grace Writer",
+          "price": "30.10"
+        },
+        {
+          "isbn": "073-03",
+          "title": "Book 73-3",
+          "author": "Grace Writer",
+          "price": "49.36"
+        },
+        {
+          "isbn": "073-04",
+          "title": "Book 73-4",
+          "author": "Grace Writer",
+          "price": "70.33"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "073-01",
+          "title": "Book 73-1",
+          "author": "Grace Writer",
+          "price": "92.65"
+        },
+        {
+          "isbn": "073-02",
+          "title": "Book 73-2",
+          "author": "Grace Writer",
+          "price": "30.10"
+        },
+        {
+          "isbn": "073-03",
+          "title": "Book 73-3",
+          "author": "Grace Writer",
+          "price": "49.36"
+        },
+        {
+          "isbn": "073-04",
+          "title": "Book 73-4",
+          "author": "Grace Writer",
+          "price": "70.33"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_074",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "074-00",
+            "title": "Book 74-0",
+            "author": "Ada Author",
+            "price": "21.64"
+          },
+          {
+            "isbn": "074-01",
+            "title": "Book 74-1",
+            "author": "Grace Writer",
+            "price": "9.46"
+          },
+          {
+            "isbn": "074-02",
+            "title": "Book 74-2",
+            "author": "Grace Writer",
+            "price": "90.05"
+          },
+          {
+            "isbn": "074-03",
+            "title": "Book 74-3",
+            "author": "Ada Author",
+            "price": "68.62"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "074-01",
+          "title": "Book 74-1",
+          "author": "Grace Writer",
+          "price": "9.46"
+        },
+        {
+          "isbn": "074-02",
+          "title": "Book 74-2",
+          "author": "Grace Writer",
+          "price": "90.05"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "074-01",
+          "title": "Book 74-1",
+          "author": "Grace Writer",
+          "price": "9.46"
+        },
+        {
+          "isbn": "074-02",
+          "title": "Book 74-2",
+          "author": "Grace Writer",
+          "price": "90.05"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "074-01",
+          "title": "Book 74-1",
+          "author": "Grace Writer",
+          "price": "9.46"
+        },
+        {
+          "isbn": "074-02",
+          "title": "Book 74-2",
+          "author": "Grace Writer",
+          "price": "90.05"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_075",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "075-00",
+            "title": "Book 75-0",
+            "author": "Grace Writer",
+            "price": "19.93"
+          },
+          {
+            "isbn": "075-01",
+            "title": "Book 75-1",
+            "author": "Ada Author",
+            "price": "60.76"
+          },
+          {
+            "isbn": "075-02",
+            "title": "Book 75-2",
+            "author": "Ada Author",
+            "price": "30.62"
+          },
+          {
+            "isbn": "075-03",
+            "title": "Book 75-3",
+            "author": "Grace Writer",
+            "price": "96.02"
+          },
+          {
+            "isbn": "075-04",
+            "title": "Book 75-4",
+            "author": "Grace Writer",
+            "price": "13.65"
+          },
+          {
+            "isbn": "075-05",
+            "title": "Book 75-5",
+            "author": "Ada Author",
+            "price": "77.40"
+          },
+          {
+            "isbn": "075-06",
+            "title": "Book 75-6",
+            "author": "Grace Writer",
+            "price": "77.53"
+          },
+          {
+            "isbn": "075-07",
+            "title": "Book 75-7",
+            "author": "Ada Author",
+            "price": "12.49"
+          },
+          {
+            "isbn": "075-08",
+            "title": "Book 75-8",
+            "author": "Grace Writer",
+            "price": "35.31"
+          },
+          {
+            "isbn": "075-09",
+            "title": "Book 75-9",
+            "author": "Grace Writer",
+            "price": "78.72"
+          },
+          {
+            "isbn": "075-10",
+            "title": "Book 75-10",
+            "author": "Ada Author",
+            "price": "15.22"
+          },
+          {
+            "isbn": "075-11",
+            "title": "Book 75-11",
+            "author": "Grace Writer",
+            "price": "99.68"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_076",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "076-00",
+            "title": "Book 76-0",
+            "author": "Grace Writer",
+            "price": "98.14"
+          },
+          {
+            "isbn": "076-01",
+            "title": "Book 76-1",
+            "author": "Grace Writer",
+            "price": "14.23"
+          },
+          {
+            "isbn": "076-02",
+            "title": "Book 76-2",
+            "author": "Ada Author",
+            "price": "91.70"
+          },
+          {
+            "isbn": "076-03",
+            "title": "Book 76-3",
+            "author": "Ada Author",
+            "price": "62.00"
+          },
+          {
+            "isbn": "076-04",
+            "title": "Book 76-4",
+            "author": "Ada Author",
+            "price": "78.49"
+          },
+          {
+            "isbn": "076-05",
+            "title": "Book 76-5",
+            "author": "Ada Author",
+            "price": "65.18"
+          },
+          {
+            "isbn": "076-06",
+            "title": "Book 76-6",
+            "author": "Grace Writer",
+            "price": "99.04"
+          },
+          {
+            "isbn": "076-07",
+            "title": "Book 76-7",
+            "author": "Grace Writer",
+            "price": "22.46"
+          },
+          {
+            "isbn": "076-08",
+            "title": "Book 76-8",
+            "author": "Ada Author",
+            "price": "79.77"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_077",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "077-00",
+            "title": "Book 77-0",
+            "author": "Grace Writer",
+            "price": "15.49"
+          },
+          {
+            "isbn": "077-01",
+            "title": "Book 77-1",
+            "author": "Ada Author",
+            "price": "48.18"
+          },
+          {
+            "isbn": "077-02",
+            "title": "Book 77-2",
+            "author": "Grace Writer",
+            "price": "88.16"
+          },
+          {
+            "isbn": "077-03",
+            "title": "Book 77-3",
+            "author": "Ada Author",
+            "price": "3.01"
+          },
+          {
+            "isbn": "077-04",
+            "title": "Book 77-4",
+            "author": "Ada Author",
+            "price": "79.33"
+          },
+          {
+            "isbn": "077-05",
+            "title": "Book 77-5",
+            "author": "Ada Author",
+            "price": "69.32"
+          },
+          {
+            "isbn": "077-06",
+            "title": "Book 77-6",
+            "author": "Grace Writer",
+            "price": "36.85"
+          },
+          {
+            "isbn": "077-07",
+            "title": "Book 77-7",
+            "author": "Grace Writer",
+            "price": "14.81"
+          },
+          {
+            "isbn": "077-08",
+            "title": "Book 77-8",
+            "author": "Grace Writer",
+            "price": "26.89"
+          },
+          {
+            "isbn": "077-09",
+            "title": "Book 77-9",
+            "author": "Ada Author",
+            "price": "59.25"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "077-00",
+          "title": "Book 77-0",
+          "author": "Grace Writer",
+          "price": "15.49"
+        },
+        {
+          "isbn": "077-02",
+          "title": "Book 77-2",
+          "author": "Grace Writer",
+          "price": "88.16"
+        },
+        {
+          "isbn": "077-06",
+          "title": "Book 77-6",
+          "author": "Grace Writer",
+          "price": "36.85"
+        },
+        {
+          "isbn": "077-07",
+          "title": "Book 77-7",
+          "author": "Grace Writer",
+          "price": "14.81"
+        },
+        {
+          "isbn": "077-08",
+          "title": "Book 77-8",
+          "author": "Grace Writer",
+          "price": "26.89"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "077-00",
+          "title": "Book 77-0",
+          "author": "Grace Writer",
+          "price": "15.49"
+        },
+        {
+          "isbn": "077-02",
+          "title": "Book 77-2",
+          "author": "Grace Writer",
+          "price": "88.16"
+        },
+        {
+          "isbn": "077-06",
+          "title": "Book 77-6",
+          "author": "Grace Writer",
+          "price": "36.85"
+        },
+        {
+          "isbn": "077-07",
+          "title": "Book 77-7",
+          "author": "Grace Writer",
+          "price": "14.81"
+        },
+        {
+          "isbn": "077-08",
+          "title": "Book 77-8",
+          "author": "Grace Writer",
+          "price": "26.89"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "077-00",
+          "title": "Book 77-0",
+          "author": "Grace Writer",
+          "price": "15.49"
+        },
+        {
+          "isbn": "077-02",
+          "title": "Book 77-2",
+          "author": "Grace Writer",
+          "price": "88.16"
+        },
+        {
+          "isbn": "077-06",
+          "title": "Book 77-6",
+          "author": "Grace Writer",
+          "price": "36.85"
+        },
+        {
+          "isbn": "077-07",
+          "title": "Book 77-7",
+          "author": "Grace Writer",
+          "price": "14.81"
+        },
+        {
+          "isbn": "077-08",
+          "title": "Book 77-8",
+          "author": "Grace Writer",
+          "price": "26.89"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_078",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "078-00",
+            "title": "Book 78-0",
+            "author": "Ada Author",
+            "price": "82.87"
+          },
+          {
+            "isbn": "078-01",
+            "title": "Book 78-1",
+            "author": "Grace Writer",
+            "price": "75.92"
+          },
+          {
+            "isbn": "078-02",
+            "title": "Book 78-2",
+            "author": "Ada Author",
+            "price": "7.29"
+          },
+          {
+            "isbn": "078-03",
+            "title": "Book 78-3",
+            "author": "Grace Writer",
+            "price": "97.18"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "078-00",
+          "title": "Book 78-0",
+          "author": "Ada Author",
+          "price": "82.87"
+        },
+        {
+          "isbn": "078-02",
+          "title": "Book 78-2",
+          "author": "Ada Author",
+          "price": "7.29"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "078-00",
+          "title": "Book 78-0",
+          "author": "Ada Author",
+          "price": "82.87"
+        },
+        {
+          "isbn": "078-02",
+          "title": "Book 78-2",
+          "author": "Ada Author",
+          "price": "7.29"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "078-00",
+          "title": "Book 78-0",
+          "author": "Ada Author",
+          "price": "82.87"
+        },
+        {
+          "isbn": "078-02",
+          "title": "Book 78-2",
+          "author": "Ada Author",
+          "price": "7.29"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_079",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "079-00",
+            "title": "Book 79-0",
+            "author": "Ada Author",
+            "price": "86.99"
+          },
+          {
+            "isbn": "079-01",
+            "title": "Book 79-1",
+            "author": "Grace Writer",
+            "price": "55.64"
+          },
+          {
+            "isbn": "079-02",
+            "title": "Book 79-2",
+            "author": "Ada Author",
+            "price": "46.67"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "079-00",
+          "title": "Book 79-0",
+          "author": "Ada Author",
+          "price": "86.99"
+        },
+        {
+          "isbn": "079-02",
+          "title": "Book 79-2",
+          "author": "Ada Author",
+          "price": "46.67"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "079-00",
+          "title": "Book 79-0",
+          "author": "Ada Author",
+          "price": "86.99"
+        },
+        {
+          "isbn": "079-02",
+          "title": "Book 79-2",
+          "author": "Ada Author",
+          "price": "46.67"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "079-00",
+          "title": "Book 79-0",
+          "author": "Ada Author",
+          "price": "86.99"
+        },
+        {
+          "isbn": "079-02",
+          "title": "Book 79-2",
+          "author": "Ada Author",
+          "price": "46.67"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_080",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "080-00",
+            "title": "Book 80-0",
+            "author": "Ada Author",
+            "price": "99.79"
+          },
+          {
+            "isbn": "080-01",
+            "title": "Book 80-1",
+            "author": "Ada Author",
+            "price": "1.21"
+          },
+          {
+            "isbn": "080-02",
+            "title": "Book 80-2",
+            "author": "Ada Author",
+            "price": "65.99"
+          },
+          {
+            "isbn": "080-03",
+            "title": "Book 80-3",
+            "author": "Ada Author",
+            "price": "21.51"
+          },
+          {
+            "isbn": "080-04",
+            "title": "Book 80-4",
+            "author": "Ada Author",
+            "price": "4.20"
+          },
+          {
+            "isbn": "080-05",
+            "title": "Book 80-5",
+            "author": "Ada Author",
+            "price": "57.68"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_081",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "081-00",
+            "title": "Book 81-0",
+            "author": "Grace Writer",
+            "price": "61.20"
+          },
+          {
+            "isbn": "081-01",
+            "title": "Book 81-1",
+            "author": "Ada Author",
+            "price": "11.67"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "081-00",
+          "title": "Book 81-0",
+          "author": "Grace Writer",
+          "price": "61.20"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "081-00",
+          "title": "Book 81-0",
+          "author": "Grace Writer",
+          "price": "61.20"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "081-00",
+          "title": "Book 81-0",
+          "author": "Grace Writer",
+          "price": "61.20"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_082",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "082-00",
+            "title": "Book 82-0",
+            "author": "Grace Writer",
+            "price": "2.26"
+          },
+          {
+            "isbn": "082-01",
+            "title": "Book 82-1",
+            "author": "Grace Writer",
+            "price": "63.92"
+          },
+          {
+            "isbn": "082-02",
+            "title": "Book 82-2",
+            "author": "Grace Writer",
+            "price": "38.58"
+          },
+          {
+            "isbn": "082-03",
+            "title": "Book 82-3",
+            "author": "Ada Author",
+            "price": "96.37"
+          },
+          {
+            "isbn": "082-04",
+            "title": "Book 82-4",
+            "author": "Grace Writer",
+            "price": "52.42"
+          },
+          {
+            "isbn": "082-05",
+            "title": "Book 82-5",
+            "author": "Ada Author",
+            "price": "52.21"
+          },
+          {
+            "isbn": "082-06",
+            "title": "Book 82-6",
+            "author": "Ada Author",
+            "price": "43.52"
+          },
+          {
+            "isbn": "082-07",
+            "title": "Book 82-7",
+            "author": "Grace Writer",
+            "price": "37.08"
+          },
+          {
+            "isbn": "082-08",
+            "title": "Book 82-8",
+            "author": "Ada Author",
+            "price": "16.75"
+          },
+          {
+            "isbn": "082-09",
+            "title": "Book 82-9",
+            "author": "Ada Author",
+            "price": "94.96"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_083",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "083-00",
+            "title": "Book 83-0",
+            "author": "Ada Author",
+            "price": "34.63"
+          },
+          {
+            "isbn": "083-01",
+            "title": "Book 83-1",
+            "author": "Ada Author",
+            "price": "89.90"
+          },
+          {
+            "isbn": "083-02",
+            "title": "Book 83-2",
+            "author": "Ada Author",
+            "price": "62.14"
+          },
+          {
+            "isbn": "083-03",
+            "title": "Book 83-3",
+            "author": "Ada Author",
+            "price": "1.90"
+          },
+          {
+            "isbn": "083-04",
+            "title": "Book 83-4",
+            "author": "Grace Writer",
+            "price": "28.49"
+          },
+          {
+            "isbn": "083-05",
+            "title": "Book 83-5",
+            "author": "Ada Author",
+            "price": "8.48"
+          },
+          {
+            "isbn": "083-06",
+            "title": "Book 83-6",
+            "author": "Ada Author",
+            "price": "43.13"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "083-00",
+          "title": "Book 83-0",
+          "author": "Ada Author",
+          "price": "34.63"
+        },
+        {
+          "isbn": "083-01",
+          "title": "Book 83-1",
+          "author": "Ada Author",
+          "price": "89.90"
+        },
+        {
+          "isbn": "083-02",
+          "title": "Book 83-2",
+          "author": "Ada Author",
+          "price": "62.14"
+        },
+        {
+          "isbn": "083-03",
+          "title": "Book 83-3",
+          "author": "Ada Author",
+          "price": "1.90"
+        },
+        {
+          "isbn": "083-05",
+          "title": "Book 83-5",
+          "author": "Ada Author",
+          "price": "8.48"
+        },
+        {
+          "isbn": "083-06",
+          "title": "Book 83-6",
+          "author": "Ada Author",
+          "price": "43.13"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "083-00",
+          "title": "Book 83-0",
+          "author": "Ada Author",
+          "price": "34.63"
+        },
+        {
+          "isbn": "083-01",
+          "title": "Book 83-1",
+          "author": "Ada Author",
+          "price": "89.90"
+        },
+        {
+          "isbn": "083-02",
+          "title": "Book 83-2",
+          "author": "Ada Author",
+          "price": "62.14"
+        },
+        {
+          "isbn": "083-03",
+          "title": "Book 83-3",
+          "author": "Ada Author",
+          "price": "1.90"
+        },
+        {
+          "isbn": "083-05",
+          "title": "Book 83-5",
+          "author": "Ada Author",
+          "price": "8.48"
+        },
+        {
+          "isbn": "083-06",
+          "title": "Book 83-6",
+          "author": "Ada Author",
+          "price": "43.13"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "083-00",
+          "title": "Book 83-0",
+          "author": "Ada Author",
+          "price": "34.63"
+        },
+        {
+          "isbn": "083-01",
+          "title": "Book 83-1",
+          "author": "Ada Author",
+          "price": "89.90"
+        },
+        {
+          "isbn": "083-02",
+          "title": "Book 83-2",
+          "author": "Ada Author",
+          "price": "62.14"
+        },
+        {
+          "isbn": "083-03",
+          "title": "Book 83-3",
+          "author": "Ada Author",
+          "price": "1.90"
+        },
+        {
+          "isbn": "083-05",
+          "title": "Book 83-5",
+          "author": "Ada Author",
+          "price": "8.48"
+        },
+        {
+          "isbn": "083-06",
+          "title": "Book 83-6",
+          "author": "Ada Author",
+          "price": "43.13"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_084",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "084-00",
+            "title": "Book 84-0",
+            "author": "Grace Writer",
+            "price": "89.93"
+          },
+          {
+            "isbn": "084-01",
+            "title": "Book 84-1",
+            "author": "Grace Writer",
+            "price": "64.21"
+          },
+          {
+            "isbn": "084-02",
+            "title": "Book 84-2",
+            "author": "Grace Writer",
+            "price": "92.09"
+          },
+          {
+            "isbn": "084-03",
+            "title": "Book 84-3",
+            "author": "Ada Author",
+            "price": "99.88"
+          },
+          {
+            "isbn": "084-04",
+            "title": "Book 84-4",
+            "author": "Ada Author",
+            "price": "49.17"
+          },
+          {
+            "isbn": "084-05",
+            "title": "Book 84-5",
+            "author": "Grace Writer",
+            "price": "76.83"
+          },
+          {
+            "isbn": "084-06",
+            "title": "Book 84-6",
+            "author": "Ada Author",
+            "price": "80.93"
+          },
+          {
+            "isbn": "084-07",
+            "title": "Book 84-7",
+            "author": "Ada Author",
+            "price": "22.31"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_085",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "085-00",
+            "title": "Book 85-0",
+            "author": "Ada Author",
+            "price": "48.78"
+          },
+          {
+            "isbn": "085-01",
+            "title": "Book 85-1",
+            "author": "Grace Writer",
+            "price": "65.68"
+          },
+          {
+            "isbn": "085-02",
+            "title": "Book 85-2",
+            "author": "Ada Author",
+            "price": "6.33"
+          },
+          {
+            "isbn": "085-03",
+            "title": "Book 85-3",
+            "author": "Grace Writer",
+            "price": "53.66"
+          },
+          {
+            "isbn": "085-04",
+            "title": "Book 85-4",
+            "author": "Grace Writer",
+            "price": "54.63"
+          },
+          {
+            "isbn": "085-05",
+            "title": "Book 85-5",
+            "author": "Ada Author",
+            "price": "82.40"
+          },
+          {
+            "isbn": "085-06",
+            "title": "Book 85-6",
+            "author": "Grace Writer",
+            "price": "21.47"
+          },
+          {
+            "isbn": "085-07",
+            "title": "Book 85-7",
+            "author": "Ada Author",
+            "price": "85.54"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_086",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "086-00",
+            "title": "Book 86-0",
+            "author": "Grace Writer",
+            "price": "3.01"
+          },
+          {
+            "isbn": "086-01",
+            "title": "Book 86-1",
+            "author": "Ada Author",
+            "price": "66.23"
+          },
+          {
+            "isbn": "086-02",
+            "title": "Book 86-2",
+            "author": "Grace Writer",
+            "price": "97.79"
+          },
+          {
+            "isbn": "086-03",
+            "title": "Book 86-3",
+            "author": "Grace Writer",
+            "price": "81.05"
+          },
+          {
+            "isbn": "086-04",
+            "title": "Book 86-4",
+            "author": "Ada Author",
+            "price": "2.70"
+          },
+          {
+            "isbn": "086-05",
+            "title": "Book 86-5",
+            "author": "Grace Writer",
+            "price": "95.96"
+          },
+          {
+            "isbn": "086-06",
+            "title": "Book 86-6",
+            "author": "Grace Writer",
+            "price": "31.55"
+          },
+          {
+            "isbn": "086-07",
+            "title": "Book 86-7",
+            "author": "Grace Writer",
+            "price": "91.71"
+          },
+          {
+            "isbn": "086-08",
+            "title": "Book 86-8",
+            "author": "Ada Author",
+            "price": "31.80"
+          },
+          {
+            "isbn": "086-09",
+            "title": "Book 86-9",
+            "author": "Ada Author",
+            "price": "81.37"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_087",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "087-00",
+            "title": "Book 87-0",
+            "author": "Ada Author",
+            "price": "12.87"
+          },
+          {
+            "isbn": "087-01",
+            "title": "Book 87-1",
+            "author": "Grace Writer",
+            "price": "16.75"
+          },
+          {
+            "isbn": "087-02",
+            "title": "Book 87-2",
+            "author": "Grace Writer",
+            "price": "76.41"
+          },
+          {
+            "isbn": "087-03",
+            "title": "Book 87-3",
+            "author": "Grace Writer",
+            "price": "64.76"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_088",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "088-00",
+            "title": "Book 88-0",
+            "author": "Grace Writer",
+            "price": "31.14"
+          },
+          {
+            "isbn": "088-01",
+            "title": "Book 88-1",
+            "author": "Grace Writer",
+            "price": "35.14"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_089",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "089-00",
+            "title": "Book 89-0",
+            "author": "Ada Author",
+            "price": "94.21"
+          },
+          {
+            "isbn": "089-01",
+            "title": "Book 89-1",
+            "author": "Grace Writer",
+            "price": "25.46"
+          },
+          {
+            "isbn": "089-02",
+            "title": "Book 89-2",
+            "author": "Ada Author",
+            "price": "39.23"
+          },
+          {
+            "isbn": "089-03",
+            "title": "Book 89-3",
+            "author": "Ada Author",
+            "price": "43.66"
+          },
+          {
+            "isbn": "089-04",
+            "title": "Book 89-4",
+            "author": "Ada Author",
+            "price": "81.99"
+          },
+          {
+            "isbn": "089-05",
+            "title": "Book 89-5",
+            "author": "Grace Writer",
+            "price": "63.16"
+          },
+          {
+            "isbn": "089-06",
+            "title": "Book 89-6",
+            "author": "Grace Writer",
+            "price": "6.60"
+          },
+          {
+            "isbn": "089-07",
+            "title": "Book 89-7",
+            "author": "Grace Writer",
+            "price": "64.70"
+          },
+          {
+            "isbn": "089-08",
+            "title": "Book 89-8",
+            "author": "Ada Author",
+            "price": "83.36"
+          },
+          {
+            "isbn": "089-09",
+            "title": "Book 89-9",
+            "author": "Ada Author",
+            "price": "3.20"
+          },
+          {
+            "isbn": "089-10",
+            "title": "Book 89-10",
+            "author": "Ada Author",
+            "price": "49.09"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "089-01",
+          "title": "Book 89-1",
+          "author": "Grace Writer",
+          "price": "25.46"
+        },
+        {
+          "isbn": "089-05",
+          "title": "Book 89-5",
+          "author": "Grace Writer",
+          "price": "63.16"
+        },
+        {
+          "isbn": "089-06",
+          "title": "Book 89-6",
+          "author": "Grace Writer",
+          "price": "6.60"
+        },
+        {
+          "isbn": "089-07",
+          "title": "Book 89-7",
+          "author": "Grace Writer",
+          "price": "64.70"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "089-01",
+          "title": "Book 89-1",
+          "author": "Grace Writer",
+          "price": "25.46"
+        },
+        {
+          "isbn": "089-05",
+          "title": "Book 89-5",
+          "author": "Grace Writer",
+          "price": "63.16"
+        },
+        {
+          "isbn": "089-06",
+          "title": "Book 89-6",
+          "author": "Grace Writer",
+          "price": "6.60"
+        },
+        {
+          "isbn": "089-07",
+          "title": "Book 89-7",
+          "author": "Grace Writer",
+          "price": "64.70"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "089-01",
+          "title": "Book 89-1",
+          "author": "Grace Writer",
+          "price": "25.46"
+        },
+        {
+          "isbn": "089-05",
+          "title": "Book 89-5",
+          "author": "Grace Writer",
+          "price": "63.16"
+        },
+        {
+          "isbn": "089-06",
+          "title": "Book 89-6",
+          "author": "Grace Writer",
+          "price": "6.60"
+        },
+        {
+          "isbn": "089-07",
+          "title": "Book 89-7",
+          "author": "Grace Writer",
+          "price": "64.70"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_090",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "090-00",
+            "title": "Book 90-0",
+            "author": "Grace Writer",
+            "price": "35.62"
+          },
+          {
+            "isbn": "090-01",
+            "title": "Book 90-1",
+            "author": "Grace Writer",
+            "price": "47.16"
+          },
+          {
+            "isbn": "090-02",
+            "title": "Book 90-2",
+            "author": "Ada Author",
+            "price": "50.57"
+          },
+          {
+            "isbn": "090-03",
+            "title": "Book 90-3",
+            "author": "Ada Author",
+            "price": "80.52"
+          },
+          {
+            "isbn": "090-04",
+            "title": "Book 90-4",
+            "author": "Grace Writer",
+            "price": "97.49"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "090-00",
+          "title": "Book 90-0",
+          "author": "Grace Writer",
+          "price": "35.62"
+        },
+        {
+          "isbn": "090-01",
+          "title": "Book 90-1",
+          "author": "Grace Writer",
+          "price": "47.16"
+        },
+        {
+          "isbn": "090-04",
+          "title": "Book 90-4",
+          "author": "Grace Writer",
+          "price": "97.49"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "090-00",
+          "title": "Book 90-0",
+          "author": "Grace Writer",
+          "price": "35.62"
+        },
+        {
+          "isbn": "090-01",
+          "title": "Book 90-1",
+          "author": "Grace Writer",
+          "price": "47.16"
+        },
+        {
+          "isbn": "090-04",
+          "title": "Book 90-4",
+          "author": "Grace Writer",
+          "price": "97.49"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "090-00",
+          "title": "Book 90-0",
+          "author": "Grace Writer",
+          "price": "35.62"
+        },
+        {
+          "isbn": "090-01",
+          "title": "Book 90-1",
+          "author": "Grace Writer",
+          "price": "47.16"
+        },
+        {
+          "isbn": "090-04",
+          "title": "Book 90-4",
+          "author": "Grace Writer",
+          "price": "97.49"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_091",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "091-00",
+            "title": "Book 91-0",
+            "author": "Grace Writer",
+            "price": "35.04"
+          },
+          {
+            "isbn": "091-01",
+            "title": "Book 91-1",
+            "author": "Grace Writer",
+            "price": "85.51"
+          },
+          {
+            "isbn": "091-02",
+            "title": "Book 91-2",
+            "author": "Ada Author",
+            "price": "47.74"
+          },
+          {
+            "isbn": "091-03",
+            "title": "Book 91-3",
+            "author": "Ada Author",
+            "price": "51.38"
+          },
+          {
+            "isbn": "091-04",
+            "title": "Book 91-4",
+            "author": "Ada Author",
+            "price": "42.63"
+          },
+          {
+            "isbn": "091-05",
+            "title": "Book 91-5",
+            "author": "Grace Writer",
+            "price": "28.37"
+          },
+          {
+            "isbn": "091-06",
+            "title": "Book 91-6",
+            "author": "Grace Writer",
+            "price": "40.79"
+          },
+          {
+            "isbn": "091-07",
+            "title": "Book 91-7",
+            "author": "Ada Author",
+            "price": "45.66"
+          },
+          {
+            "isbn": "091-08",
+            "title": "Book 91-8",
+            "author": "Grace Writer",
+            "price": "9.12"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "091-00",
+          "title": "Book 91-0",
+          "author": "Grace Writer",
+          "price": "35.04"
+        },
+        {
+          "isbn": "091-01",
+          "title": "Book 91-1",
+          "author": "Grace Writer",
+          "price": "85.51"
+        },
+        {
+          "isbn": "091-05",
+          "title": "Book 91-5",
+          "author": "Grace Writer",
+          "price": "28.37"
+        },
+        {
+          "isbn": "091-06",
+          "title": "Book 91-6",
+          "author": "Grace Writer",
+          "price": "40.79"
+        },
+        {
+          "isbn": "091-08",
+          "title": "Book 91-8",
+          "author": "Grace Writer",
+          "price": "9.12"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "091-00",
+          "title": "Book 91-0",
+          "author": "Grace Writer",
+          "price": "35.04"
+        },
+        {
+          "isbn": "091-01",
+          "title": "Book 91-1",
+          "author": "Grace Writer",
+          "price": "85.51"
+        },
+        {
+          "isbn": "091-05",
+          "title": "Book 91-5",
+          "author": "Grace Writer",
+          "price": "28.37"
+        },
+        {
+          "isbn": "091-06",
+          "title": "Book 91-6",
+          "author": "Grace Writer",
+          "price": "40.79"
+        },
+        {
+          "isbn": "091-08",
+          "title": "Book 91-8",
+          "author": "Grace Writer",
+          "price": "9.12"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "091-00",
+          "title": "Book 91-0",
+          "author": "Grace Writer",
+          "price": "35.04"
+        },
+        {
+          "isbn": "091-01",
+          "title": "Book 91-1",
+          "author": "Grace Writer",
+          "price": "85.51"
+        },
+        {
+          "isbn": "091-05",
+          "title": "Book 91-5",
+          "author": "Grace Writer",
+          "price": "28.37"
+        },
+        {
+          "isbn": "091-06",
+          "title": "Book 91-6",
+          "author": "Grace Writer",
+          "price": "40.79"
+        },
+        {
+          "isbn": "091-08",
+          "title": "Book 91-8",
+          "author": "Grace Writer",
+          "price": "9.12"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_092",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [],
+        "author": "Ada Author"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_093",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "093-00",
+            "title": "Book 93-0",
+            "author": "Ada Author",
+            "price": "8.97"
+          },
+          {
+            "isbn": "093-01",
+            "title": "Book 93-1",
+            "author": "Grace Writer",
+            "price": "5.21"
+          },
+          {
+            "isbn": "093-02",
+            "title": "Book 93-2",
+            "author": "Grace Writer",
+            "price": "91.55"
+          },
+          {
+            "isbn": "093-03",
+            "title": "Book 93-3",
+            "author": "Grace Writer",
+            "price": "34.76"
+          },
+          {
+            "isbn": "093-04",
+            "title": "Book 93-4",
+            "author": "Ada Author",
+            "price": "94.90"
+          },
+          {
+            "isbn": "093-05",
+            "title": "Book 93-5",
+            "author": "Ada Author",
+            "price": "41.10"
+          },
+          {
+            "isbn": "093-06",
+            "title": "Book 93-6",
+            "author": "Grace Writer",
+            "price": "83.76"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "093-01",
+          "title": "Book 93-1",
+          "author": "Grace Writer",
+          "price": "5.21"
+        },
+        {
+          "isbn": "093-02",
+          "title": "Book 93-2",
+          "author": "Grace Writer",
+          "price": "91.55"
+        },
+        {
+          "isbn": "093-03",
+          "title": "Book 93-3",
+          "author": "Grace Writer",
+          "price": "34.76"
+        },
+        {
+          "isbn": "093-06",
+          "title": "Book 93-6",
+          "author": "Grace Writer",
+          "price": "83.76"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "093-01",
+          "title": "Book 93-1",
+          "author": "Grace Writer",
+          "price": "5.21"
+        },
+        {
+          "isbn": "093-02",
+          "title": "Book 93-2",
+          "author": "Grace Writer",
+          "price": "91.55"
+        },
+        {
+          "isbn": "093-03",
+          "title": "Book 93-3",
+          "author": "Grace Writer",
+          "price": "34.76"
+        },
+        {
+          "isbn": "093-06",
+          "title": "Book 93-6",
+          "author": "Grace Writer",
+          "price": "83.76"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "093-01",
+          "title": "Book 93-1",
+          "author": "Grace Writer",
+          "price": "5.21"
+        },
+        {
+          "isbn": "093-02",
+          "title": "Book 93-2",
+          "author": "Grace Writer",
+          "price": "91.55"
+        },
+        {
+          "isbn": "093-03",
+          "title": "Book 93-3",
+          "author": "Grace Writer",
+          "price": "34.76"
+        },
+        {
+          "isbn": "093-06",
+          "title": "Book 93-6",
+          "author": "Grace Writer",
+          "price": "83.76"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_094",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "094-00",
+            "title": "Book 94-0",
+            "author": "Grace Writer",
+            "price": "45.55"
+          },
+          {
+            "isbn": "094-01",
+            "title": "Book 94-1",
+            "author": "Ada Author",
+            "price": "16.91"
+          },
+          {
+            "isbn": "094-02",
+            "title": "Book 94-2",
+            "author": "Grace Writer",
+            "price": "73.10"
+          },
+          {
+            "isbn": "094-03",
+            "title": "Book 94-3",
+            "author": "Ada Author",
+            "price": "3.74"
+          },
+          {
+            "isbn": "094-04",
+            "title": "Book 94-4",
+            "author": "Grace Writer",
+            "price": "68.33"
+          },
+          {
+            "isbn": "094-05",
+            "title": "Book 94-5",
+            "author": "Ada Author",
+            "price": "49.78"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_095",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "095-00",
+            "title": "Book 95-0",
+            "author": "Grace Writer",
+            "price": "47.28"
+          },
+          {
+            "isbn": "095-01",
+            "title": "Book 95-1",
+            "author": "Grace Writer",
+            "price": "14.18"
+          },
+          {
+            "isbn": "095-02",
+            "title": "Book 95-2",
+            "author": "Grace Writer",
+            "price": "75.80"
+          },
+          {
+            "isbn": "095-03",
+            "title": "Book 95-3",
+            "author": "Grace Writer",
+            "price": "39.72"
+          },
+          {
+            "isbn": "095-04",
+            "title": "Book 95-4",
+            "author": "Grace Writer",
+            "price": "22.59"
+          },
+          {
+            "isbn": "095-05",
+            "title": "Book 95-5",
+            "author": "Grace Writer",
+            "price": "30.17"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_096",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "096-00",
+            "title": "Book 96-0",
+            "author": "Grace Writer",
+            "price": "37.78"
+          },
+          {
+            "isbn": "096-01",
+            "title": "Book 96-1",
+            "author": "Ada Author",
+            "price": "31.91"
+          },
+          {
+            "isbn": "096-02",
+            "title": "Book 96-2",
+            "author": "Grace Writer",
+            "price": "35.73"
+          },
+          {
+            "isbn": "096-03",
+            "title": "Book 96-3",
+            "author": "Grace Writer",
+            "price": "56.61"
+          },
+          {
+            "isbn": "096-04",
+            "title": "Book 96-4",
+            "author": "Ada Author",
+            "price": "19.38"
+          },
+          {
+            "isbn": "096-05",
+            "title": "Book 96-5",
+            "author": "Grace Writer",
+            "price": "77.44"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "096-00",
+          "title": "Book 96-0",
+          "author": "Grace Writer",
+          "price": "37.78"
+        },
+        {
+          "isbn": "096-02",
+          "title": "Book 96-2",
+          "author": "Grace Writer",
+          "price": "35.73"
+        },
+        {
+          "isbn": "096-03",
+          "title": "Book 96-3",
+          "author": "Grace Writer",
+          "price": "56.61"
+        },
+        {
+          "isbn": "096-05",
+          "title": "Book 96-5",
+          "author": "Grace Writer",
+          "price": "77.44"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "096-00",
+          "title": "Book 96-0",
+          "author": "Grace Writer",
+          "price": "37.78"
+        },
+        {
+          "isbn": "096-02",
+          "title": "Book 96-2",
+          "author": "Grace Writer",
+          "price": "35.73"
+        },
+        {
+          "isbn": "096-03",
+          "title": "Book 96-3",
+          "author": "Grace Writer",
+          "price": "56.61"
+        },
+        {
+          "isbn": "096-05",
+          "title": "Book 96-5",
+          "author": "Grace Writer",
+          "price": "77.44"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "096-00",
+          "title": "Book 96-0",
+          "author": "Grace Writer",
+          "price": "37.78"
+        },
+        {
+          "isbn": "096-02",
+          "title": "Book 96-2",
+          "author": "Grace Writer",
+          "price": "35.73"
+        },
+        {
+          "isbn": "096-03",
+          "title": "Book 96-3",
+          "author": "Grace Writer",
+          "price": "56.61"
+        },
+        {
+          "isbn": "096-05",
+          "title": "Book 96-5",
+          "author": "Grace Writer",
+          "price": "77.44"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_097",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "097-00",
+            "title": "Book 97-0",
+            "author": "Ada Author",
+            "price": "4.73"
+          },
+          {
+            "isbn": "097-01",
+            "title": "Book 97-1",
+            "author": "Grace Writer",
+            "price": "65.09"
+          },
+          {
+            "isbn": "097-02",
+            "title": "Book 97-2",
+            "author": "Grace Writer",
+            "price": "9.47"
+          },
+          {
+            "isbn": "097-03",
+            "title": "Book 97-3",
+            "author": "Ada Author",
+            "price": "0.02"
+          },
+          {
+            "isbn": "097-04",
+            "title": "Book 97-4",
+            "author": "Grace Writer",
+            "price": "65.56"
+          },
+          {
+            "isbn": "097-05",
+            "title": "Book 97-5",
+            "author": "Grace Writer",
+            "price": "76.78"
+          },
+          {
+            "isbn": "097-06",
+            "title": "Book 97-6",
+            "author": "Ada Author",
+            "price": "80.50"
+          }
+        ],
+        "author": "Grace Writer"
+      },
+      "expected": [
+        {
+          "isbn": "097-01",
+          "title": "Book 97-1",
+          "author": "Grace Writer",
+          "price": "65.09"
+        },
+        {
+          "isbn": "097-02",
+          "title": "Book 97-2",
+          "author": "Grace Writer",
+          "price": "9.47"
+        },
+        {
+          "isbn": "097-04",
+          "title": "Book 97-4",
+          "author": "Grace Writer",
+          "price": "65.56"
+        },
+        {
+          "isbn": "097-05",
+          "title": "Book 97-5",
+          "author": "Grace Writer",
+          "price": "76.78"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "097-01",
+          "title": "Book 97-1",
+          "author": "Grace Writer",
+          "price": "65.09"
+        },
+        {
+          "isbn": "097-02",
+          "title": "Book 97-2",
+          "author": "Grace Writer",
+          "price": "9.47"
+        },
+        {
+          "isbn": "097-04",
+          "title": "Book 97-4",
+          "author": "Grace Writer",
+          "price": "65.56"
+        },
+        {
+          "isbn": "097-05",
+          "title": "Book 97-5",
+          "author": "Grace Writer",
+          "price": "76.78"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "097-01",
+          "title": "Book 97-1",
+          "author": "Grace Writer",
+          "price": "65.09"
+        },
+        {
+          "isbn": "097-02",
+          "title": "Book 97-2",
+          "author": "Grace Writer",
+          "price": "9.47"
+        },
+        {
+          "isbn": "097-04",
+          "title": "Book 97-4",
+          "author": "Grace Writer",
+          "price": "65.56"
+        },
+        {
+          "isbn": "097-05",
+          "title": "Book 97-5",
+          "author": "Grace Writer",
+          "price": "76.78"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_098",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "098-00",
+            "title": "Book 98-0",
+            "author": "Grace Writer",
+            "price": "1.98"
+          },
+          {
+            "isbn": "098-01",
+            "title": "Book 98-1",
+            "author": "Ada Author",
+            "price": "74.49"
+          },
+          {
+            "isbn": "098-02",
+            "title": "Book 98-2",
+            "author": "Ada Author",
+            "price": "27.78"
+          },
+          {
+            "isbn": "098-03",
+            "title": "Book 98-3",
+            "author": "Grace Writer",
+            "price": "59.42"
+          },
+          {
+            "isbn": "098-04",
+            "title": "Book 98-4",
+            "author": "Ada Author",
+            "price": "54.72"
+          },
+          {
+            "isbn": "098-05",
+            "title": "Book 98-5",
+            "author": "Ada Author",
+            "price": "92.51"
+          },
+          {
+            "isbn": "098-06",
+            "title": "Book 98-6",
+            "author": "Ada Author",
+            "price": "94.16"
+          },
+          {
+            "isbn": "098-07",
+            "title": "Book 98-7",
+            "author": "Ada Author",
+            "price": "29.61"
+          },
+          {
+            "isbn": "098-08",
+            "title": "Book 98-8",
+            "author": "Grace Writer",
+            "price": "84.76"
+          },
+          {
+            "isbn": "098-09",
+            "title": "Book 98-9",
+            "author": "Grace Writer",
+            "price": "17.49"
+          }
+        ],
+        "author": "Ada Author"
+      },
+      "expected": [
+        {
+          "isbn": "098-01",
+          "title": "Book 98-1",
+          "author": "Ada Author",
+          "price": "74.49"
+        },
+        {
+          "isbn": "098-02",
+          "title": "Book 98-2",
+          "author": "Ada Author",
+          "price": "27.78"
+        },
+        {
+          "isbn": "098-04",
+          "title": "Book 98-4",
+          "author": "Ada Author",
+          "price": "54.72"
+        },
+        {
+          "isbn": "098-05",
+          "title": "Book 98-5",
+          "author": "Ada Author",
+          "price": "92.51"
+        },
+        {
+          "isbn": "098-06",
+          "title": "Book 98-6",
+          "author": "Ada Author",
+          "price": "94.16"
+        },
+        {
+          "isbn": "098-07",
+          "title": "Book 98-7",
+          "author": "Ada Author",
+          "price": "29.61"
+        }
+      ],
+      "actual": [
+        {
+          "isbn": "098-01",
+          "title": "Book 98-1",
+          "author": "Ada Author",
+          "price": "74.49"
+        },
+        {
+          "isbn": "098-02",
+          "title": "Book 98-2",
+          "author": "Ada Author",
+          "price": "27.78"
+        },
+        {
+          "isbn": "098-04",
+          "title": "Book 98-4",
+          "author": "Ada Author",
+          "price": "54.72"
+        },
+        {
+          "isbn": "098-05",
+          "title": "Book 98-5",
+          "author": "Ada Author",
+          "price": "92.51"
+        },
+        {
+          "isbn": "098-06",
+          "title": "Book 98-6",
+          "author": "Ada Author",
+          "price": "94.16"
+        },
+        {
+          "isbn": "098-07",
+          "title": "Book 98-7",
+          "author": "Ada Author",
+          "price": "29.61"
+        }
+      ],
+      "repeat_actual": [
+        {
+          "isbn": "098-01",
+          "title": "Book 98-1",
+          "author": "Ada Author",
+          "price": "74.49"
+        },
+        {
+          "isbn": "098-02",
+          "title": "Book 98-2",
+          "author": "Ada Author",
+          "price": "27.78"
+        },
+        {
+          "isbn": "098-04",
+          "title": "Book 98-4",
+          "author": "Ada Author",
+          "price": "54.72"
+        },
+        {
+          "isbn": "098-05",
+          "title": "Book 98-5",
+          "author": "Ada Author",
+          "price": "92.51"
+        },
+        {
+          "isbn": "098-06",
+          "title": "Book 98-6",
+          "author": "Ada Author",
+          "price": "94.16"
+        },
+        {
+          "isbn": "098-07",
+          "title": "Book 98-7",
+          "author": "Ada Author",
+          "price": "29.61"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "seed_2601010430_case_099",
+      "source_precondition": "bookstore/catalog.py:41-45; README.md:15-24",
+      "input": {
+        "records": [
+          {
+            "isbn": "099-00",
+            "title": "Book 99-0",
+            "author": "Ada Author",
+            "price": "15.91"
+          },
+          {
+            "isbn": "099-01",
+            "title": "Book 99-1",
+            "author": "Ada Author",
+            "price": "88.79"
+          },
+          {
+            "isbn": "099-02",
+            "title": "Book 99-2",
+            "author": "Ada Author",
+            "price": "9.99"
+          },
+          {
+            "isbn": "099-03",
+            "title": "Book 99-3",
+            "author": "Ada Author",
+            "price": "36.34"
+          },
+          {
+            "isbn": "099-04",
+            "title": "Book 99-4",
+            "author": "Ada Author",
+            "price": "74.42"
+          },
+          {
+            "isbn": "099-05",
+            "title": "Book 99-5",
+            "author": "Grace Writer",
+            "price": "76.17"
+          },
+          {
+            "isbn": "099-06",
+            "title": "Book 99-6",
+            "author": "Ada Author",
+            "price": "98.13"
+          },
+          {
+            "isbn": "099-07",
+            "title": "Book 99-7",
+            "author": "Ada Author",
+            "price": "3.94"
+          },
+          {
+            "isbn": "099-08",
+            "title": "Book 99-8",
+            "author": "Grace Writer",
+            "price": "93.29"
+          },
+          {
+            "isbn": "099-09",
+            "title": "Book 99-9",
+            "author": "Grace Writer",
+            "price": "37.61"
+          },
+          {
+            "isbn": "099-10",
+            "title": "Book 99-10",
+            "author": "Ada Author",
+            "price": "36.47"
+          },
+          {
+            "isbn": "099-11",
+            "title": "Book 99-11",
+            "author": "Ada Author",
+            "price": "5.27"
+          }
+        ],
+        "author": "Nobody"
+      },
+      "expected": [],
+      "actual": [],
+      "repeat_actual": [],
+      "passed": true
+    }
+  ],
+  "all_reference_cases_passed": true
+}

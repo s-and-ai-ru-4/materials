@@ -39,7 +39,11 @@ class Catalog:
         return self.get(isbn)["price"]
 
     def by_author(self, author):
-        """Return every record by an author, in catalog order."""
+        """Return matching records as a list in catalog order.
+
+        The lookup does not change the loaded catalog; equivalent fresh
+        catalogs therefore return the same record shape and ordering.
+        """
         return [
             book for book in self.books.values() if book["author"] == author
         ]
