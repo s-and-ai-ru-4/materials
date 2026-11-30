@@ -2,6 +2,12 @@ import math
 
 
 def truncate(n, decimals=0):
+    """Truncate ``n`` toward zero at ``decimals`` decimal places.
+
+    Protected condition: ``int(n * multiplier)`` truncates toward zero
+    (not ``math.floor``, which differs on negative values) and returns
+    a ``float`` scaled by ``10**decimals``.
+    """
     multiplier = 10**decimals
     return int(n * multiplier) / multiplier
 

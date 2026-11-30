@@ -1,0 +1,91 @@
+{
+  "task": "R32-T040",
+  "target": "python-rounding/rounding.py:truncate",
+  "native_test_command": "python -m unittest discover -s python-rounding/tests -p test_*.py -v",
+  "nonzero_test_count": 5,
+  "tool_versions": {
+    "python": "3.13.18",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "python-rounding/rounding.py#L4",
+      "rule": "Public signature truncate(n, decimals=0)"
+    },
+    {
+      "line": "python-rounding/rounding.py#L11 (baseline #L5)",
+      "rule": "multiplier = 10**decimals scales n by 10**decimals"
+    },
+    {
+      "line": "python-rounding/rounding.py#L12 (baseline #L6)",
+      "rule": "int(n * multiplier) / multiplier truncates toward zero and returns float"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff format --check python-rounding/rounding.py python-rounding/tests/test_rounding.py work/R32-T040/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff check python-rounding/rounding.py python-rounding/tests/test_rounding.py work/R32-T040/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": {
+        "n": 0,
+        "decimals": 0
+      },
+      "expected": 0.0,
+      "actual": 0.0,
+      "precondition": "python-rounding/rounding.py#L11-L12 (10**0=1, int(0)/1=0.0)",
+      "passed": true
+    },
+    {
+      "name": "ordinary_positive_input",
+      "inputs": {
+        "n": 12.345,
+        "decimals": 2
+      },
+      "expected": 12.34,
+      "actual": 12.34,
+      "precondition": "python-rounding/rounding.py#L11-L12 (10**2=100, int(1234.5)/100=12.34)",
+      "passed": true
+    },
+    {
+      "name": "negative_truncates_toward_zero",
+      "inputs": {
+        "n": -1.9,
+        "decimals": 0
+      },
+      "expected": -1.0,
+      "actual": -1.0,
+      "precondition": "python-rounding/rounding.py#L12 int(-1.9)/1=-1.0 (differs from math.floor=-2.0)",
+      "passed": true
+    },
+    {
+      "name": "negative_decimals_input",
+      "inputs": {
+        "n": 1234,
+        "decimals": -2
+      },
+      "expected": 1200.0,
+      "actual": 1200.0,
+      "precondition": "python-rounding/rounding.py#L11-L12 (10**-2=0.01)",
+      "passed": true
+    }
+  ],
+  "mutant_verification": {
+    "mutant_change": "int(n * multiplier) -> math.floor(n * multiplier)",
+    "protected_test": "TestTruncate.test_negative_number_truncates_toward_zero",
+    "mutant_returncode": 1,
+    "mutant_killed": true,
+    "mutant_output_excerpt": "FAILED (failures=1)"
+  }
+}
