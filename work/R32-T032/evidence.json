@@ -1,0 +1,63 @@
+{
+  "command": "python3 work/R32-T032/check.py",
+  "python_version": "3.14.7",
+  "requests_version": "2.32.3",
+  "beautifulsoup4_version": "4.12.3",
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "name": "smallest_supported_empty_results_page",
+      "input_html": "<div id=\"ResultsContainer\"></div>",
+      "source_precondition": "scraper.py:16, 18: find the container and its headings",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "ordinary_page_filters_and_extracts_a_listing",
+      "input_html": "\n        <div id=\"ResultsContainer\">\n          <div class=\"card-content\">\n            <div class=\"media\"><div class=\"media-content\">\n              <h2 class=\"title\">Senior Python Developer</h2>\n            </div></div>\n            <h3 class=\"company\">Example Labs</h3>\n            <p class=\"location\">Remote</p>\n            <a href=\"/jobs/42\">View</a>\n            <a href=\"/apply/42\">Apply</a>\n          </div>\n          <div class=\"card-content\">\n            <div class=\"media\"><div class=\"media-content\">\n              <h2 class=\"title\">Java Developer</h2>\n            </div></div>\n            <h3 class=\"company\">Other Labs</h3>\n            <p class=\"location\">London</p>\n            <a href=\"/jobs/43\">View</a>\n            <a href=\"/apply/43\">Apply</a>\n          </div>\n        </div>\n        ",
+      "source_precondition": "scraper.py:18-38: filter headings and extract the card fields",
+      "expected": [
+        {
+          "title": "Senior Python Developer",
+          "company": "Example Labs",
+          "location": "Remote",
+          "apply_url": "/apply/42"
+        }
+      ],
+      "actual": [
+        {
+          "title": "Senior Python Developer",
+          "company": "Example Labs",
+          "location": "Remote",
+          "apply_url": "/apply/42"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "python_title_matching_is_case_insensitive",
+      "input_html": "\n        <div id=\"ResultsContainer\">\n          <div class=\"card-content\">\n            <div class=\"media\"><div class=\"media-content\">\n              <h2 class=\"title\">PYTHON Engineer</h2>\n            </div></div>\n            <h3 class=\"company\">Example Labs</h3>\n            <p class=\"location\">Remote</p>\n            <a href=\"/jobs/1\">View</a>\n            <a href=\"/apply/1\">Apply</a>\n          </div>\n        </div>\n        ",
+      "source_precondition": "scraper.py:19: lowercase the heading and match \"python\"",
+      "expected": [
+        {
+          "title": "PYTHON Engineer",
+          "company": "Example Labs",
+          "location": "Remote",
+          "apply_url": "/apply/1"
+        }
+      ],
+      "actual": [
+        {
+          "title": "PYTHON Engineer",
+          "company": "Example Labs",
+          "location": "Remote",
+          "apply_url": "/apply/1"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
