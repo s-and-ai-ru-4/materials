@@ -96,3 +96,8 @@ pp(
 ############################################
 
 pp(list(skip_dirs.get_all_items(large_dir)))
+
+# Protected condition note (lines 72, 80, 88):
+# `set(item.parts).isdisjoint(SKIP_DIRS)` inspects all path segments rather
+# than only `item.name` so descendants nested under `temp`, `temporary_files`,
+# or `logs` (for example `large_dir/temp/secret.txt`) are also excluded.
