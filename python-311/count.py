@@ -7,8 +7,15 @@ from colorama import Cursor
 colorama.init()
 
 
+def _format_line_at(row, text):
+    """Build the ANSI cursor-positioned string for a 1-based terminal row."""
+    terminal_row = 1 + row
+    return Cursor.POS(1, terminal_row) + str(text)
+
+
 def print_at(row, text):
-    print(Cursor.POS(1, 1 + row) + str(text))
+    """Print ``text`` at column 1, 1-based line ``1 + row``, then pause."""
+    print(_format_line_at(row, text))
     time.sleep(0.03)
 
 

@@ -1,0 +1,97 @@
+{
+  "task": "R32-T036",
+  "target": "python-311/count.py:print_at",
+  "native_test_command": "python -m unittest discover -s python-311/tests -p test_*.py -v",
+  "nonzero_test_count": 4,
+  "tool_versions": {
+    "python": "3.13.18",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "python-311/count.py#L7",
+      "rule": "colorama.init() runs on module import"
+    },
+    {
+      "line": "python-311/count.py#L10-L13 (refactored from #L11)",
+      "rule": "_format_line_at(row, text) maps 0-based row offset to 1-based terminal_row = 1 + row and prepends Cursor.POS(1, terminal_row) to str(text)"
+    },
+    {
+      "line": "python-311/count.py#L16-L19 (baseline #L10-L12)",
+      "rule": "print_at(row, text) prints the positioned text and calls time.sleep(0.03)"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff format --check python-311/count.py python-311/tests/test_count.py work/R32-T036/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff check python-311/count.py python-311/tests/test_count.py work/R32-T036/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": {
+        "row": 0,
+        "text": ""
+      },
+      "expected": {
+        "return": null,
+        "printed": "\u001b[1;1H",
+        "sleep": 0.03
+      },
+      "actual": {
+        "return": null,
+        "printed": "\u001b[1;1H",
+        "sleep": 0.03
+      },
+      "precondition": "python-311/count.py#L10-L19 (1 + 0 = 1 -> '\\x1b[1;1H' + str(''))",
+      "passed": true
+    },
+    {
+      "name": "ordinary_input",
+      "inputs": {
+        "row": 2,
+        "text": "count.py             \u25a1\u25a1\u25a1 (3)"
+      },
+      "expected": {
+        "return": null,
+        "printed": "\u001b[3;1Hcount.py             \u25a1\u25a1\u25a1 (3)",
+        "sleep": 0.03
+      },
+      "actual": {
+        "return": null,
+        "printed": "\u001b[3;1Hcount.py             \u25a1\u25a1\u25a1 (3)",
+        "sleep": 0.03
+      },
+      "precondition": "python-311/count.py#L10-L19 (1 + 2 = 3 -> '\\x1b[3;1H' + text)",
+      "passed": true
+    },
+    {
+      "name": "non_string_text",
+      "inputs": {
+        "row": 1,
+        "text": 42
+      },
+      "expected": {
+        "return": null,
+        "printed": "\u001b[2;1H42",
+        "sleep": 0.03
+      },
+      "actual": {
+        "return": null,
+        "printed": "\u001b[2;1H42",
+        "sleep": 0.03
+      },
+      "precondition": "python-311/count.py#L13 str(text) converts non-string text",
+      "passed": true
+    }
+  ]
+}
