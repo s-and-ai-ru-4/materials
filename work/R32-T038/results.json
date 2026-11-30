@@ -1,0 +1,96 @@
+{
+  "task": "R32-T038",
+  "target": "python-mixins-course/sequence.py:Sequence",
+  "native_test_command": "python -m unittest discover -s python-mixins-course/tests -p test_*.py -v",
+  "nonzero_test_count": 3,
+  "tool_versions": {
+    "python": "3.13.18",
+    "ruff": "ruff 0.14.1"
+  },
+  "preconditions": [
+    {
+      "line": "python-mixins-course/sequence.py#L4",
+      "rule": "class Sequence(ABC) enables ABC abstract-method enforcement"
+    },
+    {
+      "line": "python-mixins-course/sequence.py#L13-L15 (baseline #L5-L7)",
+      "rule": "@abstractmethod __getitem__(self, index) must be overridden"
+    },
+    {
+      "line": "python-mixins-course/sequence.py#L17-L19 (baseline #L9-L11)",
+      "rule": "@abstractmethod __len__(self) must be overridden"
+    }
+  ],
+  "lint_checks": [
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff format --check python-mixins-course/sequence.py python-mixins-course/tests/test_sequence.py work/R32-T038/check.py",
+      "returncode": 0,
+      "stdout": "3 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "/Users/NSTian/Desktop/I am/materials/.venv/bin/python -m ruff check python-mixins-course/sequence.py python-mixins-course/tests/test_sequence.py work/R32-T038/check.py",
+      "returncode": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "direct_abc_instantiation_failure",
+      "inputs": {
+        "call": "Sequence()"
+      },
+      "expected": "TypeError(has_getitem=True, has_len=True)",
+      "actual": "TypeError(has_getitem=True, has_len=True)",
+      "precondition": "python-mixins-course/sequence.py#L4, #L13-L19",
+      "passed": true
+    },
+    {
+      "name": "incomplete_subclass_failure_then_valid_call",
+      "inputs": {
+        "caller_data": [
+          10,
+          20,
+          30
+        ]
+      },
+      "expected": {
+        "failure": "TypeError(has_len=True)",
+        "caller_data_after": [
+          10,
+          20,
+          30
+        ],
+        "valid_len": 3,
+        "valid_item_0": 10
+      },
+      "actual": {
+        "failure": "TypeError(has_len=True)",
+        "caller_data_after": [
+          10,
+          20,
+          30
+        ],
+        "valid_len": 3,
+        "valid_item_0": 10
+      },
+      "precondition": "python-mixins-course/sequence.py#L4, #L17-L19",
+      "passed": true
+    },
+    {
+      "name": "smallest_valid_concrete_sequence",
+      "inputs": {
+        "items": []
+      },
+      "expected": {
+        "len": 0
+      },
+      "actual": {
+        "len": 0
+      },
+      "precondition": "python-mixins-course/sequence.py#L4-L19 satisfied by ConcreteSeq",
+      "passed": true
+    }
+  ]
+}
