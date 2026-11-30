@@ -11,10 +11,12 @@ SNAKE = r"""  \
 
 def bubble(message):
     bubble_length = len(message) + 2
+    top_border = "_" * bubble_length
+    bottom_border = "‾" * bubble_length
     return f"""
- {"_" * bubble_length}
+ {top_border}
 ( {message} )    
- {"‾" * bubble_length}"""
+ {bottom_border}"""
 
 
 def say(message):
