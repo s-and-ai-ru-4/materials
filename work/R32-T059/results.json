@@ -1,0 +1,72 @@
+{
+  "command": "PATH=/private/tmp/python-install/cpython-3.11-macos-aarch64-none/bin:$PATH python3 work/R32-T059/check.py",
+  "python": "3.11.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "ruff_version": "0.14.1",
+  "normal_test_command": "cd python-ellipsis && PATH=/private/tmp/python-install/cpython-3.11-macos-aarch64-none/bin:$PATH python3 -m unittest discover -s tests -v",
+  "ruff_format_check": "ruff 0.14.1 format --check python-ellipsis/ellipsis_example.py python-ellipsis/tests/test_ellipsis_example.py work/R32-T059/check.py",
+  "ruff_lint_check": "ruff 0.14.1 check python-ellipsis/ellipsis_example.py python-ellipsis/tests/test_ellipsis_example.py work/R32-T059/check.py",
+  "unittest_cases": 3,
+  "contract_cases": [
+    {
+      "input_args": [],
+      "invocation_count": 1,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "input_args": [],
+      "invocation_count": 3,
+      "expected": [
+        null,
+        null,
+        null
+      ],
+      "actual": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "source_anchor": "python-ellipsis/ellipsis_example.py:1 defines the zero-argument public function",
+  "input_size_definition": "n is the number of repeated do_nothing() calls; the function itself has no parameters",
+  "worst_case_complexity_per_call": "One invocation has worst-case O(1) time and O(1) auxiliary space by inspection.",
+  "workload_bound": "n repeated invocations have O(n) total work.",
+  "timing_caveat": "Observed loop timings include Python loop and function-call overhead and do not establish asymptotic complexity.",
+  "measurements": [
+    {
+      "input_size_n_calls": 100,
+      "repetitions": 5,
+      "median_seconds": 1.3749995559919626e-06,
+      "range_seconds": [
+        1.2500022421590984e-06,
+        3.2079988159239292e-06
+      ],
+      "correctness_expected": "all None",
+      "correctness_actual": "all None"
+    },
+    {
+      "input_size_n_calls": 1000,
+      "repetitions": 5,
+      "median_seconds": 1.2874999811174348e-05,
+      "range_seconds": [
+        1.2707998394034803e-05,
+        1.4042001566849649e-05
+      ],
+      "correctness_expected": "all None",
+      "correctness_actual": "all None"
+    },
+    {
+      "input_size_n_calls": 10000,
+      "repetitions": 5,
+      "median_seconds": 0.00013579200094682164,
+      "range_seconds": [
+        0.0001339170012215618,
+        0.00013895900337956846
+      ],
+      "correctness_expected": "all None",
+      "correctness_actual": "all None"
+    }
+  ]
+}
