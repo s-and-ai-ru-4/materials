@@ -4,6 +4,16 @@ from operator import add, concat, iconcat
 
 
 def flatten_extend(matrix):
+    """Return all items from the rows of ``matrix`` in one list.
+
+    Each row's items are appended to ``flat_list`` in order, so the list's
+    decisive state change is an extension by one complete row at a time.
+
+    >>> flatten_extend([])
+    []
+    >>> flatten_extend([[1, 2], [3]])
+    [1, 2, 3]
+    """
     flat_list = []
     for row in matrix:
         flat_list.extend(row)
