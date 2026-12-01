@@ -1,0 +1,18 @@
+{
+  "command": "PATH=/private/tmp/python-install/cpython-3.11-macos-aarch64-none/bin:$PATH python3 work/R32-T058/check.py",
+  "python": "3.11.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "ruff_version": "0.14.1",
+  "ruff_format_check": "ruff 0.14.1 format --check python315-utf8-default/main.py work/R32-T058/check.py",
+  "ruff_lint_check": "ruff 0.14.1 check python315-utf8-default/main.py work/R32-T058/check.py",
+  "unittest_cases": 1,
+  "assertions": 3,
+  "failure_input": "missing notes.txt in a temporary working directory",
+  "expected_failure": "FileNotFoundError with filename notes.txt",
+  "success_input": "notes.txt containing 'fixture notes\\n'",
+  "expected_success_result": "fixture notes\\n",
+  "source_anchors": [
+    "python315-utf8-default/main.py:4",
+    "python315-utf8-default/textlib.py:6"
+  ]
+}
