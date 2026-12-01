@@ -1,0 +1,41 @@
+Task: R32-T055
+Source preconditions:
+  python-sql-libraries/mysql_app.py:5-7 defines the tutorial's smallest
+  configured connection tuple: ("localhost", "root", "").
+  python-sql-libraries/mysql_app.py:11-23 forwards those parameters to
+  mysql.connector.connect and returns the connection or None on Error.
+  The issue's val fixture is at mysql_app.py:195-198 and belongs to a later
+  executemany() call; it is not an input to create_server_connection.
+
+Environment:
+  Python 3.15.2
+  Ruff 0.14.1
+  The optional MySQL driver is not installed; its import and connect method
+  are replaced with a controlled mock, so no database or network is used.
+
+Inputs and results:
+  Input: ("localhost", "root", "")
+  Expected: connect(host="localhost", user="root", passwd="") and the
+  returned mock connection; actual: exact call and same connection object.
+  Output: "Connection to MySQL DB successful\n".
+
+  Input: ("db.example.test", "sample_user", "sample_password")
+  Expected: exact parameter forwarding and returned mock connection;
+  actual: exact call and same connection object.
+  Output: "Connection to MySQL DB successful\n".
+
+  Repeatability sequence: tutorial tuple, ordinary tuple, tutorial tuple.
+  Expected: the first and third calls return the same configured result,
+  regardless of the intervening call; actual: all three call arguments and
+  return objects matched, and the inputs were unchanged.
+
+  Mocked ConnectorError("offline"):
+  Expected: None and "The error 'offline' occurred\n"; actual: both matched.
+
+Verification:
+  Command: python3 work/R32-T055/check.py
+  Result: 4 tests, OK
+  Command: /tmp/materials-ruff-venv/bin/ruff format --check python-sql-libraries/test_mysql_app_connection.py work/R32-T055/check.py
+  Result: 2 files already formatted
+  Command: /tmp/materials-ruff-venv/bin/ruff check python-sql-libraries/test_mysql_app_connection.py work/R32-T055/check.py
+  Result: All checks passed
