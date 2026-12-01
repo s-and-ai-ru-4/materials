@@ -1,0 +1,36 @@
+Task: R32-T054
+Source preconditions:
+  python-print/ansi.py:1-2 defines esc(*codes) and its CSI sequence result.
+  The example at python-print/ansi.py:5 prints the sequence around text;
+  its import-time output is captured while loading the module in tests.
+
+Environment:
+  Python 3.15.2
+  Ruff 0.14.1
+
+Explicit cases:
+  Input: (); expected: "\033[m"; actual: "\033[m".
+  Input: (31, 1, 4); expected: "\033[31;1;4m";
+  actual: "\033[31;1;4m".
+  Input: (31, 31); expected: "\033[31;31m";
+  actual: "\033[31;31m".
+
+Generated cases:
+  Fixed seed: 2026
+  Count: 100 sequences, each 1-6 SGR integer codes selected from the
+  explicit valid-code tuple in test_ansi_esc.py.
+  For every sequence, the output was a str with the CSI prefix and "m"
+  suffix; splitting the payload produced the input codes in the same order.
+  Every input list remained unchanged. All 100 generated subtests passed.
+
+Mutation check:
+  Replaced esc's result in a temporary copy with "broken"; the focused
+  tests detected the mutation (103 failing assertions/subtests).
+
+Verification:
+  Command: python3 work/R32-T054/check.py
+  Result: 4 test methods passed, including 100 generated subtests
+  Command: /tmp/materials-ruff-venv/bin/ruff format --check python-print/ansi.py python-print/test_ansi_esc.py work/R32-T054/check.py
+  Result: 3 files already formatted
+  Command: /tmp/materials-ruff-venv/bin/ruff check python-print/ansi.py python-print/test_ansi_esc.py work/R32-T054/check.py
+  Result: All checks passed

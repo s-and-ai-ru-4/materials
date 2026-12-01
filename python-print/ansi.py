@@ -1,4 +1,5 @@
 def esc(*codes):
+    """Return a CSI sequence containing codes in their original order."""
     return f"\033[{';'.join(str(code) for code in codes)}m"
 
 
