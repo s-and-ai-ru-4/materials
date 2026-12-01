@@ -1,0 +1,33 @@
+Task: R32-T053
+Source preconditions:
+  ipython-console/employee.py:5-8 assigns the entire employee record:
+  first_name, last_name, department, and salary.
+  The source defines no callable, input parameters, output collection, or
+  external dependency. Accordingly, the four assigned values are treated as
+  the complete finite domain for reference comparison; there is no 20-input
+  callable domain or smallest/ordinary function input to exercise.
+
+Reference:
+  Expected literal mapping:
+    first_name = "Han"
+    last_name = "Solo"
+    department = "Accounts"
+    salary = 1000
+  Actual imported module values matched all four expected values and types.
+  Re-executing the module produced the same mapping and no stdout output.
+
+Environment:
+  Python 3.15.2
+  Ruff 0.14.1
+
+Baseline:
+  Command: python3 work/R32-T053/check.py
+  Result: 2 tests, OK against the unchanged source; no mismatch found.
+
+Verification:
+  Command: python3 work/R32-T053/check.py
+  Result: 2 test methods passed, including all 4 field comparisons
+  Command: /tmp/materials-ruff-venv/bin/ruff format --check ipython-console/employee.py ipython-console/test_employee_reference.py work/R32-T053/check.py
+  Result: 3 files already formatted
+  Command: /tmp/materials-ruff-venv/bin/ruff check ipython-console/employee.py ipython-console/test_employee_reference.py work/R32-T053/check.py
+  Result: All checks passed
