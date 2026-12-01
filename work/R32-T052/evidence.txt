@@ -1,0 +1,34 @@
+Task: R32-T052
+Source preconditions:
+  how-to-use-github/weather.py:21-23 defines the required color argument,
+  writes it with print(end=""), and performs no ANSI-code validation.
+  how-to-use-github/weather.py:157-159 establishes the thunderstorm and
+  drizzle display fixtures used below.
+
+Environment:
+  Python 3.15.2
+  Ruff 0.14.1
+
+Boundary table:
+  Empty string (smallest string): expected output ""; actual output "".
+  Standard ANSI string "\033[1;31m": expected identical output; actual
+  output is identical.
+  Non-ANSI string "plain text": expected unchanged output; actual output
+  is unchanged. The source defines no unsupported color-code boundary.
+  Weather code 200: fixture color RED; expected "\033[1;31m"; actual
+  output "\033[1;31m".
+  Weather code 300: fixture color CYAN; expected "\033[1;36m"; actual
+  output "\033[1;36m".
+  All calls return None and emit no trailing newline.
+
+Baseline:
+  Command: python3 work/R32-T052/check.py
+  Result: 4 tests, OK against the unchanged function; no mismatch found.
+
+Verification:
+  Command: python3 work/R32-T052/check.py
+  Result: 5 tests, OK
+  Command: /tmp/materials-ruff-venv/bin/ruff format --check how-to-use-github/weather.py how-to-use-github/test_weather_change_color.py work/R32-T052/check.py
+  Result: 3 files already formatted
+  Command: /tmp/materials-ruff-venv/bin/ruff check how-to-use-github/weather.py how-to-use-github/test_weather_change_color.py work/R32-T052/check.py
+  Result: All checks passed

@@ -19,6 +19,7 @@ RESET = "\033[0m"
 
 
 def change_color(color):
+    """Write color without a newline; no ANSI-code validation is performed."""
     print(color, end="")
 
 
