@@ -19,6 +19,7 @@ def main():
                             break
                 case expression if valid(expression, "eval"):
                     _ = eval(expression)
+                    # Print every non-None expression result; keep None silent.
                     if _ is not None:
                         print(_)
                 case statement if valid(statement, "exec"):
