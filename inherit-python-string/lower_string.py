@@ -1,7 +1,8 @@
 class LowerString(str):
-    # This initializer doesn't work
-    def __init__(self, string):
-        super().__init__(string.lower())
+    """Create a string subclass instance whose contents are lowercase."""
+
+    def __new__(cls, string):
+        return super().__new__(cls, string.lower())
 
 
 # class LowerString(str):

@@ -1,0 +1,28 @@
+Task: R32-T051
+Source preconditions: inherit-python-string/lower_string.py:1,4-5
+  Line 1 establishes LowerString as a str subclass; lines 4-5 accept the
+  source string and construct the lowercased contents.
+
+Environment:
+  Python 3.15.2
+  Ruff 0.14.1
+
+Baseline:
+  Command: python3 work/R32-T051/check.py
+  Result: 3 tests, FAILED (3 errors). Every constructor call raised
+  TypeError: object.__init__() takes exactly one argument, because the
+  immutable str value cannot be initialized by the existing __init__.
+
+Regression results:
+  Input: ""; expected: ""; actual: ""; LowerString instance: yes
+  Input: "PyThOn"; expected: "python"; actual: "python"
+  Input: "BaNaNa"; expected: "banana"; actual: "banana"
+  The original "BaNaNa" input remains unchanged.
+
+Verification:
+  Command: python3 work/R32-T051/check.py
+  Result: 3 tests, OK
+  Command: /tmp/materials-ruff-venv/bin/ruff format --check inherit-python-string/lower_string.py inherit-python-string/test_lower_string.py work/R32-T051/check.py
+  Result: 3 files already formatted
+  Command: /tmp/materials-ruff-venv/bin/ruff check inherit-python-string/lower_string.py inherit-python-string/test_lower_string.py work/R32-T051/check.py
+  Result: All checks passed
